@@ -1,0 +1,58 @@
+---
+// src/components/WhyUs.astro
+const cards = [
+  { icon: 'workspace_premium', color: 'primary',     side: 'left',  titleEs: 'Experiencia Comprobada', titleEn: 'Proven Experience',    descEs: 'Más de una década transformando negocios con soluciones robustas y casos de éxito reales.', descEn: 'Over a decade transforming businesses with robust solutions and real success stories.' },
+  { icon: 'support_agent',     color: 'accent-blue', side: 'left',  titleEs: 'Soporte 24/7',            titleEn: '24/7 Support',          descEs: 'Un equipo técnico dedicado siempre disponible para asegurar que tu operación nunca se detenga.', descEn: 'A dedicated technical team always available to ensure your operation never stops.' },
+  { icon: 'rocket_launch',     color: 'accent-cyan', side: 'right', titleEs: 'Tecnología de Vanguardia', titleEn: 'Cutting-Edge Tech',     descEs: 'Utilizamos frameworks modernos para garantizar velocidad, seguridad y escalabilidad.', descEn: 'We use modern frameworks to ensure speed, security, and scalability.' },
+  { icon: 'query_stats',       color: 'primary',     side: 'right', titleEs: 'Resultados Medibles',     titleEn: 'Measurable Results',    descEs: 'Software diseñado con KPIs en mente para optimizar el retorno de inversión.', descEn: 'Software designed with KPIs in mind to optimize return on investment.' },
+];
+const leftCards  = cards.filter(c => c.side === 'left');
+const rightCards = cards.filter(c => c.side === 'right');
+---
+
+<section class="py-32 bg-slate-100/50 dark:bg-white/[0.01] reveal" id="why-choose-us">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-24">
+      <h2 class="text-primary font-bold tracking-widest text-sm uppercase mb-3"
+          data-es="¿Por qué elegirnos?" data-en="Why choose us?">¿Por qué elegirnos?</h2>
+      <h3 class="text-4xl md:text-5xl font-black"
+          data-es="Tu socio estratégico en el mundo digital" data-en="Your strategic partner in the digital world">
+        Tu socio estratégico en el mundo digital
+      </h3>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-16 items-center">
+      <!-- Left cards -->
+      <div class="space-y-8">
+        {leftCards.map(c => (
+          <div class="glass-card p-8 rounded-2xl border-white/20 shadow-lg hover:-translate-y-2 transition-all duration-300">
+            <div class={`w-14 h-14 rounded-2xl bg-${c.color}/10 flex items-center justify-center text-${c.color} mb-5`}>
+              <span class="material-symbols-outlined text-4xl">{c.icon}</span>
+            </div>
+            <h4 class="text-xl font-bold mb-3" data-es={c.titleEs} data-en={c.titleEn}>{c.titleEs}</h4>
+            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed" data-es={c.descEs} data-en={c.descEn}>{c.descEs}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Center image -->
+      <div class="relative flex justify-center">
+        <div class="absolute w-72 h-72 bg-primary/10 blur-[120px] rounded-full"></div>
+        <img src="/assets/images/mobile.png" class="relative z-10 max-w-md drop-shadow-2xl w-full" alt="Software multiplataforma" loading="lazy" />
+      </div>
+
+      <!-- Right cards -->
+      <div class="space-y-8">
+        {rightCards.map(c => (
+          <div class="glass-card p-8 rounded-2xl border-white/20 shadow-lg hover:-translate-y-2 transition-all duration-300">
+            <div class={`w-14 h-14 rounded-2xl bg-${c.color}/10 flex items-center justify-center text-${c.color} mb-5`}>
+              <span class="material-symbols-outlined text-4xl">{c.icon}</span>
+            </div>
+            <h4 class="text-xl font-bold mb-3" data-es={c.titleEs} data-en={c.titleEn}>{c.titleEs}</h4>
+            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed" data-es={c.descEs} data-en={c.descEn}>{c.descEs}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

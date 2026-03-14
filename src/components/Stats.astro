@@ -1,0 +1,22 @@
+---
+// src/components/Stats.astro
+const stats = [
+  { value: '+100', labelEs: 'Empresas Digitalizadas', labelEn: 'Digitalized Companies' },
+  { value: '+50',  labelEs: 'Sistemas Desarrollados', labelEn: 'Systems Developed'     },
+  { value: '99.9%',labelEs: 'Uptime Garantizado',     labelEn: 'Guaranteed Uptime'     },
+];
+---
+
+<section class="py-24 bg-primary reveal">
+  <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 text-center text-white">
+    {stats.map((s) => (
+      <div>
+        <div class="text-5xl md:text-6xl font-black mb-2">{s.value}</div>
+        <p class="text-white/80 font-bold uppercase tracking-widest text-sm"
+           data-es={s.labelEs} data-en={s.labelEn}>
+          {s.labelEs}
+        </p>
+      </div>
+    ))}
+  </div>
+</section>

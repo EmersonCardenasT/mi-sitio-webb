@@ -1,0 +1,114 @@
+---
+// src/components/Footer.astro
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-slate-100 dark:bg-black/20 pt-20 pb-10 border-t border-slate-200 dark:border-white/5">
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-20">
+
+      <!-- BRAND -->
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2 mb-6">
+          <span class="material-symbols-outlined text-primary text-3xl">deployed_code</span>
+          <span class="text-xl font-black tracking-tighter">TechSoluciones</span>
+        </div>
+        <p class="text-slate-500 dark:text-slate-400 max-w-sm mb-8 leading-relaxed"
+           data-es="Líderes en desarrollo de software personalizado para empresas que buscan innovación y escalabilidad sin compromisos."
+           data-en="Leaders in custom software development for companies seeking innovation and scalability without compromise.">
+          Líderes en desarrollo de software personalizado para empresas que buscan innovación y escalabilidad sin compromisos.
+        </p>
+        <div class="flex gap-4">
+          <a class="w-10 h-10 rounded-full bg-slate-200 dark:bg-white/5 flex items-center justify-center hover:text-primary hover:bg-primary/10 transition-all" href="#" aria-label="Facebook">
+            <i class="fa-brands fa-facebook"></i>
+          </a>
+          <a class="w-10 h-10 rounded-full bg-slate-200 dark:bg-white/5 flex items-center justify-center hover:text-primary hover:bg-primary/10 transition-all" href="#" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a class="w-10 h-10 rounded-full bg-slate-200 dark:bg-white/5 flex items-center justify-center hover:text-primary hover:bg-primary/10 transition-all" href="#" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+          <a class="w-10 h-10 rounded-full bg-slate-200 dark:bg-white/5 flex items-center justify-center hover:text-primary hover:bg-primary/10 transition-all" href="#" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- EMPRESA -->
+      <div>
+        <h6 class="font-bold mb-6" data-es="Empresa" data-en="Company">Empresa</h6>
+        <ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+          <li><a class="hover:text-primary transition-colors" href="/nosotros" data-es="Nosotros" data-en="About Us">Nosotros</a></li>
+          <li><a class="hover:text-primary transition-colors" href="#" data-es="Casos de Éxito" data-en="Success Stories">Casos de Éxito</a></li>
+          <li><a class="hover:text-primary transition-colors" href="#" data-es="Blog" data-en="Blog">Blog</a></li>
+          <li><a class="hover:text-primary transition-colors" href="#" data-es="Carreras" data-en="Careers">Carreras</a></li>
+        </ul>
+      </div>
+
+      <!-- SERVICIOS -->
+      <div>
+        <h6 class="font-bold mb-6" data-es="Servicios" data-en="Services">Servicios</h6>
+        <ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+          <li><a class="hover:text-primary transition-colors" href="#" data-es="Desarrollo Web" data-en="Web Development">Web Development</a></li>
+          <li><a class="hover:text-primary transition-colors" href="#" data-es="Facturación" data-en="Invoicing">Facturación</a></li>
+          <li><a class="hover:text-primary transition-colors" href="#" data-es="Sistemas POS" data-en="POS Systems">Sistemas POS</a></li>
+          <li><a class="hover:text-primary transition-colors" href="#" data-es="Inventarios" data-en="Inventory">Inventarios</a></li>
+        </ul>
+      </div>
+
+      <!-- LEGAL -->
+      <div>
+        <h6 class="font-bold mb-6" data-es="Legal" data-en="Legal">Legal</h6>
+        <ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+          <li><a class="hover:text-primary transition-colors" href="#" data-es="Términos" data-en="Terms">Términos</a></li>
+          <li><a class="hover:text-primary transition-colors" href="#" data-es="Privacidad" data-en="Privacy">Privacidad</a></li>
+          <li><a class="hover:text-primary transition-colors" href="#" data-es="Cookies" data-en="Cookies">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="flex flex-col md:flex-row items-center justify-between pt-10 border-t border-slate-200 dark:border-white/5 text-sm text-slate-500">
+      <p data-es={`© ${year} TechSoluciones Software S.A. Todos los derechos reservados.`}
+         data-en={`© ${year} TechSoluciones Software S.A. All rights reserved.`}>
+        © {year} TechSoluciones Software S.A. Todos los derechos reservados.
+      </p>
+      <div class="flex gap-8 mt-4 md:mt-0 items-center">
+        <!-- Language selector -->
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-globe text-sm"></i>
+          <select id="footer-lang-select" class="bg-transparent border-none focus:ring-0 text-sm cursor-pointer dark:text-slate-400">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <!-- Theme toggle -->
+        <button id="footer-theme-toggle" class="flex items-center gap-2 hover:text-primary transition-colors">
+          <i class="fa-regular fa-moon dark:hidden text-sm"></i>
+          <i class="fa-regular fa-sun hidden dark:block text-sm"></i>
+          <span data-es="Modo Visual" data-en="Visual Mode">Modo Visual</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  import { toggleTheme } from '../utils/theme';
+  import { applyLang, detectLang } from '../utils/i18n';
+  import type { Lang } from '../utils/i18n';
+
+  document.getElementById('footer-theme-toggle')?.addEventListener('click', () => toggleTheme());
+
+  const select = document.getElementById('footer-lang-select') as HTMLSelectElement | null;
+  if (select) {
+    select.value = detectLang();
+    select.addEventListener('change', () => {
+      applyLang(select.value as Lang);
+      const label = document.getElementById('lang-label');
+      if (label) label.textContent = select.value.toUpperCase();
+    });
+  }
+</script>

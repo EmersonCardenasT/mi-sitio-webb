@@ -1,0 +1,84 @@
+---
+// src/components/Testimonials.astro
+const testimonials = [
+  {
+    quoteEs: 'La integración del POS y la facturación electrónica transformó mi negocio. Ahora tengo control total desde mi celular.',
+    quoteEn: 'The POS integration and electronic invoicing transformed my business. Now I have total control from my phone.',
+    name: 'Ricardo Mendez',
+    role: 'CEO, FoodGroup',
+    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB-NVnnl-WBzjhzUcasO3BE1oC1iRAiMtu3--cdJEnwBAnWprhOkfZduP2EMvgBwUpTKYZ_EnRT_Z_DOzlCVSriEoNMH-hhHLVet5CSYpskg1mqoqDkm6ZaCBn8H0txwRX4iIVrnKVM5KVtnTGaaG7QAbYcPf4aUqvA5JI_S4N91ZnzCdUMpSTwUj8Ecr9NjH8b49glyRiT_tOzpoQuGjc2rw6eUVbJqEejkrJFmE0gfMYg_GR6ME7a0bkZzDV_TwqK7wciqFq4Kg',
+    featured: false,
+  },
+  {
+    quoteEs: 'Buscábamos un partner tecnológico, no solo un proveedor. TechSoluciones entendió nuestra visión desde el día uno.',
+    quoteEn: 'We were looking for a technology partner, not just a vendor. TechSoluciones understood our vision from day one.',
+    name: 'Ana Sofía Ortiz',
+    role: 'COO, GlobalRetail',
+    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAZAuksWR-kUUf7x5_-ppH8wqIfz4XkVi8_wC7NH33-y0WeDWZDyeZIc9Bt2pGdyrjGkhzUkjDhKuoVpO0FltcvmGSCiYLt8sEHdie8giSLo8a1SlRO2u3pp15OYI7KBV4HKKbjR1i6tJXT2MM328DP8mSkcHcYMOe5v31zCnF-NQXEgM4-aE3t2KPKyVo3LC8bAxBrU4u0daf8vc5WoBmg5-c9t2UegSZDlJedcDsnJmIhMurY8F6BQJEhFfVxA9lT9BBcTXgDAA',
+    featured: true,
+  },
+  {
+    quoteEs: 'El soporte post-venta es excepcional. Siempre están ahí para ayudarnos a crecer y escalar nuestras herramientas.',
+    quoteEn: 'The after-sales support is exceptional. They\'re always there to help us grow and scale our tools.',
+    name: 'Carlos Duarte',
+    role: 'Director IT, LogisTech',
+    img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC-oTARsTdmxLHvRtrYKRW8QU6Hj90waWcvOGyFvvbngElyeKAiL8WdKNbrX6RLXM57NLBQNfQk4WzTq9yNp9oW-Ljb_mbyQXLl5o9FoCCSioEqpHfr5s7ybIqPr2WNgSG1lihksbwnM9QoN3rZPL6_i1TCSDhFiNIGTRqdj4mz66CHHAuJa51VNrQeKveZhyJCPnc1sO9S1uqzhznZyVu2SpIyFUjQAyM98npWF9hT7p1xQdt709dyleQUPMV89canq7vRKMVoNA',
+    featured: false,
+  },
+];
+---
+
+<section class="py-32 reveal" id="testimonials">
+  <div class="max-w-7xl mx-auto px-4">
+
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row items-end justify-between mb-20 gap-8">
+      <div class="max-w-xl">
+        <h2 class="text-primary font-bold mb-4 uppercase tracking-widest text-sm"
+            data-es="TESTIMONIOS" data-en="TESTIMONIALS">TESTIMONIOS</h2>
+        <h3 class="text-4xl font-black"
+            data-es="Historias de éxito con TechSoluciones"
+            data-en="Success stories with TechSoluciones">
+          Historias de éxito con TechSoluciones
+        </h3>
+      </div>
+      <div class="flex gap-4">
+        <button
+          id="testimonial-prev"
+          class="w-12 h-12 rounded-full border border-slate-300 dark:border-white/10 flex items-center justify-center hover:bg-primary hover:text-white transition-all"
+          aria-label="Anterior">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <button
+          id="testimonial-next"
+          class="w-12 h-12 rounded-full border border-slate-300 dark:border-white/10 flex items-center justify-center hover:bg-primary hover:text-white transition-all"
+          aria-label="Siguiente">
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {testimonials.map((t) => (
+        <div class={`glass-card p-10 rounded-2xl relative ${t.featured ? 'border-primary/30 shadow-xl shadow-primary/5' : ''}`}>
+          <span class="material-symbols-outlined text-primary text-4xl mb-6 block">format_quote</span>
+          <p class="text-lg italic mb-10 text-slate-600 dark:text-slate-300 leading-relaxed"
+             data-es={`"${t.quoteEs}"`} data-en={`"${t.quoteEn}"`}>
+            "{t.quoteEs}"
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-slate-200 overflow-hidden flex-shrink-0">
+              <img alt={t.name} class="w-full h-full object-cover" src={t.img} loading="lazy" />
+            </div>
+            <div>
+              <h6 class="font-bold">{t.name}</h6>
+              <p class="text-xs text-slate-500">{t.role}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

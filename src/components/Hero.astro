@@ -1,0 +1,98 @@
+---
+// src/components/Hero.astro
+---
+
+<section class="relative overflow-hidden pt-20 pb-15 reveal active">
+
+  <!-- Dot pattern background -->
+  <div class="absolute inset-0 dot-pattern opacity-40"></div>
+  <!-- Hero glow -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full hero-glow pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold mb-6 animate-fade-in-up">
+      <span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+      <span data-es="NUEVA VERSIÓN 2.0 DISPONIBLE" data-en="NEW VERSION 2.0 AVAILABLE">NUEVA VERSIÓN 2.0 DISPONIBLE</span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="text-5xl md:text-7xl font-black tracking-tight mb-6 max-w-4xl mx-auto leading-[1.1] animate-fade-in-up [animation-delay:200ms]">
+      <span data-es="Software que" data-en="Software that">Software que</span>
+      <span class="gradient-text"> <span data-es="impulsa" data-en="drives">impulsa</span> </span>
+      <span data-es="tu negocio" data-en="your business">tu negocio</span>
+    </h1>
+
+    <!-- Subheadline -->
+    <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in-up [animation-delay:400ms]"
+       data-es="Creamos soluciones tecnológicas personalizadas que escalan con tu empresa. De la idea a la implementación con la máxima eficiencia y diseño premium."
+       data-en="We build custom tech solutions that scale with your business. From idea to deployment with maximum efficiency and premium design.">
+      Creamos soluciones tecnológicas personalizadas que escalan con tu empresa. De la idea a la implementación con la máxima eficiencia y diseño premium.
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up [animation-delay:600ms]">
+      <a href="/contacto"
+        class="w-full sm:w-auto px-8 py-4 bg-primary text-white rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-primary/25 transition-all"
+        data-es="Empezar ahora" data-en="Get started">
+        Empezar ahora
+      </a>
+      <a href="#services"
+        class="w-full sm:w-auto px-8 py-4 bg-slate-200 dark:bg-white/5 border border-slate-300 dark:border-white/10 rounded-xl font-bold text-lg hover:bg-slate-300 dark:hover:bg-white/10 transition-all flex items-center justify-center gap-2"
+        data-es="Ver Servicios" data-en="See Services">
+        <span class="material-symbols-outlined">play_circle</span>
+        <span data-es="Ver Servicios" data-en="See Services">Ver Servicios</span>
+      </a>
+    </div>
+
+    <!-- Video mockup -->
+    <div class="mt-20 relative mx-auto max-w-5xl group animate-fade-in-up [animation-delay:800ms]">
+      <div class="absolute -inset-1 from-primary to-accent-blue rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+      <div class="relative glass-card rounded-2xl p-2 overflow-hidden shadow-2xl">
+        <video
+          class="rounded-xl w-full border border-white/10"
+          autoplay muted loop playsinline preload="metadata">
+          <source src="/assets/vid/vid-sitio-web.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logo carousel -->
+  <div class="w-full overflow-hidden py-20 md:py-32 carousel-mask">
+    <div class="flex gap-12 md:gap-12 md:gap-24 animate-scroll whitespace-nowrap items-center">
+      <!-- Set 1 -->
+      <img src="/assets/images/sunat.png"   alt="Sunat"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/astro.svg"   alt="Astro"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/react.png"   alt="React"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/angular.png" alt="Angular"    class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/aws.webp"    alt="AWS"        class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/azure.png"   alt="Azure"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/docker.webp" alt="Docker"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/github.jpg"  alt="GitHub"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/laravel.png" alt="Laravel"    class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/nextjs.webp" alt="Next.js"    class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/node-js.jpg"   alt="Node"       class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/paypal.png"  alt="PayPal"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/postgre.png" alt="PostgreSQL" class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/vuejs.png"   alt="Vue.js"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <!-- Set 2 (duplicado para loop infinito) -->
+      <img src="/assets/images/sunat.png"   alt="Sunat"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/astro.svg"   alt="Astro"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/react.png"   alt="React"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/angular.png" alt="Angular"    class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/aws.webp"    alt="AWS"        class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/azure.png"   alt="Azure"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/docker.webp" alt="Docker"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/github.jpg"  alt="GitHub"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/laravel.png" alt="Laravel"    class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/nextjs.webp" alt="Next.js"    class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/node-js.jpg"   alt="Node"       class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/paypal.png"  alt="PayPal"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/postgre.png" alt="PostgreSQL" class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/vuejs.png"   alt="Vue.js"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+    </div>
+  </div>
+
+</section>

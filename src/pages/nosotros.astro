@@ -1,0 +1,22 @@
+---
+// src/pages/nosotros.astro
+import Layout from '../layouts/Layout.astro';
+import AboutHero from '../components/about/AboutHero.astro';
+import CompanyHistory from '../components/about/CompanyHistory.astro';
+import ValuesSection from '../components/about/ValuesSection.astro';
+import TeamSection from '../components/about/TeamSection.astro';
+import Stats from '../components/Stats.astro';
+import CTA from '../components/CTA.astro';
+---
+
+<Layout
+  title="Nosotros - TechSoluciones"
+  description="Conoce al equipo detrás de TechSoluciones. Más de una década transformando empresas con tecnología de vanguardia en Perú."
+>
+  <AboutHero />
+  <Stats />
+  <CompanyHistory />
+  <ValuesSection />
+  <TeamSection />
+  <CTA />
+</Layout>

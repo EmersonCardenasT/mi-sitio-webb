@@ -1,0 +1,58 @@
+---
+// src/components/SolutionsSection.astro
+---
+
+<section class="py-24 bg-slate-100 dark:bg-white/[0.02] reveal" id="solutions">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+      <div>
+        <h2 class="text-4xl font-black mb-6"
+            data-es="Soluciones para cada sector" data-en="Solutions for every sector">
+          Soluciones para cada sector
+        </h2>
+        <p class="text-slate-500 dark:text-slate-400 text-lg"
+           data-es="Adaptamos nuestra tecnología al ritmo de tu industria. No importa el tamaño de tu empresa, tenemos el sistema perfecto para ti."
+           data-en="We adapt our technology to your industry's pace. No matter the size of your company, we have the perfect system for you.">
+          Adaptamos nuestra tecnología al ritmo de tu industria.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        {['Retail','Gastronomía','E-commerce','Logística'].map(tag => (
+          <span class="px-4 py-2 rounded-full border border-slate-300 dark:border-white/10 text-sm font-medium">{tag}</span>
+        ))}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="relative rounded-2xl overflow-hidden aspect-video group">
+        <img
+          alt="Retail Solution"
+          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfLLYKJSDrzyzHdv2FtaP0YW0SC2dNUsX2tHCHlvFLEu-lJaGX6KI3B39iQGqhCyLs6UCuLHPHyUPdJ9rdsnD2cNauPpwaT3vkLzHxXACYuMVJBMiahsGLuO5vAU8Vi4ChYBzuRZPCVDh_FzKVOr_u7qEnizPzoQ_80zn154n2L5zBVy9WgkpV0BCf3sYvVcjcvVqzOFagq0YR2i6uXNv5cKRX0O5CQ5zFguKj_IttqZXwWL9oISbFeaq_DpGTb8koOugr9T9EGQ"
+          loading="lazy"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-background-dark/90 via-background-dark/20 to-transparent p-8 flex flex-col justify-end">
+          <h4 class="text-2xl font-bold text-white mb-2" data-es="Retail Inteligente" data-en="Smart Retail">Retail Inteligente</h4>
+          <p class="text-white/70 text-sm max-w-sm" data-es="Optimiza tus ventas y fideliza clientes con herramientas de analítica avanzada." data-en="Optimize your sales and retain customers with advanced analytics tools.">
+            Optimiza tus ventas y fideliza clientes con herramientas de analítica avanzada.
+          </p>
+        </div>
+      </div>
+
+      <div class="relative rounded-2xl overflow-hidden aspect-video group">
+        <img
+          alt="Restaurant Solution"
+          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAidyUR1PGiUizdQL63gIF4G4ewgY1DpLCBYFB65711RKB59yKP46qFuYdfj-LeBcwPpV5vMeeSD4hfEbaJcCVJOk4itYhd2HrHDpBGksy_SgpzfDyOIJwCZxfmfksOWvK0t7RBsbnazM_AocIQprLuursPLLXoz_7NK1j4dyJ4tUgAObXm9Wm0-eOVAZu1z2r4qmuELcF0SX6w8ACBZAyXtHuygvd4gT-OMmU-FwEfujTQb_CsRw27t73i-4U28WqO_1zu2vSiPQ"
+          loading="lazy"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-background-dark/90 via-background-dark/20 to-transparent p-8 flex flex-col justify-end">
+          <h4 class="text-2xl font-bold text-white mb-2" data-es="Gestión Gastronómica" data-en="Restaurant Management">Gestión Gastronómica</h4>
+          <p class="text-white/70 text-sm max-w-sm" data-es="De la cocina a la mesa. Controla pedidos, inventarios y personal en un solo lugar." data-en="From kitchen to table. Control orders, inventory and staff in one place.">
+            De la cocina a la mesa. Controla pedidos, inventarios y personal en un solo lugar.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

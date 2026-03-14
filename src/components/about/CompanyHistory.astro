@@ -1,0 +1,48 @@
+---
+// src/components/about/CompanyHistory.astro
+const milestones = [
+  { year: '2012', titleEs: 'Fundación',        titleEn: 'Founded',           descEs: 'Nace TechSoluciones con la misión de digitalizar las empresas peruanas.',        descEn: 'TechSoluciones was born with the mission to digitalize Peruvian businesses.' },
+  { year: '2015', titleEs: 'Primera expansión', titleEn: 'First expansion',   descEs: 'Lanzamos nuestra plataforma de facturación electrónica homologada por SUNAT.',   descEn: 'We launched our SUNAT-certified electronic invoicing platform.' },
+  { year: '2018', titleEs: 'Crecimiento',       titleEn: 'Growth',            descEs: 'Superamos los 100 clientes activos y expandimos operaciones a 5 ciudades.',      descEn: 'We surpassed 100 active clients and expanded to 5 cities.' },
+  { year: '2021', titleEs: 'Innovación',        titleEn: 'Innovation',        descEs: 'Lanzamos nuestra suite completa en la nube con IA integrada.',                   descEn: 'Launched our full cloud suite with integrated AI.' },
+  { year: '2024', titleEs: 'Versión 2.0',       titleEn: 'Version 2.0',       descEs: 'Rediseño total de la plataforma con nuevas capacidades de automatización.',      descEn: 'Full platform redesign with new automation capabilities.' },
+];
+---
+
+<section class="py-24 reveal">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-16">
+      <h2 class="text-primary font-bold tracking-widest text-sm uppercase mb-3"
+          data-es="NUESTRA HISTORIA" data-en="OUR HISTORY">NUESTRA HISTORIA</h2>
+      <h3 class="text-4xl md:text-5xl font-black"
+          data-es="Más de una década de innovación" data-en="More than a decade of innovation">
+        Más de una década de innovación
+      </h3>
+    </div>
+
+    <div class="relative">
+      <!-- Vertical line -->
+      <div class="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-slate-200 dark:bg-white/10 hidden md:block"></div>
+
+      <div class="space-y-12">
+        {milestones.map((m, i) => (
+          <div class={`flex flex-col md:flex-row gap-8 items-center ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
+            <div class={`flex-1 ${i % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
+              <div class="glass-card p-8 rounded-2xl hover:-translate-y-1 transition-all duration-300">
+                <span class="text-primary font-black text-2xl">{m.year}</span>
+                <h4 class="text-xl font-bold mt-2 mb-3" data-es={m.titleEs} data-en={m.titleEn}>{m.titleEs}</h4>
+                <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed"
+                   data-es={m.descEs} data-en={m.descEn}>{m.descEs}</p>
+              </div>
+            </div>
+
+            <!-- Center dot -->
+            <div class="hidden md:flex w-5 h-5 rounded-full bg-primary border-4 border-background-light dark:border-background-dark flex-shrink-0 z-10"></div>
+
+            <div class="flex-1 hidden md:block"></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

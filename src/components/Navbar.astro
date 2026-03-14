@@ -1,0 +1,579 @@
+---
+// src/components/Navbar.astro
+---
+
+<header
+  id="main-header"
+  class="fixed top-0 left-0 right-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-white/5 animate-fade-in-down"
+>
+  <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+
+    <!-- LOGO -->
+    <a href="/" class="flex items-center gap-2">
+      <i class="fa-brands fa-accusoft text-primary text-3xl"></i>
+      <span class="text-xl font-black tracking-tighter text-slate-900 dark:text-white">TechSoluciones</span>
+    </a>
+
+    <!-- DESKTOP NAV -->
+    <nav class="hidden md:flex items-center gap-8">
+
+      <a class="text-sm font-medium hover:text-primary transition-colors"
+         data-es="Inicio" data-en="Home" href="/">Inicio</a>
+
+      <a class="text-sm font-medium hover:text-primary transition-colors"
+         data-es="Nosotros" data-en="About" href="/nosotros">Nosotros</a>
+
+      <!-- TRIGGER SERVICIOS -->
+      <button
+        id="trigger-servicios"
+        class="mega-trigger flex items-center gap-1 text-sm font-medium hover:text-primary transition-colors"
+        data-menu="mega-servicios"
+        aria-expanded="false"
+        aria-haspopup="true">
+        <span data-es="Servicios" data-en="Services">Servicios</span>
+        <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+      </button>
+
+      <!-- TRIGGER SOLUCIONES -->
+      <button
+        id="trigger-soluciones"
+        class="mega-trigger flex items-center gap-1 text-sm font-medium hover:text-primary transition-colors"
+        data-menu="mega-soluciones"
+        aria-expanded="false"
+        aria-haspopup="true">
+        <span data-es="Soluciones" data-en="Solutions">Soluciones</span>
+        <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+      </button>
+
+      <a class="text-sm font-medium hover:text-primary transition-colors"
+         data-es="Clientes" data-en="Clients" href="/#testimonials">Clientes</a>
+
+      <a class="text-sm font-medium hover:text-primary transition-colors"
+         data-es="Contacto" data-en="Contact" href="/contacto">Contacto</a>
+    </nav>
+
+    <!-- ACCIONES DERECHA -->
+    <div class="flex items-center gap-3">
+
+      <!-- Hamburger mobile -->
+      <button id="mobile-menu-open"
+        class="md:hidden p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
+        aria-label="Abrir menú">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <!-- Social links -->
+      <div class="hidden sm:flex items-center gap-2 mr-2 border-r border-slate-200 dark:border-white/10 pr-4">
+        <a class="text-slate-500 hover:text-primary transition-colors" href="#" aria-label="GitHub">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.416-4.041-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+        <a class="text-slate-500 hover:text-primary transition-colors" href="#" aria-label="LinkedIn">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Dark mode toggle -->
+      <button id="theme-toggle"
+        class="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
+        aria-label="Cambiar tema">
+        <i class="fa-regular fa-moon dark:hidden"></i>
+        <i class="fa-regular fa-sun hidden dark:block"></i>
+      </button>
+
+      <!-- Language toggle -->
+      <button id="lang-toggle"
+        class="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 transition-colors flex items-center gap-1"
+        aria-label="Cambiar idioma">
+        <i class="fa-solid fa-globe text-sm"></i>
+        <span id="lang-label" class="text-xs font-bold">ES</span>
+      </button>
+
+      <!-- CTA -->
+      <a href="/contacto"
+        class="hidden sm:flex items-center justify-center rounded-xl h-10 px-6 bg-primary text-white text-sm font-bold hover:brightness-110 transition-all"
+        data-es="Solicitar Demo" data-en="Request Demo">
+        Solicitar Demo
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════
+     MEGA MENÚ SERVICIOS  — 100vw, fixed, bajo el header
+     ═══════════════════════════════════════════════════ -->
+<div id="mega-servicios"
+     class="mega-menu fixed left-0 w-screen z-40 hidden opacity-0 -translate-y-2 transition-all duration-200"
+     style="top:80px;">
+
+  <!-- Puente invisible 8px: evita que mouseleave dispare al cruzar el gap header→panel -->
+  <div class="absolute -top-2 left-0 w-full h-2"></div>
+
+  <!-- Backdrop invisible que captura clicks fuera -->
+  <div class="mega-bd fixed inset-0 -z-10 cursor-default" style="top:80px;"></div>
+
+  <div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-white/10 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-6 py-10">
+
+      <div class="grid grid-cols-5 gap-10">
+        <!-- Columna intro -->
+        <div class="col-span-1">
+          <p class="text-xs uppercase text-slate-500 font-semibold mb-3">Plataforma</p>
+          <h2 class="text-lg font-bold mb-3">Soluciones tecnológicas para empresas</h2>
+          <p class="text-sm text-slate-500 mb-6">
+            Diseñamos productos digitales, infraestructura cloud y automatización para empresas modernas.
+          </p>
+          <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all">
+            <span data-es="Ver todos los servicios" data-en="See all services">Ver todos los servicios</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <!-- Cards 3 columnas -->
+        <div class="col-span-4 grid grid-cols-3 gap-6">
+
+          <a href="#" class="group/card rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 hover:shadow-xl hover:border-primary/30 transition-all duration-300">
+            <div class="h-36 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80"
+                   class="w-full h-full object-cover group-hover/card:scale-110 transition duration-500"
+                   loading="lazy" alt="Desarrollo Web" />
+            </div>
+            <div class="p-4">
+              <div class="flex items-center gap-2 mb-2">
+                <i class="fa-solid fa-code text-primary"></i>
+                <h3 class="text-sm font-semibold" data-es="Desarrollo Web" data-en="Web Development">Desarrollo Web</h3>
+              </div>
+              <p class="text-xs text-slate-500"
+                 data-es="Aplicaciones web rápidas y escalables."
+                 data-en="Fast and scalable web apps.">Aplicaciones web rápidas y escalables.</p>
+            </div>
+          </a>
+
+          <a href="#" class="group/card rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 hover:shadow-xl hover:border-primary/30 transition-all duration-300">
+            <div class="h-36 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&q=80"
+                   class="w-full h-full object-cover group-hover/card:scale-110 transition duration-500"
+                   loading="lazy" alt="Apps Móviles" />
+            </div>
+            <div class="p-4">
+              <div class="flex items-center gap-2 mb-2">
+                <i class="fa-solid fa-mobile-screen-button text-primary"></i>
+                <h3 class="text-sm font-semibold" data-es="Apps Móviles" data-en="Mobile Apps">Apps Móviles</h3>
+              </div>
+              <p class="text-xs text-slate-500"
+                 data-es="Aplicaciones Android y iOS."
+                 data-en="Android and iOS apps.">Aplicaciones Android y iOS.</p>
+            </div>
+          </a>
+
+          <a href="#" class="group/card rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 hover:shadow-xl hover:border-primary/30 transition-all duration-300">
+            <div class="h-36 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80"
+                   class="w-full h-full object-cover group-hover/card:scale-110 transition duration-500"
+                   loading="lazy" alt="Cloud & DevOps" />
+            </div>
+            <div class="p-4">
+              <div class="flex items-center gap-2 mb-2">
+                <i class="fa-solid fa-cloud text-primary"></i>
+                <h3 class="text-sm font-semibold">Cloud & DevOps</h3>
+              </div>
+              <p class="text-xs text-slate-500"
+                 data-es="Infraestructura cloud escalable."
+                 data-en="Scalable cloud infrastructure.">Infraestructura cloud escalable.</p>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Footer barra -->
+      <div class="border-t border-slate-200 dark:border-white/10 mt-8 pt-6 flex justify-between items-center">
+        <p class="text-sm text-slate-500"
+           data-es="Descubre todas nuestras soluciones tecnológicas."
+           data-en="Discover all our tech solutions.">
+          Descubre todas nuestras soluciones tecnológicas.
+        </p>
+        <a href="#" class="flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all">
+          <span data-es="Explorar más productos" data-en="Explore more products">Explorar más productos</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     MEGA MENÚ SOLUCIONES  — 100vw, fixed, bajo el header
+     ═══════════════════════════════════════════════════ -->
+<div id="mega-soluciones"
+     class="mega-menu fixed left-0 w-screen z-40 hidden opacity-0 -translate-y-2 transition-all duration-200"
+     style="top:80px;">
+
+  <!-- Puente invisible 8px: evita que mouseleave dispare al cruzar el gap header→panel -->
+  <div class="absolute -top-2 left-0 w-full h-2"></div>
+
+  <div class="mega-bd fixed inset-0 -z-10 cursor-default" style="top:80px;"></div>
+
+  <div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-white/10 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-6 py-10">
+
+      <div class="grid grid-cols-12 gap-12 items-start">
+
+        <!-- Imagen lateral -->
+        <div class="col-span-4">
+          <img src="https://images.unsplash.com/photo-1551281044-8cbe9fae6f1f?w=700&q=80"
+               class="rounded-xl w-full h-[240px] object-cover"
+               loading="lazy" alt="Soluciones empresariales" />
+        </div>
+
+        <!-- Grid soluciones -->
+        <div class="col-span-8">
+          <p class="text-xs font-semibold text-slate-500 uppercase mb-2"
+             data-es="Soluciones empresariales" data-en="Enterprise solutions">Soluciones empresariales</p>
+          <h2 class="text-xl font-bold mb-3"
+              data-es="Tecnología para transformar negocios"
+              data-en="Technology to transform businesses">
+            Tecnología para transformar negocios
+          </h2>
+          <p class="text-sm text-slate-500 mb-7 max-w-xl"
+             data-es="Implementamos soluciones digitales que optimizan procesos, mejoran la productividad y aceleran el crecimiento empresarial."
+             data-en="We implement digital solutions that optimize processes, improve productivity and accelerate business growth.">
+            Implementamos soluciones digitales que optimizan procesos, mejoran la productividad y aceleran el crecimiento empresarial.
+          </p>
+
+          <div class="grid grid-cols-2 gap-x-12 gap-y-6">
+            <a href="#" class="flex gap-3 items-start hover:text-primary transition-colors group/sol">
+              <i class="fa-light fa-chart-line text-lg mt-0.5 text-slate-400 group-hover/sol:text-primary transition-colors"></i>
+              <div>
+                <h3 class="text-sm font-semibold">Business Intelligence</h3>
+                <p class="text-xs text-slate-500" data-es="Dashboards y analítica avanzada" data-en="Dashboards and advanced analytics">Dashboards y analítica avanzada</p>
+              </div>
+            </a>
+            <a href="#" class="flex gap-3 items-start hover:text-primary transition-colors group/sol">
+              <i class="fa-light fa-cart-shopping text-lg mt-0.5 text-slate-400 group-hover/sol:text-primary transition-colors"></i>
+              <div>
+                <h3 class="text-sm font-semibold">Ecommerce</h3>
+                <p class="text-xs text-slate-500" data-es="Plataformas de venta online" data-en="Online selling platforms">Plataformas de venta online</p>
+              </div>
+            </a>
+            <a href="#" class="flex gap-3 items-start hover:text-primary transition-colors group/sol">
+              <i class="fa-light fa-cloud text-lg mt-0.5 text-slate-400 group-hover/sol:text-primary transition-colors"></i>
+              <div>
+                <h3 class="text-sm font-semibold">Cloud Infrastructure</h3>
+                <p class="text-xs text-slate-500" data-es="Arquitectura cloud escalable" data-en="Scalable cloud architecture">Arquitectura cloud escalable</p>
+              </div>
+            </a>
+            <a href="#" class="flex gap-3 items-start hover:text-primary transition-colors group/sol">
+              <i class="fa-light fa-shield text-lg mt-0.5 text-slate-400 group-hover/sol:text-primary transition-colors"></i>
+              <div>
+                <h3 class="text-sm font-semibold" data-es="Seguridad Digital" data-en="Digital Security">Seguridad Digital</h3>
+                <p class="text-xs text-slate-500" data-es="Protección avanzada" data-en="Advanced protection">Protección avanzada</p>
+              </div>
+            </a>
+            <a href="#" class="flex gap-3 items-start hover:text-primary transition-colors group/sol">
+              <i class="fa-light fa-robot text-lg mt-0.5 text-slate-400 group-hover/sol:text-primary transition-colors"></i>
+              <div>
+                <h3 class="text-sm font-semibold" data-es="Automatización" data-en="Automation">Automatización</h3>
+                <p class="text-xs text-slate-500" data-es="Optimización de procesos" data-en="Process optimization">Optimización de procesos</p>
+              </div>
+            </a>
+            <a href="#" class="flex gap-3 items-start hover:text-primary transition-colors group/sol">
+              <i class="fa-light fa-database text-lg mt-0.5 text-slate-400 group-hover/sol:text-primary transition-colors"></i>
+              <div>
+                <h3 class="text-sm font-semibold" data-es="Gestión de Datos" data-en="Data Management">Gestión de Datos</h3>
+                <p class="text-xs text-slate-500" data-es="Plataformas de datos empresariales" data-en="Enterprise data platforms">Plataformas de datos empresariales</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer barra -->
+      <div class="border-t border-slate-200 dark:border-white/10 mt-8 pt-6 flex justify-between items-center">
+        <p class="text-sm text-slate-500"
+           data-es="Explora todas nuestras soluciones empresariales."
+           data-en="Explore all our enterprise solutions.">
+          Explora todas nuestras soluciones empresariales.
+        </p>
+        <a href="#" class="flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all">
+          <span data-es="Explorar más productos" data-en="Explore more products">Explorar más productos</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     MOBILE MENU
+     ═══════════════════════════════════════════════════ -->
+<div id="mobile-menu" class="fixed inset-0 z-50 hidden">
+  <div id="mobile-menu-overlay" class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+  <nav class="absolute right-0 top-0 h-full w-80 max-w-full bg-white dark:bg-slate-900 shadow-2xl p-6 overflow-auto">
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-2">
+        <i class="fa-brands fa-accusoft text-primary text-2xl"></i>
+        <span class="text-lg font-black tracking-tighter text-slate-900 dark:text-white">TechSoluciones</span>
+      </div>
+      <button id="mobile-menu-close"
+        class="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
+        aria-label="Cerrar menú">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <ul class="space-y-2">
+      <li><a href="/" class="block text-sm font-medium hover:text-primary py-2" data-es="Inicio" data-en="Home">Inicio</a></li>
+      <li><a href="/nosotros" class="block text-sm font-medium hover:text-primary py-2" data-es="Nosotros" data-en="About">Nosotros</a></li>
+      <li>
+        <button class="w-full flex items-center justify-between text-sm font-medium py-2"
+                data-toggle="submenu" data-target="m-services-sub">
+          <span data-es="Servicios" data-en="Services">Servicios</span>
+          <svg class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div id="m-services-sub" class="pl-4 mt-1 hidden space-y-1">
+          <a href="#" class="block py-2 text-sm text-slate-500 hover:text-primary" data-es="Desarrollo Web" data-en="Web Development">Desarrollo Web</a>
+          <a href="#" class="block py-2 text-sm text-slate-500 hover:text-primary" data-es="Apps Móviles" data-en="Mobile Apps">Apps Móviles</a>
+          <a href="#" class="block py-2 text-sm text-slate-500 hover:text-primary">Cloud & DevOps</a>
+        </div>
+      </li>
+      <li>
+        <button class="w-full flex items-center justify-between text-sm font-medium py-2"
+                data-toggle="submenu" data-target="m-solutions-sub">
+          <span data-es="Soluciones" data-en="Solutions">Soluciones</span>
+          <svg class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div id="m-solutions-sub" class="pl-4 mt-1 hidden space-y-1">
+          <a href="#" class="block py-2 text-sm text-slate-500 hover:text-primary">Business Intelligence</a>
+          <a href="#" class="block py-2 text-sm text-slate-500 hover:text-primary">Ecommerce</a>
+          <a href="#" class="block py-2 text-sm text-slate-500 hover:text-primary" data-es="Seguridad Digital" data-en="Digital Security">Seguridad Digital</a>
+        </div>
+      </li>
+      <li><a href="/#testimonials" class="block text-sm font-medium hover:text-primary py-2" data-es="Clientes" data-en="Clients">Clientes</a></li>
+      <li><a href="/contacto" class="block text-sm font-medium hover:text-primary py-2" data-es="Contacto" data-en="Contact">Contacto</a></li>
+      <li class="pt-4 border-t border-slate-200 dark:border-white/10">
+        <button id="mobile-theme-toggle"
+          class="w-full text-left text-sm font-medium py-2 flex items-center gap-2 hover:text-primary transition-colors">
+          <i class="fa-regular fa-moon dark:hidden"></i>
+          <i class="fa-regular fa-sun hidden dark:block"></i>
+          <span data-es="Cambiar Modo" data-en="Toggle Mode">Cambiar Modo</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<script>
+  import { toggleTheme, initTheme } from '../utils/theme';
+  import { toggleLang, detectLang, applyLang } from '../utils/i18n';
+
+  // ── INIT ──────────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    const lang = detectLang();
+    applyLang(lang);
+    const lbl = document.getElementById('lang-label');
+    if (lbl) lbl.textContent = lang.toUpperCase();
+    syncHeaderTop();
+  });
+
+  // ── MEGA MENÚS FULL-WIDTH ─────────────────────────
+  // Sistema hover con "grace delay":
+  // - Abre inmediatamente al entrar al trigger
+  // - Al salir del trigger O del menú, espera 120ms antes de cerrar
+  // - Si el mouse entra al menú en ese tiempo, cancela el cierre
+  // - Así se elimina el parpadeo al cruzar el gap entre header y menú
+
+  const menus    = document.querySelectorAll<HTMLElement>('.mega-menu');
+  const triggers = document.querySelectorAll<HTMLButtonElement>('.mega-trigger');
+  let   active: HTMLElement | null = null;
+  let   hideTimer: ReturnType<typeof setTimeout> | null = null;
+  const GRACE_MS = 120; // ms de margen para cruzar el gap
+
+  function getHeaderH(): number {
+    return document.getElementById('main-header')?.offsetHeight ?? 80;
+  }
+
+  function syncHeaderTop() {
+    const h = getHeaderH();
+    menus.forEach(m => {
+      m.style.top = `${h}px`;
+    });
+  }
+
+  function cancelHide() {
+    if (hideTimer) {
+      clearTimeout(hideTimer);
+      hideTimer = null;
+    }
+  }
+
+  function showMenu(menu: HTMLElement) {
+    cancelHide();
+    if (active === menu) return; // ya está abierto
+
+    // Ocultar el otro si había uno abierto
+    if (active && active !== menu) {
+      _hide(active);
+    }
+
+    syncHeaderTop();
+    menu.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        menu.classList.remove('opacity-0', '-translate-y-2');
+        menu.classList.add('opacity-100', 'translate-y-0');
+      });
+    });
+    active = menu;
+
+    // Marcar trigger activo
+    triggers.forEach(t => {
+      const icon = t.querySelector<HTMLElement>('i');
+      if (t.dataset.menu === menu.id) {
+        t.setAttribute('aria-expanded', 'true');
+        if (icon) icon.style.transform = 'rotate(180deg)';
+      } else {
+        t.setAttribute('aria-expanded', 'false');
+        if (icon) icon.style.transform = '';
+      }
+    });
+  }
+
+  function _hide(menu: HTMLElement) {
+    menu.classList.add('opacity-0', '-translate-y-2');
+    menu.classList.remove('opacity-100', 'translate-y-0');
+    const onEnd = () => {
+      if (menu.classList.contains('opacity-0')) menu.classList.add('hidden');
+      menu.removeEventListener('transitionend', onEnd);
+    };
+    menu.addEventListener('transitionend', onEnd);
+  }
+
+  function scheduleHide() {
+    cancelHide();
+    hideTimer = setTimeout(() => {
+      if (active) {
+        _hide(active);
+        active = null;
+        triggers.forEach(t => {
+          t.setAttribute('aria-expanded', 'false');
+          const icon = t.querySelector<HTMLElement>('i');
+          if (icon) icon.style.transform = '';
+        });
+      }
+    }, GRACE_MS);
+  }
+
+  function hideAll() {
+    cancelHide();
+    menus.forEach(m => _hide(m));
+    active = null;
+    triggers.forEach(t => {
+      t.setAttribute('aria-expanded', 'false');
+      const icon = t.querySelector<HTMLElement>('i');
+      if (icon) icon.style.transform = '';
+    });
+  }
+
+  // ── Eventos en cada trigger ────────────────────────
+  triggers.forEach(trigger => {
+    const menuId = trigger.dataset.menu!;
+    const menu   = document.getElementById(menuId);
+    if (!menu) return;
+
+    // Hover: abrir al entrar
+    trigger.addEventListener('mouseenter', () => showMenu(menu));
+
+    // Salir del trigger: programar cierre con gracia
+    trigger.addEventListener('mouseleave', scheduleHide);
+
+    // Click: toggle (útil en tablet con teclado)
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (active === menu) {
+        hideAll();
+      } else {
+        showMenu(menu);
+      }
+    });
+  });
+
+  // ── Eventos en cada menú ──────────────────────────
+  menus.forEach(menu => {
+    // Al entrar al menú: cancelar el cierre programado
+    menu.addEventListener('mouseenter', cancelHide);
+
+    // Al salir del menú: programar cierre con gracia
+    menu.addEventListener('mouseleave', scheduleHide);
+  });
+
+  // Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hideAll();
+  });
+
+  // Click fuera de header + menús (para teclado/touch)
+  document.addEventListener('click', (e) => {
+    const t = e.target as Node;
+    const inHeader = document.getElementById('main-header')?.contains(t);
+    const inMenu   = [...menus].some(m => m.contains(t));
+    if (!inHeader && !inMenu) hideAll();
+  });
+
+  // Resize
+  window.addEventListener('resize', () => {
+    if (active) syncHeaderTop();
+  });
+
+  // ── TEMA ─────────────────────────────────────────
+  document.getElementById('theme-toggle')?.addEventListener('click', () => toggleTheme());
+  document.getElementById('mobile-theme-toggle')?.addEventListener('click', () => toggleTheme());
+
+  // ── IDIOMA ───────────────────────────────────────
+  document.getElementById('lang-toggle')?.addEventListener('click', () => {
+    const next = toggleLang();
+    const lbl  = document.getElementById('lang-label');
+    if (lbl) lbl.textContent = next.toUpperCase();
+  });
+
+  // ── MOBILE MENU ──────────────────────────────────
+  const mobileMenu    = document.getElementById('mobile-menu');
+  const mobileOverlay = document.getElementById('mobile-menu-overlay');
+
+  document.getElementById('mobile-menu-open')?.addEventListener('click', () => {
+    mobileMenu?.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  });
+  const closeMobile = () => {
+    mobileMenu?.classList.add('hidden');
+    document.body.style.overflow = '';
+  };
+  document.getElementById('mobile-menu-close')?.addEventListener('click', closeMobile);
+  mobileOverlay?.addEventListener('click', closeMobile);
+
+  // Submenús móvil con animación de flecha
+  document.querySelectorAll('[data-toggle="submenu"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = (btn as HTMLElement).dataset.target!;
+      const sub  = document.getElementById(targetId);
+      const icon = btn.querySelector('svg');
+      if (sub) {
+        const open = sub.classList.toggle('hidden') === false;
+        if (icon) icon.style.transform = open ? 'rotate(180deg)' : '';
+      }
+    });
+  });
+</script>

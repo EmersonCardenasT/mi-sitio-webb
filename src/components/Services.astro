@@ -1,0 +1,82 @@
+---
+// src/components/Services.astro
+const services = [
+  {
+    icon: 'receipt_long',
+    color: 'accent-blue',
+    titleEs: 'Facturación Electrónica',
+    titleEn: 'Electronic Invoicing',
+    descEs: 'Automatización total del cumplimiento fiscal integrado en tu flujo de trabajo.',
+    descEn: 'Full automation of tax compliance integrated into your workflow.',
+  },
+  {
+    icon: 'point_of_sale',
+    color: 'accent-cyan',
+    titleEs: 'Punto de Venta',
+    titleEn: 'Point of Sale',
+    descEs: 'Sistemas intuitivos con sincronización en la nube en tiempo real.',
+    descEn: 'Intuitive systems with real-time cloud synchronization.',
+  },
+  {
+    icon: 'inventory_2',
+    color: 'primary',
+    titleEs: 'Gestión de Inventario',
+    titleEn: 'Inventory Management',
+    descEs: 'Control total de stock y analítica predictiva para tu almacén.',
+    descEn: 'Full stock control and predictive analytics for your warehouse.',
+  },
+  {
+    icon: 'api',
+    color: 'accent-blue',
+    titleEs: 'Integración de APIs',
+    titleEn: 'API Integration',
+    descEs: 'Conectamos tus herramientas para crear un ecosistema digital sin fricciones.',
+    descEn: 'We connect your tools to create a frictionless digital ecosystem.',
+  },
+];
+---
+
+<section class="py-32 relative reveal" id="services">
+  <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-20 items-center">
+
+    <!-- Content -->
+    <div>
+      <div class="mb-16">
+        <h2 class="text-primary font-bold tracking-widest text-sm uppercase mb-3"
+            data-es="PLATAFORMAS" data-en="PLATFORMS">PLATAFORMAS</h2>
+        <h3 class="text-4xl md:text-5xl font-black"
+            data-es="Soluciones sin límites" data-en="Limitless solutions">
+          Soluciones sin límites
+        </h3>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {services.map((s) => (
+          <div class="glass-card p-6 rounded-2xl hover:border-primary/50 transition-all group">
+            <div class={`w-12 h-12 rounded-xl bg-${s.color}/10 flex items-center justify-center text-${s.color} mb-4 group-hover:scale-110 transition-transform`}>
+              <span class="material-symbols-outlined text-3xl">{s.icon}</span>
+            </div>
+            <h4 class="text-lg font-bold mb-2" data-es={s.titleEs} data-en={s.titleEn}>
+              {s.titleEs}
+            </h4>
+            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed"
+               data-es={s.descEs} data-en={s.descEn}>
+              {s.descEs}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Image -->
+    <div class="relative">
+      <img
+        src="/assets/images/trabajo.jpg"
+        alt="Servicios TechSoluciones"
+        class="rounded-3xl w-full object-cover"
+        loading="lazy"
+      />
+    </div>
+
+  </div>
+</section>

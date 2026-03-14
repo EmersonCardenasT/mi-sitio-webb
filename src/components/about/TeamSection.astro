@@ -1,0 +1,71 @@
+---
+// src/components/about/TeamSection.astro
+const team = [
+  {
+    name: 'Carlos Quispe',
+    roleEs: 'CEO & Co-Fundador',
+    roleEn: 'CEO & Co-Founder',
+    img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop',
+    linkedin: '#',
+  },
+  {
+    name: 'María Flores',
+    roleEs: 'CTO & Arquitecta de Software',
+    roleEn: 'CTO & Software Architect',
+    img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop',
+    linkedin: '#',
+  },
+  {
+    name: 'Luis Vargas',
+    roleEs: 'Lead Designer',
+    roleEn: 'Lead Designer',
+    img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop',
+    linkedin: '#',
+  },
+  {
+    name: 'Ana Torres',
+    roleEs: 'Directora de Proyectos',
+    roleEn: 'Project Director',
+    img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop',
+    linkedin: '#',
+  },
+];
+---
+
+<section class="py-24 bg-slate-100/50 dark:bg-white/[0.01] reveal">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-16">
+      <h2 class="text-primary font-bold tracking-widest text-sm uppercase mb-3"
+          data-es="EL EQUIPO" data-en="THE TEAM">EL EQUIPO</h2>
+      <h3 class="text-4xl md:text-5xl font-black"
+          data-es="Las personas detrás del software" data-en="The people behind the software">
+        Las personas detrás del software
+      </h3>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {team.map((member) => (
+        <div class="glass-card rounded-2xl overflow-hidden group hover:-translate-y-2 transition-all duration-300">
+          <div class="aspect-square overflow-hidden">
+            <img
+              src={member.img}
+              alt={member.name}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-6">
+            <h4 class="font-bold text-lg mb-1">{member.name}</h4>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4"
+               data-es={member.roleEs} data-en={member.roleEn}>{member.roleEs}</p>
+            <a href={member.linkedin}
+               class="w-8 h-8 rounded-full bg-slate-200 dark:bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all"
+               aria-label={`LinkedIn de ${member.name}`}>
+              <i class="fa-brands fa-linkedin text-sm"></i>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

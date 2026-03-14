@@ -1,0 +1,17 @@
+---
+// src/pages/contacto.astro
+import Layout from '../layouts/Layout.astro';
+import ContactHero from '../components/contact/ContactHero.astro';
+import ContactForm from '../components/contact/ContactForm.astro';
+import MapSection from '../components/contact/MapSection.astro';
+import CTA from '../components/CTA.astro';
+---
+
+<Layout
+  title="Contacto - TechSoluciones"
+  description="Contáctanos para solicitar una demo gratuita o consultar sobre nuestros servicios de software empresarial en Perú."
+>
+  <ContactHero />
+  <ContactForm />
+  <MapSection />
+</Layout>

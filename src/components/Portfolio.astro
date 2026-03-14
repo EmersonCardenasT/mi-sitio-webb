@@ -1,0 +1,60 @@
+---
+// src/components/Portfolio.astro
+---
+
+<section class="py-24 gradient-mask-bottom reveal" id="proyectos">
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="text-center mb-14">
+      <h2 class="text-primary font-bold tracking-widest text-sm uppercase mb-3"
+          data-es="Nuestro Portafolio" data-en="Our Portfolio">Nuestro Portafolio</h2>
+      <h3 class="text-4xl md:text-5xl font-black"
+          data-es="Proyectos Destacados" data-en="Featured Projects">Proyectos Destacados</h3>
+    </div>
+
+    <!-- Desktop Bento Grid -->
+    <div class="hidden md:grid bento-grid gap-4">
+      <div class="bento-item-large glass-card rounded-lg overflow-hidden relative group">
+        <img class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+             src="https://images.unsplash.com/photo-1551434678-e076c223a692" alt="E-commerce Platform" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-6">
+          <h4 class="text-xl font-bold text-white" data-es="E-commerce Platform" data-en="E-commerce Platform">E-commerce Platform</h4>
+          <p class="text-white/70 text-sm" data-es="Infraestructura para retail global." data-en="Infrastructure for global retail.">Infraestructura para retail global.</p>
+        </div>
+      </div>
+
+      <div class="bento-item-wide glass-card rounded-lg overflow-hidden relative group">
+        <img class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+             src="https://images.unsplash.com/photo-1551288049-bebda4e38f71" alt="Fintech Dashboard" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-5">
+          <h4 class="text-lg font-bold text-white">Fintech Dashboard</h4>
+          <p class="text-white/70 text-sm" data-es="Analítica financiera en tiempo real." data-en="Real-time financial analytics.">Analítica financiera en tiempo real.</p>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-lg overflow-hidden relative group">
+        <img class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+             src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="Tech project" loading="lazy" />
+      </div>
+
+      <div class="glass-card rounded-lg overflow-hidden relative group">
+        <img class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+             src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" alt="Tech team" loading="lazy" />
+      </div>
+    </div>
+
+    <!-- Mobile grid -->
+    <div class="grid md:hidden grid-cols-1 gap-5">
+      {[
+        'https://images.unsplash.com/photo-1551434678-e076c223a692',
+        'https://images.unsplash.com/photo-1551288049-bebda4e38f71',
+        'https://images.unsplash.com/photo-1518770660439-4636190af475',
+      ].map(src => (
+        <div class="aspect-video glass-card rounded-lg overflow-hidden">
+          <img class="w-full h-full object-cover" src={src} loading="lazy" alt="Portfolio project" />
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+// src/components/TrustedBy.astro
+const partners = [
+  { alt: 'Partner 1', src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCctA4kDPUvOhUYU7yBznGzuLJ-SWAz8H7PaHdWC2SzbnxHneJ2-fCiQW56Xzw1QFDLErB6tyZyWFQ11aJDIt_aAH6o0hqtvlnu3cGCXWKllwwJOP6JbUxkLxejpvZaa7ZsrApFnG313cEazalCQhAtYK4sHKTKSk4nk0MAqvvzYsEt3m3XQ6OVFKN516Oa6qsC8eOJFj-fFwE0iARBPxuSh7K_C5cHZsFWrcZGfgDVFFtRHPcvIKZF5Dd4Fd-O1QP5-_BUiIWguw' },
+  { alt: 'Partner 2', src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDdq5OqmuUyaP3VglMwoObQCpr9RHAlUVGVykTJ-LAVdlGZaEJLfYEYJHQJOny4SfTC2iU_3SgRzW-5LyP3XV1ReHDoK6Rp0hnNVE1qgeEn7GjXDn8dqfcFpsOqdW6mEEEB8dWQkCkqZVkpe-5GJaYZlvwfkiVcV_Nhsw83BMRpMUBggritgTjGndu7ukhPh2YILT45gxE6Cu8SDGnMXch-6EnoBcIUsuYFUHoh3cSBSR-8w-wtQd6ZUvaIFAYiN08eQx43NOEgag' },
+  { alt: 'Partner 3', src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCabdAU5S6uy8j8yun4RYT-MSUk-gGBdes3B09YDPYtdutey5otsgb_eM_m871rOq_weM4UdiCZlmlB0yCpEV2TKEM9dVkLzp8p_zkoHXATkD9jnD3RFM1-6cDXqcEcvz_vQMpnSgrWoIQp-cesP8Smp0r_Ybiu0iPJnTf6eqALrnkSlENRopdUVmnIWeDkO2B5PrER0v5Fx61AyYr-FaD3VPyPa1dH-8bXdhZ3UFr78KXg0n2ReetoBVtlJFv6kRv939zpsEsXzA' },
+  { alt: 'Partner 4', src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBMw1_9Q8650q5TmmYdhI1bVLhlF_KPkQOU0b3tgISFdxjiT_t1L-ANekPTocJk6tChJPZ8iqt-mZJNwKhs2pIINTXbXFz_RX-yvjzwyUZI4ECCFhL67SSRy0f6mgUL-AHqh80bF6nFiUmXGKhXrX-bIBYwfyMPAiZjyYt0ud4XXiKDENr0wRvvFL5MdSlifduy6oQMgTgZoefAAOJWLhoouomAxqVp_9JsbAVFvJt3aJscveAytOpRPROWqsx1zcSaC7OCCJ-ZTQ' },
+  { alt: 'Partner 5', src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuByPSJgAFd1WpZNnWswvs-W6bBP9ng1UllX_JS2P5H0eBtP_a2DR_QwLyIQNzo6-DKuyjubKl1xU-GNhqH-3aE6SgMNbIiFiF63oAqWljSJmsENa07YQMjwcowRvK4I_rTs4kNaSpP2aWOC7PYljiIwCLETlC6bY34ZchRtgeMQk7uLfAGjarUYx3A0FsTy9sqXX4KaKIXL_Cmi4ZvnBOE6gTE2Dory83EOkV6-EB2Dqs7pcuAApc7sfHX0evM4Ay_s_-LmqJCG8g' },
+];
+---
+
+<section class="py-12 border-y border-slate-200 dark:border-white/5 reveal">
+  <div class="max-w-7xl mx-auto px-4">
+    <p class="text-center text-xs font-bold text-slate-400 uppercase tracking-widest mb-10"
+       data-es="Más de 500 empresas confían en nosotros"
+       data-en="More than 500 companies trust us">
+      Más de 500 empresas confían en nosotros
+    </p>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center justify-items-center opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+      {partners.map((p) => (
+        <img alt={p.alt} class="h-8" src={p.src} loading="lazy" />
+      ))}
+    </div>
+  </div>
+</section>

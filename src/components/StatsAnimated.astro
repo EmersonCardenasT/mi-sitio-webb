@@ -1,0 +1,41 @@
+---
+// src/components/StatsAnimated.astro
+// Versión mejorada de Stats.astro usando el NumberTicker de Magic UI
+import NumberTicker from './magicui/NumberTicker';
+---
+
+<section class="py-24 bg-primary reveal">
+  <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 text-center text-white">
+
+    <div>
+      <div class="text-5xl md:text-6xl font-black mb-2">
+        <NumberTicker client:visible value={100} prefix="+" className="text-white" />
+      </div>
+      <p class="text-white/80 font-bold uppercase tracking-widest text-sm"
+         data-es="Empresas Digitalizadas" data-en="Digitalized Companies">
+        Empresas Digitalizadas
+      </p>
+    </div>
+
+    <div>
+      <div class="text-5xl md:text-6xl font-black mb-2">
+        <NumberTicker client:visible value={50} prefix="+" className="text-white" />
+      </div>
+      <p class="text-white/80 font-bold uppercase tracking-widest text-sm"
+         data-es="Sistemas Desarrollados" data-en="Systems Developed">
+        Sistemas Desarrollados
+      </p>
+    </div>
+
+    <div>
+      <div class="text-5xl md:text-6xl font-black mb-2">
+        <NumberTicker client:visible value={99} suffix=".9%" className="text-white" />
+      </div>
+      <p class="text-white/80 font-bold uppercase tracking-widest text-sm"
+         data-es="Uptime Garantizado" data-en="Guaranteed Uptime">
+        Uptime Garantizado
+      </p>
+    </div>
+
+  </div>
+</section>

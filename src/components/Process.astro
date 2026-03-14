@@ -1,0 +1,53 @@
+---
+// src/components/Process.astro
+const steps = [
+  { num: '01', titleEs: 'Descubrimiento',  titleEn: 'Discovery',    descEs: 'Analizamos tus necesidades y objetivos.',           descEn: 'We analyze your needs and goals.',              active: true  },
+  { num: '02', titleEs: 'Planificación',   titleEn: 'Planning',     descEs: 'Diseñamos la arquitectura y el roadmap.',          descEn: 'We design the architecture and roadmap.',       active: false },
+  { num: '03', titleEs: 'Diseño UI/UX',   titleEn: 'UI/UX Design', descEs: 'Creamos interfaces intuitivas y modernas.',        descEn: 'We create intuitive and modern interfaces.',    active: false },
+  { num: '04', titleEs: 'Desarrollo',      titleEn: 'Development',  descEs: 'Programamos con los más altos estándares.',        descEn: 'We code to the highest standards.',             active: false },
+  { num: '05', titleEs: 'Testing & QA',   titleEn: 'Testing & QA', descEs: 'Aseguramos que todo funcione perfecto.',           descEn: 'We ensure everything works perfectly.',         active: false },
+  { num: '06', titleEs: 'Despliegue',      titleEn: 'Deployment',   descEs: 'Lanzamiento y soporte continuo.',                 descEn: 'Launch and continuous support.',                active: false },
+];
+---
+
+<section class="py-32 relative overflow-hidden reveal" id="process">
+  <div class="max-w-7xl mx-auto px-4">
+
+    <div class="text-center mb-24">
+      <h2 class="text-4xl md:text-5xl font-black mb-6"
+          data-es="Nuestro Proceso" data-en="Our Process">Nuestro Proceso</h2>
+      <p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto"
+         data-es="Un camino claro desde el concepto hasta el éxito rotundo del proyecto."
+         data-en="A clear path from concept to full project success.">
+        Un camino claro desde el concepto hasta el éxito rotundo del proyecto.
+      </p>
+    </div>
+
+    <div class="relative">
+      <!-- Connecting line (desktop only) -->
+      <div class="hidden lg:block absolute top-10 left-0 w-full h-0.5 bg-slate-200 dark:bg-white/10"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 relative z-10">
+        {steps.map((step) => (
+          <div class="text-center">
+            <div class={`w-20 h-20 rounded-full flex items-center justify-center font-black text-2xl mx-auto mb-6 relative ${
+              step.active
+                ? 'bg-primary text-white shadow-xl shadow-primary/20'
+                : 'bg-background-light dark:bg-white/5 border-2 border-primary/30 text-primary'
+            }`}>
+              {step.num}
+            </div>
+            <h5 class="font-bold mb-2" data-es={step.titleEs} data-en={step.titleEn}>
+              {step.titleEs}
+            </h5>
+            <p class="text-sm text-slate-500 dark:text-slate-400"
+               data-es={step.descEs} data-en={step.descEn}>
+              {step.descEs}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>

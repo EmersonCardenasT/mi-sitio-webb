@@ -1,0 +1,97 @@
+---
+// src/components/SunatSection.astro
+const features = [
+  { icon: 'send_and_archive', titleEs: 'Envío Automático', titleEn: 'Automatic Sending', descEs: 'Sincronización inmediata con los servidores de SUNAT.', descEn: 'Immediate synchronization with SUNAT servers.' },
+  { icon: 'description',      titleEs: 'Gestión XML/CDR', titleEn: 'XML/CDR Management', descEs: 'Almacenamiento y descarga fácil de todos tus archivos.', descEn: 'Easy storage and download of all your files.' },
+  { icon: 'hub',              titleEs: 'Integración OSE/PSE', titleEn: 'OSE/PSE Integration', descEs: 'Conexión robusta para alto volumen de transacciones.', descEn: 'Robust connection for high transaction volume.' },
+  { icon: 'security',         titleEs: 'Firma Digital', titleEn: 'Digital Signature', descEs: 'Certificados digitales integrados y renovaciones automáticas.', descEn: 'Integrated digital certificates and automatic renewals.' },
+];
+---
+
+<section class="py-32 relative overflow-hidden bg-slate-900 text-white reveal" id="facturacion-sunat">
+  <div class="absolute inset-0 grid-bg opacity-10"></div>
+  <div class="absolute top-0 right-0 w-96 h-96 bg-accent-blue/20 blur-[120px] rounded-full"></div>
+
+  <div class="max-w-7xl mx-auto px-4 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left content -->
+      <div class="space-y-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-blue/20 border border-accent-blue/30 text-accent-blue text-xs font-bold">
+          <span class="material-symbols-outlined text-sm">verified</span>
+          <span data-es="PROVEEDOR AUTORIZADO" data-en="AUTHORIZED PROVIDER">PROVEEDOR AUTORIZADO</span>
+        </div>
+
+        <h2 class="text-4xl md:text-5xl font-black leading-tight">
+          <span data-es="Facturación Electrónica 100% Homologada por" data-en="Electronic Invoicing 100% Certified by">
+            Facturación Electrónica 100% Homologada por
+          </span>
+          <span class="text-accent-blue"> SUNAT</span>
+        </h2>
+
+        <p class="text-lg text-slate-400 leading-relaxed"
+           data-es="Cumple con todas las normativas vigentes en Perú de forma automática. Seguridad bancaria, rapidez y total validez legal en cada comprobante."
+           data-en="Automatically comply with all current regulations in Peru. Bank-level security, speed, and full legal validity in every receipt.">
+          Cumple con todas las normativas vigentes en Perú de forma automática.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {features.map((f) => (
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-accent-blue border border-white/10 flex-shrink-0">
+                <span class="material-symbols-outlined">{f.icon}</span>
+              </div>
+              <div>
+                <h5 class="font-bold" data-es={f.titleEs} data-en={f.titleEn}>{f.titleEs}</h5>
+                <p class="text-sm text-slate-500" data-es={f.descEs} data-en={f.descEn}>{f.descEs}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right: spinning badge + dashboard image -->
+      <div class="relative">
+        <!-- Spinning text badge -->
+        <div class="absolute -top-14 -right-14 w-40 h-40 flex items-center justify-center z-20">
+          <svg class="absolute w-full h-full animate-spin-slow" viewBox="0 0 200 200">
+            <defs>
+              <path id="circlePath" d="M 100,100 m -70,0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" />
+            </defs>
+            <text font-size="12" fill="white" letter-spacing="3" class="font-bold">
+              <textPath href="#circlePath">FACTURACION ELECTRONICA • FACTURACION ELECTRONICA •</textPath>
+            </text>
+          </svg>
+          <div class="w-14 h-14 rounded-full overflow-hidden border border-white/20 shadow-lg">
+            <img src="/assets/images/sunat_redondo.png" class="w-full h-full object-cover" alt="SUNAT" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Dashboard card -->
+        <div class="glass-card rounded-[2rem] p-4 border-white/10 shadow-2xl relative z-10">
+          <img
+            alt="Facturación Dashboard"
+            class="rounded-2xl"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuATRpN1d4JKom_ibC6GFP1CoeBZjOzzsnDIhcNnls6btRzWhIW7sDQ7FpGPNSatLIlx_5x7ptHzwD2Jj0VK-wirteMgO94gsFhwZU-_G18C1JdtJQaJ3jHrfjZZcRo9_dJ9Z43Ws4m85XpqGo8OD8Oc6_ZIq_9pdCP1McZm3eSrD4BOBC1qWVNCuABGuGq_1qOseKNbFcNjvVznUsXAvnPhpuFihOD9QovLr6E3SfsqkyldD3Rc7zbJUhVNVHVDPIlISKjhQKOi-A"
+            loading="lazy"
+          />
+          <!-- Status badge -->
+          <div class="absolute -bottom-6 -left-6 glass-card p-6 rounded-2xl border-accent-blue/30 shadow-xl">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-green-400">check_circle</span>
+              <div>
+                <p class="text-[10px] text-slate-400 uppercase tracking-widest font-bold"
+                   data-es="Estado SUNAT" data-en="SUNAT Status">Estado SUNAT</p>
+                <p class="font-bold text-sm"
+                   data-es="Comprobante Aceptado" data-en="Receipt Accepted">Comprobante Aceptado</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute -top-10 -right-10 w-64 h-64 bg-primary/10 blur-[80px] rounded-full pointer-events-none"></div>
+      </div>
+
+    </div>
+  </div>
+</section>

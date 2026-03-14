@@ -1,0 +1,25 @@
+---
+// src/pages/404.astro
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="404 - Página no encontrada | TechSoluciones">
+  <section class="min-h-[70vh] flex items-center justify-center px-4">
+    <div class="text-center">
+      <p class="text-primary font-black text-9xl mb-4 opacity-20">404</p>
+      <h1 class="text-4xl font-black mb-4" data-es="Página no encontrada" data-en="Page not found">
+        Página no encontrada
+      </h1>
+      <p class="text-slate-500 dark:text-slate-400 mb-8 max-w-md mx-auto"
+         data-es="La página que buscas no existe o fue movida."
+         data-en="The page you're looking for doesn't exist or was moved.">
+        La página que buscas no existe o fue movida.
+      </p>
+      <a href="/"
+         class="px-8 py-4 bg-primary text-white rounded-xl font-bold hover:brightness-110 transition-all"
+         data-es="Volver al inicio" data-en="Back to home">
+        Volver al inicio
+      </a>
+    </div>
+  </section>
+</Layout>

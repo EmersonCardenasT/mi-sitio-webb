@@ -1,0 +1,35 @@
+---
+// src/components/about/ValuesSection.astro
+const values = [
+  { icon: 'emoji_objects', color: 'primary',     titleEs: 'Innovación',    titleEn: 'Innovation',   descEs: 'Adoptamos las últimas tecnologías para entregar soluciones que marcan la diferencia.', descEn: 'We adopt the latest technologies to deliver solutions that make a difference.' },
+  { icon: 'handshake',     color: 'accent-blue', titleEs: 'Compromiso',    titleEn: 'Commitment',   descEs: 'Cada proyecto es tratado con la máxima dedicación, como si fuera nuestro propio negocio.', descEn: 'Every project is treated with maximum dedication, as if it were our own business.' },
+  { icon: 'verified',      color: 'accent-cyan', titleEs: 'Calidad',       titleEn: 'Quality',      descEs: 'Seguimos estándares rigurosos de desarrollo para garantizar software confiable y escalable.', descEn: 'We follow rigorous development standards to guarantee reliable and scalable software.' },
+  { icon: 'groups',        color: 'primary',     titleEs: 'Colaboración',  titleEn: 'Collaboration',descEs: 'Trabajamos de la mano con nuestros clientes en cada etapa del proceso.', descEn: 'We work hand-in-hand with our clients at every stage of the process.' },
+];
+---
+
+<section class="py-24 reveal">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-16">
+      <h2 class="text-primary font-bold tracking-widest text-sm uppercase mb-3"
+          data-es="NUESTROS VALORES" data-en="OUR VALUES">NUESTROS VALORES</h2>
+      <h3 class="text-4xl md:text-5xl font-black"
+          data-es="Lo que nos guía cada día" data-en="What guides us every day">
+        Lo que nos guía cada día
+      </h3>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {values.map((v) => (
+        <div class="glass-card p-8 rounded-2xl hover:border-primary/40 transition-all group text-center">
+          <div class={`w-16 h-16 rounded-2xl bg-${v.color}/10 flex items-center justify-center text-${v.color} mx-auto mb-6 group-hover:scale-110 transition-transform`}>
+            <span class="material-symbols-outlined text-4xl">{v.icon}</span>
+          </div>
+          <h4 class="text-xl font-bold mb-3" data-es={v.titleEs} data-en={v.titleEn}>{v.titleEs}</h4>
+          <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed"
+             data-es={v.descEs} data-en={v.descEn}>{v.descEs}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

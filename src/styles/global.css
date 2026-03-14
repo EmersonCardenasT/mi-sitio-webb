@@ -1,0 +1,183 @@
+/* ============================================
+   TECHSOLUCIONES - GLOBAL STYLES
+   Migrado desde index.html → src/styles/global.css
+   ============================================ */
+
+/* ---- FUENTES ---- */
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+/* ---- TAILWIND ---- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   ANIMACIONES FLOTANTES (puntos hero)
+   ============================================ */
+@keyframes floatSoft {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+.float-soft {
+  animation: floatSoft 6s ease-in-out infinite;
+}
+
+/* ============================================
+   PATRÓN DE PUNTOS (hero background)
+   ============================================ */
+.dot-pattern {
+  background-image: radial-gradient(circle at center, rgba(158, 171, 191, 0.35) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+/* ============================================
+   TEXTO SPINNING (SUNAT badge)
+   ============================================ */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spinSlow 12s linear infinite;
+}
+
+/* ============================================
+   CARRUSEL DE LOGOS (infinite scroll)
+   ============================================ */
+@keyframes scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-scroll {
+  animation: scroll 25s linear infinite;
+}
+
+/* ============================================
+   GLASS CARD
+   ============================================ */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.dark .glass-card {
+  background: rgba(15, 10, 5, 0.3);
+  border: 1px solid rgba(236, 91, 19, 0.1);
+}
+
+/* ============================================
+   GRID BACKGROUND (secciones oscuras)
+   ============================================ */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(236, 91, 19, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(236, 91, 19, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ============================================
+   GRADIENT TEXT (hero headline)
+   ============================================ */
+.gradient-text {
+  background: linear-gradient(135deg, #0d00ff 0%, #6163ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   HERO GLOW
+   ============================================ */
+.hero-glow {
+  background: radial-gradient(circle at 50% 50%, rgba(26, 19, 236, 0.15) 0%, transparent 50%);
+}
+
+/* ============================================
+   FADE IN ANIMATIONS
+   ============================================ */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-down {
+  animation: fadeInDown 0.8s ease-out forwards;
+}
+.animate-fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* ============================================
+   BENTO GRID (portfolio)
+   ============================================ */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 300px);
+  gap: 1.5rem;
+}
+.bento-item-large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.bento-item-wide {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+/* ============================================
+   GRADIENT MASK (portfolio section)
+   ============================================ */
+.gradient-mask-bottom {
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+/* ============================================
+   REVEAL ON SCROLL
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   LOGO CAROUSEL MASK
+   ============================================ */
+.carousel-mask {
+  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+/* Responsive tweaks for logo carousel (tablet/mobile) */
+.carousel-mask .animate-scroll {
+  gap: 3rem;
+}
+
+@media (max-width: 768px) {
+  .carousel-mask .animate-scroll {
+    gap: 1.5rem;
+  }
+  .carousel-mask img {
+    height: 2.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .carousel-mask img {
+    height: 2rem;
+  }
+}
