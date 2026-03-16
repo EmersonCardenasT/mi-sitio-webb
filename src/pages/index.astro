@@ -13,6 +13,7 @@ import Process from '../components/Process.astro';
 import Stats from '../components/StatsAnimated.astro';
 import Testimonials from '../components/Testimonials.astro';
 import CTA from '../components/CTA.astro';
+import Benefits from '@/components/Benefits.astro';
 ---
 
 <Layout
@@ -20,7 +21,8 @@ import CTA from '../components/CTA.astro';
   description="Creamos soluciones tecnológicas personalizadas que escalan con tu empresa. Facturación electrónica SUNAT, sistemas POS, desarrollo web y más."
 >
   <Hero />
-  <TrustedBy />
+  <Benefits />
+  <!-- <TrustedBy /> -->
   <Services />
   <SunatSection />
   <SolutionsSection />
@@ -30,5 +32,10 @@ import CTA from '../components/CTA.astro';
   <Process />
   <Stats />
   <Testimonials />
-  <CTA />
+  <CTA
+  title="Empieza a digitalizar tu negocio hoy"
+  description="Miles de negocios ya utilizan nuestro sistema para facturar y gestionar sus ventas de forma simple."
+  buttonText="Probar el sistema"
+  link="/demo"
+/>
 </Layout>

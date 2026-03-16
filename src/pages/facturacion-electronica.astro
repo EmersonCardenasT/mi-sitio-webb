@@ -1,0 +1,21 @@
+---
+// src/pages/contacto.astro
+import Layout from '../layouts/Layout.astro';
+import CTA from '../components/CTA.astro';
+import FacturacionHero from '@/components/facturacion-electronica/FacturacionHero.astro';
+---
+
+<Layout
+  title="Facturación Electrónica - TechSoluciones"
+  description="Solicita una demo gratuita o consulta sobre nuestros servicios de facturación electrónica SUNAT en Perú."
+>
+  <FacturacionHero />
+
+   <CTA
+  title="Empieza a facturar hoy mismo"
+  description="Crea tu cuenta y comienza a emitir facturas electrónicas en segundos."
+  buttonText="Crear cuenta gratis"
+  link="/registro"
+/>
+
+</Layout>

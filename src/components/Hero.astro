@@ -2,7 +2,7 @@
 // src/components/Hero.astro
 ---
 
-<section class="relative overflow-hidden pt-20 pb-15 reveal active">
+<section class="relative overflow-hidden pt-20 pb-0 reveal active">
 
   <!-- Dot pattern background -->
   <div class="absolute inset-0 dot-pattern opacity-40"></div>
@@ -11,44 +11,106 @@
 
   <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
 
-    <!-- Badge -->
+    <!-- ── BADGE ── -->
     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold mb-6 animate-fade-in-up">
       <span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
-      <span data-es="NUEVA VERSIÓN 2.0 DISPONIBLE" data-en="NEW VERSION 2.0 AVAILABLE">NUEVA VERSIÓN 2.0 DISPONIBLE</span>
+      <span data-es="✓ Homologado SUNAT · 100% en la nube" data-en="✓ SUNAT Certified · 100% Cloud">
+        ✓ Homologado SUNAT · 100% en la nube
+      </span>
     </div>
 
-    <!-- Headline -->
-    <h1 class="text-5xl md:text-7xl font-black tracking-tight mb-6 max-w-4xl mx-auto leading-[1.1] animate-fade-in-up [animation-delay:200ms]">
-      <span data-es="Software que" data-en="Software that">Software que</span>
-      <span class="gradient-text"> <span data-es="impulsa" data-en="drives">impulsa</span> </span>
-      <span data-es="tu negocio" data-en="your business">tu negocio</span>
+    <!-- ── HEADLINE con texto animado ── -->
+    <h1 class="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight mb-6 max-w-5xl mx-auto leading-[1.1] animate-fade-in-up [animation-delay:200ms]">
+      <span class="block text-slate-900 dark:text-white"
+            data-es="Sistema de" data-en="Cloud system for">Sistema de</span>
+
+        <span id="typewriter-text" class="gradient-text font-black" aria-live="polite" aria-atomic="true">Facturación Electrónica</span><span id="typewriter-cursor" class="gradient-text font-black select-none" aria-hidden="true">|</span>
+
+      <span class="block text-slate-900 dark:text-white mt-1"
+            data-es="para tu negocio en la nube" data-en="for your business">
+        para tu negocio en la nube
+      </span>
     </h1>
 
-    <!-- Subheadline -->
-    <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in-up [animation-delay:400ms]"
-       data-es="Creamos soluciones tecnológicas personalizadas que escalan con tu empresa. De la idea a la implementación con la máxima eficiencia y diseño premium."
-       data-en="We build custom tech solutions that scale with your business. From idea to deployment with maximum efficiency and premium design.">
-      Creamos soluciones tecnológicas personalizadas que escalan con tu empresa. De la idea a la implementación con la máxima eficiencia y diseño premium.
+    <!-- ── SUBHEADLINE: qué problema soluciona ── -->
+    <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-4 leading-relaxed animate-fade-in-up [animation-delay:400ms]"
+       data-es="Emite facturas, boletas y controla tus ventas desde cualquier dispositivo, cumpliendo con la SUNAT."
+       data-en="Issue invoices, receipts and control your sales from any device, fully compliant with SUNAT.">
+      Emite facturas, boletas y controla tus ventas desde cualquier dispositivo, cumpliendo con la SUNAT.
     </p>
 
-    <!-- CTA Buttons -->
+    <!-- ── PARA QUIÉN ES ── -->
+    <p class="text-sm text-slate-500 dark:text-slate-500 mb-8 animate-fade-in-up [animation-delay:500ms]"
+       data-es="Ideal para tiendas, bodegas, ferreterías y emprendedores"
+       data-en="Ideal for stores, grocery shops, hardware stores and entrepreneurs">
+      Ideal para tiendas, bodegas, ferreterías y emprendedores
+    </p>
+
+    <!-- ── BENEFICIOS CLAVE ── -->
+    <!-- <div class="flex flex-wrap items-center justify-center gap-4 mb-10 animate-fade-in-up [animation-delay:550ms]">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-600 dark:text-green-400 text-sm font-semibold">
+        <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        <span data-es="Facturación electrónica autorizada SUNAT" data-en="SUNAT authorized e-invoicing">
+          Facturación electrónica autorizada SUNAT
+        </span>
+      </span>
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-sm font-semibold">
+        <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        <span data-es="Punto de venta rápido y fácil de usar" data-en="Fast and easy point of sale">
+          Punto de venta rápido y fácil de usar
+        </span>
+      </span>
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 text-sm font-semibold">
+        <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        <span data-es="Control de ventas e inventario" data-en="Sales and inventory control">
+          Control de ventas e inventario
+        </span>
+      </span>
+    </div> -->
+
+    <!-- ── CTAs ── -->
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up [animation-delay:600ms]">
       <a href="/contacto"
-        class="w-full sm:w-auto px-8 py-4 bg-primary text-white rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-primary/25 transition-all"
-        data-es="Empezar ahora" data-en="Get started">
-        Empezar ahora
+        class="w-full sm:w-auto px-8 py-4 bg-primary text-white rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-primary/25 hover:brightness-110 transition-all"
+        data-es="Iniciar Gratis" data-en="Start Free">
+        Iniciar Gratis
       </a>
       <a href="#services"
-        class="w-full sm:w-auto px-8 py-4 bg-slate-200 dark:bg-white/5 border border-slate-300 dark:border-white/10 rounded-xl font-bold text-lg hover:bg-slate-300 dark:hover:bg-white/10 transition-all flex items-center justify-center gap-2"
-        data-es="Ver Servicios" data-en="See Services">
-        <span class="material-symbols-outlined">play_circle</span>
-        <span data-es="Ver Servicios" data-en="See Services">Ver Servicios</span>
+        class="w-full sm:w-auto px-8 py-4 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl font-bold text-lg hover:bg-slate-200 dark:hover:bg-white/10 transition-all flex items-center justify-center gap-2"
+        data-es="Ver Demo" data-en="See Demo">
+        <span class="material-symbols-outlined text-primary">play_circle</span>
+        <span data-es="Ver Demo" data-en="See Demo">Ver Demo</span>
       </a>
     </div>
 
-    <!-- Video mockup -->
-    <div class="mt-20 relative mx-auto max-w-5xl group animate-fade-in-up [animation-delay:800ms]">
-      <div class="absolute -inset-1 from-primary to-accent-blue rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+    <!-- ── LÍNEA DE CONFIANZA ── -->
+    <div class="mt-8 animate-fade-in-up [animation-delay:700ms]">
+      <p class="inline-flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
+        <!-- Avatares apilados -->
+        <span class="flex -space-x-2">
+          <img class="w-7 h-7 rounded-full border-2 border-white dark:border-background-dark object-cover"
+               src="https://i.pravatar.cc/40?img=11" alt="Usuario" loading="lazy" />
+          <img class="w-7 h-7 rounded-full border-2 border-white dark:border-background-dark object-cover"
+               src="https://i.pravatar.cc/40?img=22" alt="Usuario" loading="lazy" />
+          <img class="w-7 h-7 rounded-full border-2 border-white dark:border-background-dark object-cover"
+               src="https://i.pravatar.cc/40?img=33" alt="Usuario" loading="lazy" />
+          <img class="w-7 h-7 rounded-full border-2 border-white dark:border-background-dark object-cover"
+               src="https://i.pravatar.cc/40?img=44" alt="Usuario" loading="lazy" />
+        </span>
+        <!-- Estrellas -->
+        <span class="flex text-yellow-400 text-xs gap-0.5" aria-label="5 estrellas">
+          ★★★★★
+        </span>
+        <span data-es="Más de 500 negocios ya facturan con nuestro sistema."
+              data-en="More than 500 businesses already invoice with our system.">
+          Más de <strong class="text-slate-700 dark:text-slate-200">500 negocios</strong> ya facturan con nuestro sistema.
+        </span>
+      </p>
+    </div>
+
+    <!-- ── VIDEO MOCKUP ── -->
+    <div class="mt-16 mb-16 relative mx-auto max-w-5xl group animate-fade-in-up [animation-delay:800ms]">
+      <div class="absolute -inset-1 bg-gradient-to-r to-accent-blue rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
       <div class="relative glass-card rounded-2xl p-2 overflow-hidden shadow-2xl">
         <video
           class="rounded-xl w-full border border-white/10"
@@ -59,40 +121,113 @@
     </div>
   </div>
 
-  <!-- Logo carousel -->
-  <div class="w-full overflow-hidden py-20 md:py-32 carousel-mask">
-    <div class="flex gap-12 md:gap-12 md:gap-24 animate-scroll whitespace-nowrap items-center">
-      <!-- Set 1 -->
-      <img src="/assets/images/sunat.png"   alt="Sunat"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
-      <img src="/assets/images/astro.svg"   alt="Astro"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
-      <img src="/assets/images/react.png"   alt="React"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
-      <img src="/assets/images/angular.png" alt="Angular"    class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
-      <img src="/assets/images/aws.webp"    alt="AWS"        class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
-      <img src="/assets/images/azure.png"   alt="Azure"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
-      <img src="/assets/images/docker.webp" alt="Docker"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
-      <img src="/assets/images/github.jpg"  alt="GitHub"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
-      <img src="/assets/images/laravel.png" alt="Laravel"    class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
-      <img src="/assets/images/nextjs.webp" alt="Next.js"    class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
-      <img src="/assets/images/node-js.jpg"   alt="Node"       class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
-      <img src="/assets/images/paypal.png"  alt="PayPal"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
-      <img src="/assets/images/postgre.png" alt="PostgreSQL" class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
-      <img src="/assets/images/vuejs.png"   alt="Vue.js"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
-      <!-- Set 2 (duplicado para loop infinito) -->
-      <img src="/assets/images/sunat.png"   alt="Sunat"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
-      <img src="/assets/images/astro.svg"   alt="Astro"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
-      <img src="/assets/images/react.png"   alt="React"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
-      <img src="/assets/images/angular.png" alt="Angular"    class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
-      <img src="/assets/images/aws.webp"    alt="AWS"        class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
-      <img src="/assets/images/azure.png"   alt="Azure"      class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
-      <img src="/assets/images/docker.webp" alt="Docker"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
-      <img src="/assets/images/github.jpg"  alt="GitHub"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
-      <img src="/assets/images/laravel.png" alt="Laravel"    class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
-      <img src="/assets/images/nextjs.webp" alt="Next.js"    class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
-      <img src="/assets/images/node-js.jpg"   alt="Node"       class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
-      <img src="/assets/images/paypal.png"  alt="PayPal"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
-      <img src="/assets/images/postgre.png" alt="PostgreSQL" class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
-      <img src="/assets/images/vuejs.png"   alt="Vue.js"     class="h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+  <!-- ── CARRUSEL DE LOGOS ── -->
+  <!-- <div class="w-full overflow-hidden py-20 md:py-28 carousel-mask">
+    <div class="flex gap-16 md:gap-24 animate-scroll whitespace-nowrap items-center">
+      
+      <img src="/assets/images/sunat.png"   alt="Sunat"      class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/astro.svg"   alt="Astro"      class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/react.png"   alt="React"      class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/angular.png" alt="Angular"    class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/aws.webp"    alt="AWS"        class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/azure.png"   alt="Azure"      class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/docker.webp" alt="Docker"     class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/github.jpg"  alt="GitHub"     class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/laravel.png" alt="Laravel"    class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/nextjs.webp" alt="Next.js"    class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/node-js.jpg" alt="Node.js"    class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/paypal.png"  alt="PayPal"     class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/postgre.png" alt="PostgreSQL" class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      <img src="/assets/images/vuejs.png"   alt="Vue.js"     class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" />
+      
+      <img src="/assets/images/sunat.png"   alt="Sunat"      class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/astro.svg"   alt="Astro"      class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/react.png"   alt="React"      class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/angular.png" alt="Angular"    class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/aws.webp"    alt="AWS"        class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/azure.png"   alt="Azure"      class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/docker.webp" alt="Docker"     class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/github.jpg"  alt="GitHub"     class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/laravel.png" alt="Laravel"    class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/nextjs.webp" alt="Next.js"    class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/node-js.jpg" alt="Node.js"    class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/paypal.png"  alt="PayPal"     class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/postgre.png" alt="PostgreSQL" class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
+      <img src="/assets/images/vuejs.png"   alt="Vue.js"     class="h-10 md:h-12 opacity-40 hover:opacity-100 transition duration-300" loading="lazy" aria-hidden="true" />
     </div>
-  </div>
+  </div> -->
+
+
+<!-- ═══════════════════════════════════════════
+     TYPEWRITER: cursor parpadeante
+     ═══════════════════════════════════════════ -->
+<style>
+  /* Cursor parpadeante */
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+  #typewriter-cursor {
+    animation: blink 0.75s step-end infinite;
+    margin-left: 2px;
+  }
+</style>
+
+<!-- ═══════════════════════════════════════════
+     TYPEWRITER: lógica JS
+     ═══════════════════════════════════════════ -->
+<script>
+  const WORDS: string[] = [
+    'Facturación Electrónica',
+    'Inventario',
+    'Gestión',
+    'Contabilidad',
+    'Punto de Venta',
+  ];
+
+  const TYPING_SPEED   = 80;   // ms por letra al escribir
+  const DELETING_SPEED = 40;   // ms por letra al borrar (más rápido)
+  const PAUSE_AFTER    = 2000; // ms de pausa con la palabra completa visible
+  const PAUSE_BEFORE   = 300;  // ms de pausa con el campo vacío antes de escribir
+
+  const el     = document.getElementById('typewriter-text')!;
+  let wordIdx  = 0;
+  let charIdx  = 0;
+  let deleting = false;
+
+  function tick() {
+    const word    = WORDS[wordIdx];
+    const current = word.substring(0, charIdx);
+    el.textContent = current;
+
+    if (!deleting) {
+      // ── Escribiendo ──
+      if (charIdx < word.length) {
+        charIdx++;
+        setTimeout(tick, TYPING_SPEED);
+      } else {
+        // Palabra completa → pausa larga y luego borrar
+        setTimeout(() => {
+          deleting = true;
+          tick();
+        }, PAUSE_AFTER);
+      }
+    } else {
+      // ── Borrando ──
+      if (charIdx > 0) {
+        charIdx--;
+        setTimeout(tick, DELETING_SPEED);
+      } else {
+        // Vacío → cambiar a la siguiente palabra
+        deleting = false;
+        wordIdx  = (wordIdx + 1) % WORDS.length;
+        setTimeout(tick, PAUSE_BEFORE);
+      }
+    }
+  }
+
+  // Arrancar después de que el usuario vea el hero
+  setTimeout(tick, 1200);
+</script>
 
 </section>

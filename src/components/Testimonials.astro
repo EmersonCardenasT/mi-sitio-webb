@@ -1,5 +1,6 @@
 ---
 // src/components/Testimonials.astro
+
 const testimonials = [
   {
     quoteEs: 'La integración del POS y la facturación electrónica transformó mi negocio. Ahora tengo control total desde mi celular.',
@@ -7,7 +8,6 @@ const testimonials = [
     name: 'Ricardo Mendez',
     role: 'CEO, FoodGroup',
     img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB-NVnnl-WBzjhzUcasO3BE1oC1iRAiMtu3--cdJEnwBAnWprhOkfZduP2EMvgBwUpTKYZ_EnRT_Z_DOzlCVSriEoNMH-hhHLVet5CSYpskg1mqoqDkm6ZaCBn8H0txwRX4iIVrnKVM5KVtnTGaaG7QAbYcPf4aUqvA5JI_S4N91ZnzCdUMpSTwUj8Ecr9NjH8b49glyRiT_tOzpoQuGjc2rw6eUVbJqEejkrJFmE0gfMYg_GR6ME7a0bkZzDV_TwqK7wciqFq4Kg',
-    featured: false,
   },
   {
     quoteEs: 'Buscábamos un partner tecnológico, no solo un proveedor. TechSoluciones entendió nuestra visión desde el día uno.',
@@ -15,7 +15,6 @@ const testimonials = [
     name: 'Ana Sofía Ortiz',
     role: 'COO, GlobalRetail',
     img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAZAuksWR-kUUf7x5_-ppH8wqIfz4XkVi8_wC7NH33-y0WeDWZDyeZIc9Bt2pGdyrjGkhzUkjDhKuoVpO0FltcvmGSCiYLt8sEHdie8giSLo8a1SlRO2u3pp15OYI7KBV4HKKbjR1i6tJXT2MM328DP8mSkcHcYMOe5v31zCnF-NQXEgM4-aE3t2KPKyVo3LC8bAxBrU4u0daf8vc5WoBmg5-c9t2UegSZDlJedcDsnJmIhMurY8F6BQJEhFfVxA9lT9BBcTXgDAA',
-    featured: true,
   },
   {
     quoteEs: 'El soporte post-venta es excepcional. Siempre están ahí para ayudarnos a crecer y escalar nuestras herramientas.',
@@ -23,62 +22,178 @@ const testimonials = [
     name: 'Carlos Duarte',
     role: 'Director IT, LogisTech',
     img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC-oTARsTdmxLHvRtrYKRW8QU6Hj90waWcvOGyFvvbngElyeKAiL8WdKNbrX6RLXM57NLBQNfQk4WzTq9yNp9oW-Ljb_mbyQXLl5o9FoCCSioEqpHfr5s7ybIqPr2WNgSG1lihksbwnM9QoN3rZPL6_i1TCSDhFiNIGTRqdj4mz66CHHAuJa51VNrQeKveZhyJCPnc1sO9S1uqzhznZyVu2SpIyFUjQAyM98npWF9hT7p1xQdt709dyleQUPMV89canq7vRKMVoNA',
-    featured: false,
+  },
+  {
+    quoteEs: 'Antes perdía horas cuadrando caja. Con TechSoluciones el cierre del día me toma 5 minutos. Increíble.',
+    quoteEn: 'I used to spend hours balancing the register. With TechSoluciones, end-of-day takes 5 minutes. Incredible.',
+    name: 'Miriam Castillo',
+    role: 'Propietaria, Bodega Castillo',
+    img: 'https://i.pravatar.cc/150?img=47',
+  },
+  {
+    quoteEs: 'Emito facturas electrónicas desde el celular en segundos. Mis clientes quedan sorprendidos de lo rápido que es.',
+    quoteEn: 'I issue electronic invoices from my phone in seconds. My clients are amazed at how fast it is.',
+    name: 'Jorge Paredes',
+    role: 'Gerente, Ferretería El Clavo',
+    img: 'https://i.pravatar.cc/150?img=52',
+  },
+  {
+    quoteEs: 'El sistema de inventario me avisa cuando un producto está por agotarse. Ya no se me va a escapar una venta perdida.',
+    quoteEn: 'The inventory system alerts me when a product is running low. I won\'t miss a lost sale again.',
+    name: 'Lucía Ríos',
+    role: 'Dueña, Tienda Naturista Ríos',
+    img: 'https://i.pravatar.cc/150?img=32',
   },
 ];
 ---
 
-<section class="py-32 reveal" id="testimonials">
-  <div class="max-w-7xl mx-auto px-4">
+<section class="py-32 reveal overflow-hidden" id="testimonials">
+  <div class="max-w-7xl mx-auto px-4 mb-16">
 
     <!-- Header -->
-    <div class="flex flex-col md:flex-row items-end justify-between mb-20 gap-8">
+    <div class="flex flex-col md:flex-row items-end justify-between gap-8">
       <div class="max-w-xl">
         <h2 class="text-primary font-bold mb-4 uppercase tracking-widest text-sm"
             data-es="TESTIMONIOS" data-en="TESTIMONIALS">TESTIMONIOS</h2>
         <h3 class="text-4xl font-black"
-            data-es="Historias de éxito con TechSoluciones"
-            data-en="Success stories with TechSoluciones">
-          Historias de éxito con TechSoluciones
+            data-es="Lo que dicen nuestros clientes"
+            data-en="What our clients say">
+          Lo que dicen nuestros clientes
         </h3>
       </div>
-      <div class="flex gap-4">
-        <button
-          id="testimonial-prev"
-          class="w-12 h-12 rounded-full border border-slate-300 dark:border-white/10 flex items-center justify-center hover:bg-primary hover:text-white transition-all"
-          aria-label="Anterior">
-          <span class="material-symbols-outlined">arrow_back</span>
-        </button>
-        <button
-          id="testimonial-next"
-          class="w-12 h-12 rounded-full border border-slate-300 dark:border-white/10 flex items-center justify-center hover:bg-primary hover:text-white transition-all"
-          aria-label="Siguiente">
-          <span class="material-symbols-outlined">arrow_forward</span>
-        </button>
+      <!-- Estrellas resumen -->
+      <div class="flex flex-col items-end gap-1">
+        <div class="flex text-yellow-400 text-2xl gap-0.5">★★★★★</div>
+        <p class="text-sm text-slate-500 dark:text-slate-400"
+           data-es="4.9 de 5 — más de 500 reseñas"
+           data-en="4.9 out of 5 — over 500 reviews">
+          4.9 de 5 — más de 500 reseñas
+        </p>
       </div>
-    </div>
-
-    <!-- Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      {testimonials.map((t) => (
-        <div class={`glass-card p-10 rounded-2xl relative ${t.featured ? 'border-primary/30 shadow-xl shadow-primary/5' : ''}`}>
-          <span class="material-symbols-outlined text-primary text-4xl mb-6 block">format_quote</span>
-          <p class="text-lg italic mb-10 text-slate-600 dark:text-slate-300 leading-relaxed"
-             data-es={`"${t.quoteEs}"`} data-en={`"${t.quoteEn}"`}>
-            "{t.quoteEs}"
-          </p>
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-full bg-slate-200 overflow-hidden flex-shrink-0">
-              <img alt={t.name} class="w-full h-full object-cover" src={t.img} loading="lazy" />
-            </div>
-            <div>
-              <h6 class="font-bold">{t.name}</h6>
-              <p class="text-xs text-slate-500">{t.role}</p>
-            </div>
-          </div>
-        </div>
-      ))}
     </div>
 
   </div>
+
+  <!-- ── CARRUSEL INFINITO ── -->
+  <div class="testimonials-track-wrapper relative">
+
+    <!-- Máscara de desvanecido izquierda y derecha -->
+    <div class="testimonials-fade-left  pointer-events-none absolute left-0  top-0 h-full w-32 md:w-48 z-10"></div>
+    <div class="testimonials-fade-right pointer-events-none absolute right-0 top-0 h-full w-32 md:w-48 z-10"></div>
+
+    <!-- Track que se mueve -->
+    <div id="testimonials-track" class="flex gap-6 w-max">
+
+      <!-- Las cards se duplican en JS para el loop infinito -->
+      {testimonials.map((t) => (
+        <div class="testimonial-card glass-card rounded-2xl p-8 flex flex-col justify-between"
+             style="width: 360px; min-height: 320px; flex-shrink: 0;">
+
+          <!-- Comillas + quote -->
+          <div>
+            <span class="material-symbols-outlined text-primary text-5xl mb-5 block">format_quote</span>
+            <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed italic"
+               data-es={`"${t.quoteEs}"`} data-en={`"${t.quoteEn}"`}>
+              "{t.quoteEs}"
+            </p>
+          </div>
+
+          <!-- Autor -->
+          <div class="flex items-center gap-3 mt-6 pt-6 border-t border-slate-200 dark:border-white/8">
+            <img
+              src={t.img}
+              alt={t.name}
+              class="w-10 h-10 rounded-full object-cover flex-shrink-0"
+              loading="lazy"
+            />
+            <div>
+              <p class="font-bold text-sm text-slate-900 dark:text-white">{t.name}</p>
+              <p class="text-xs text-slate-500">{t.role}</p>
+            </div>
+            <!-- Estrellas por card -->
+            <div class="ml-auto flex text-yellow-400 text-xs gap-px">★★★★★</div>
+          </div>
+
+        </div>
+      ))}
+
+    </div>
+  </div>
 </section>
+
+<style>
+  /* ── Fade izquierda ── */
+  .testimonials-fade-left {
+    background: linear-gradient(
+      to right,
+      var(--fade-bg, white) 0%,
+      transparent 100%
+    );
+  }
+  /* ── Fade derecha ── */
+  .testimonials-fade-right {
+    background: linear-gradient(
+      to left,
+      var(--fade-bg, white) 0%,
+      transparent 100%
+    );
+  }
+
+  /* Dark mode: la variable cambia al color de fondo oscuro */
+  :global(.dark) .testimonials-fade-left,
+  :global(.dark) .testimonials-fade-right {
+    --fade-bg: #0B0B0B;
+  }
+
+  /* Light mode explícito */
+  :global(.light) .testimonials-fade-left,
+  :global(.light) .testimonials-fade-right {
+    --fade-bg: #ffffff;
+  }
+
+  /* Animación CSS del track */
+  @keyframes scroll-testimonials {
+    from { transform: translateX(0); }
+    to   { transform: translateX(var(--scroll-dist, -50%)); }
+  }
+
+  #testimonials-track.is-animating {
+    animation: scroll-testimonials var(--scroll-duration, 35s) linear infinite;
+  }
+
+  /* Pausa al hacer hover sobre cualquier card */
+  #testimonials-track.is-animating:hover {
+    animation-play-state: paused;
+  }
+</style>
+
+<script>
+  const track = document.getElementById('testimonials-track');
+  if (track) {
+    // Duplicar las cards para que el loop sea continuo sin corte
+    const original = Array.from(track.children) as HTMLElement[];
+    original.forEach(card => {
+      const clone = card.cloneNode(true) as HTMLElement;
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+
+    // Calcular el ancho exacto del conjunto original
+    // (el 50% del total duplicado = ancho original)
+    const totalWidth = original.reduce((acc, card) => {
+      const style = getComputedStyle(card);
+      const margin = parseFloat(style.marginRight) || 0;
+      return acc + card.offsetWidth + margin + 24; // 24 = gap-6
+    }, 0);
+
+    // Ajustar la variable CSS con el ancho real en px
+    track.style.setProperty('--scroll-dist', `-${totalWidth}px`);
+
+    // Velocidad: ~180px por segundo → suave pero legible
+    const duration = Math.round(totalWidth / 120);
+    track.style.setProperty('--scroll-duration', `${duration}s`);
+
+    // Activar animación
+    track.classList.add('is-animating');
+  }
+</script>
