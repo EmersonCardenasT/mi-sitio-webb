@@ -6,55 +6,217 @@
   <div class="max-w-7xl mx-auto px-4">
 
     <div class="text-center mb-14">
-      <h2 class="text-primary font-bold tracking-widest text-sm uppercase mb-3"
-          data-es="Nuestro Portafolio" data-en="Our Portfolio">Nuestro Portafolio</h2>
-      <h3 class="text-4xl md:text-5xl font-black"
-          data-es="Proyectos Destacados" data-en="Featured Projects">Proyectos Destacados</h3>
+      <p class="text-xs font-medium tracking-[0.2em] uppercase text-gray-400 mb-2"
+         data-es="Nuestro Portafolio" data-en="Our Portfolio">
+        Nuestro Portafolio
+      </p>
+      <h2 class="font-black text-4xl md:text-5xl lg:text-6xl leading-tight"
+          data-es="Proyectos Destacados" data-en="Featured Projects">
+        Proyectos Destacados
+      </h2>
     </div>
 
-    <!-- Desktop Bento Grid -->
-    <div class="hidden md:grid bento-grid gap-4">
-      <div class="bento-item-large glass-card rounded-lg overflow-hidden relative group">
-        <img class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-             src="https://images.unsplash.com/photo-1551434678-e076c223a692" alt="E-commerce Platform" loading="lazy" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-6">
-          <h4 class="text-xl font-bold text-white" data-es="E-commerce Platform" data-en="E-commerce Platform">E-commerce Platform</h4>
-          <p class="text-white/70 text-sm" data-es="Infraestructura para retail global." data-en="Infrastructure for global retail.">Infraestructura para retail global.</p>
+    <!-- BENTO GRID -->
+    <div class="bento-grid">
+
+      <!-- HERO: grande a la izquierda -->
+      <div class="bento-item b-hero group">
+        <img
+          class="bento-img"
+          src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=900&q=80"
+          alt="E-commerce Platform"
+        />
+        <div class="bento-overlay">
+          <span class="bento-tag">E-commerce</span>
+          <h3 class="bento-name">E-commerce Platform</h3>
+          <p class="bento-desc">Infraestructura para retail global.</p>
         </div>
       </div>
 
-      <div class="bento-item-wide glass-card rounded-lg overflow-hidden relative group">
-        <img class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-             src="https://images.unsplash.com/photo-1551288049-bebda4e38f71" alt="Fintech Dashboard" loading="lazy" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-5">
-          <h4 class="text-lg font-bold text-white">Fintech Dashboard</h4>
-          <p class="text-white/70 text-sm" data-es="Analítica financiera en tiempo real." data-en="Real-time financial analytics.">Analítica financiera en tiempo real.</p>
+      <!-- SM1: pequeño arriba derecha -->
+      <div class="bento-item b-sm1 group">
+        <img
+          class="bento-img"
+          src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80"
+          alt="IoT Systems"
+        />
+        <div class="bento-overlay">
+          <span class="bento-tag">Hardware</span>
+          <h3 class="bento-name">IoT Systems</h3>
+          <p class="bento-desc">Dispositivos conectados a escala.</p>
         </div>
       </div>
 
-      <div class="glass-card rounded-lg overflow-hidden relative group">
-        <img class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-             src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="Tech project" loading="lazy" />
-      </div>
-
-      <div class="glass-card rounded-lg overflow-hidden relative group">
-        <img class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
-             src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" alt="Tech team" loading="lazy" />
-      </div>
-    </div>
-
-    <!-- Mobile grid -->
-    <div class="grid md:hidden grid-cols-1 gap-5">
-      {[
-        'https://images.unsplash.com/photo-1551434678-e076c223a692',
-        'https://images.unsplash.com/photo-1551288049-bebda4e38f71',
-        'https://images.unsplash.com/photo-1518770660439-4636190af475',
-      ].map(src => (
-        <div class="aspect-video glass-card rounded-lg overflow-hidden">
-          <img class="w-full h-full object-cover" src={src} loading="lazy" alt="Portfolio project" />
+      <!-- TALL: vertical derecha, ocupa 2 filas -->
+      <div class="bento-item b-tall group">
+        <img
+          class="bento-img"
+          src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80"
+          alt="Data Platform"
+        />
+        <div class="bento-overlay">
+          <span class="bento-tag">Analytics</span>
+          <h3 class="bento-name">Data Platform</h3>
+          <p class="bento-desc">Visualización de datos empresariales.</p>
         </div>
-      ))}
-    </div>
+      </div>
 
+      <!-- WIDE: ancho abajo izquierda -->
+      <div class="bento-item b-wide group">
+        <img
+          class="bento-img"
+          src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80"
+          alt="Fintech Dashboard"
+        />
+        <div class="bento-overlay">
+          <span class="bento-tag">Fintech</span>
+          <h3 class="bento-name">Fintech Dashboard</h3>
+          <p class="bento-desc">Analítica financiera en tiempo real.</p>
+        </div>
+      </div>
+
+      <!-- SM2: pequeño abajo centro -->
+      <div class="bento-item b-sm2 group">
+        <img
+          class="bento-img"
+          src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80"
+          alt="Team Workspace"
+        />
+        <div class="bento-overlay">
+          <span class="bento-tag">SaaS</span>
+          <h3 class="bento-name">Team Workspace</h3>
+          <p class="bento-desc">Productividad distribuida.</p>
+        </div>
+      </div>
+
+    </div>
   </div>
 </section>
+
+<style>
+  /* ── BENTO BASE ─────────────────────────────────── */
+  .bento-grid {
+    display: grid;
+    gap: 12px;
+
+    /* Móvil: 1 columna, apilado */
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "hero"
+      "sm1"
+      "sm2"
+      "wide"
+      "tall";
+  }
+
+  /* Tablet: 2 columnas */
+  @media (min-width: 640px) {
+    .bento-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 240px 240px 240px;
+      grid-template-areas:
+        "hero hero"
+        "sm1  sm2"
+        "wide tall";
+    }
+  }
+
+  /* Laptop / Desktop: 3 columnas asimétricas */
+  @media (min-width: 900px) {
+    .bento-grid {
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 260px;
+      grid-template-areas:
+        "hero  sm1  tall"
+        "wide  sm2  tall";
+    }
+  }
+
+  /* PC grande */
+  @media (min-width: 1280px) {
+    .bento-grid {
+      grid-template-columns: 2.2fr 1fr 1fr;
+      grid-template-rows: 300px 270px;
+    }
+  }
+
+  /* ── ITEM ───────────────────────────────────────── */
+  .bento-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #111;
+  }
+
+  .b-hero { grid-area: hero; }
+  .b-wide { grid-area: wide; }
+  .b-sm1  { grid-area: sm1;  }
+  .b-sm2  { grid-area: sm2;  }
+  .b-tall { grid-area: tall; }
+
+  /* Altura mínima en móvil */
+  @media (max-width: 639px) {
+    .bento-item { min-height: 200px; }
+    .b-hero     { min-height: 280px; }
+  }
+
+  /* ── IMAGEN ─────────────────────────────────────── */
+  .bento-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.9);
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                filter 0.4s ease;
+  }
+
+  .group:hover .bento-img {
+    transform: scale(1.06);
+    filter: brightness(1);
+  }
+
+  /* ── OVERLAY ────────────────────────────────────── */
+  .bento-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.78) 0%,
+      rgba(0, 0, 0, 0.08) 50%,
+      transparent 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.25rem;
+  }
+
+  .bento-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    border: 0.5px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    padding: 3px 8px;
+    margin-bottom: 6px;
+    width: fit-content;
+  }
+
+  .bento-name {
+    font-weight: 700;
+    font-size: clamp(0.9rem, 1.5vw, 1.15rem);
+    color: #fff;
+    margin: 0 0 4px;
+    line-height: 1.2;
+  }
+
+  .bento-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0;
+  }
+</style>

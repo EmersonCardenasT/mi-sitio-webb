@@ -1,58 +1,347 @@
 ---
 // src/components/WhyUs.astro
+
 const cards = [
-  { icon: 'workspace_premium', color: 'primary',     side: 'left',  titleEs: 'Experiencia Comprobada', titleEn: 'Proven Experience',    descEs: 'Más de una década transformando negocios con soluciones robustas y casos de éxito reales.', descEn: 'Over a decade transforming businesses with robust solutions and real success stories.' },
-  { icon: 'support_agent',     color: 'accent-blue', side: 'left',  titleEs: 'Soporte 24/7',            titleEn: '24/7 Support',          descEs: 'Un equipo técnico dedicado siempre disponible para asegurar que tu operación nunca se detenga.', descEn: 'A dedicated technical team always available to ensure your operation never stops.' },
-  { icon: 'rocket_launch',     color: 'accent-cyan', side: 'right', titleEs: 'Tecnología de Vanguardia', titleEn: 'Cutting-Edge Tech',     descEs: 'Utilizamos frameworks modernos para garantizar velocidad, seguridad y escalabilidad.', descEn: 'We use modern frameworks to ensure speed, security, and scalability.' },
-  { icon: 'query_stats',       color: 'primary',     side: 'right', titleEs: 'Resultados Medibles',     titleEn: 'Measurable Results',    descEs: 'Software diseñado con KPIs en mente para optimizar el retorno de inversión.', descEn: 'Software designed with KPIs in mind to optimize return on investment.' },
+  { icon: 'workspace_premium', side: 'left',  titleEs: 'Experiencia Comprobada',  titleEn: 'Proven Experience'    },
+  { icon: 'handshake',         side: 'left',  titleEs: 'Compromiso Total',         titleEn: 'Total Commitment'     },
+  { icon: 'cloud',     side: 'left',  titleEs: 'Servicio en la nube',             titleEn: 'Cloud Service'         },
+  { icon: 'rocket_launch',     side: 'right', titleEs: 'Tecnología de Vanguardia', titleEn: 'Cutting-Edge Tech'    },
+  { icon: 'query_stats',       side: 'right', titleEs: 'Resultados Medibles',      titleEn: 'Measurable Results'   },
+  { icon: 'shield_lock',       side: 'right', titleEs: 'Seguridad de Datos',       titleEn: 'Data Security'        },
 ];
+
 const leftCards  = cards.filter(c => c.side === 'left');
 const rightCards = cards.filter(c => c.side === 'right');
 ---
 
 <section class="py-32 bg-slate-100/50 dark:bg-white/[0.01] reveal" id="why-choose-us">
   <div class="max-w-7xl mx-auto px-4">
+
+    <!-- Header -->
     <div class="text-center mb-24">
       <h2 class="text-primary font-bold tracking-widest text-sm uppercase mb-3"
-          data-es="¿Por qué elegirnos?" data-en="Why choose us?">¿Por qué elegirnos?</h2>
+          data-es="¿Por qué elegirnos?" data-en="Why choose us?">
+        ¿Por qué elegirnos?
+      </h2>
       <h3 class="text-4xl md:text-5xl font-black"
-          data-es="Tu socio estratégico en el mundo digital" data-en="Your strategic partner in the digital world">
+          data-es="Tu socio estratégico en el mundo digital"
+          data-en="Your strategic partner in the digital world">
         Tu socio estratégico en el mundo digital
       </h3>
     </div>
 
-    <div class="grid lg:grid-cols-3 gap-16 items-center">
-      <!-- Left cards -->
-      <div class="space-y-8">
-        {leftCards.map(c => (
-          <div class="glass-card p-8 rounded-2xl border-white/20 shadow-lg hover:-translate-y-2 transition-all duration-300">
-            <div class={`w-14 h-14 rounded-2xl bg-${c.color}/10 flex items-center justify-center text-${c.color} mb-5`}>
-              <span class="material-symbols-outlined text-4xl">{c.icon}</span>
+    <!-- Desktop layout: cards far apart, big center -->
+    <div class="why-layout hidden lg:grid items-center"
+         style="grid-template-columns: 1fr 260px 1fr; gap: 0; position: relative;">
+
+      <!-- LEFT CARDS -->
+      <div class="left-col flex flex-col gap-8 items-end" style="padding-right: 160px;">
+        {leftCards.map((c, i) => (
+          <div class="why-card glass-card rounded-2xl shadow-lg hover:-translate-y-1 transition-all duration-300"
+               style="width: 180px;" data-side="left" data-index={i}>
+            <div class="flex flex-col items-center justify-center gap-3 p-5">
+              <div class="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined" style="font-size:24px;">{c.icon}</span>
+              </div>
+              <h4 class="text-xs font-bold text-center leading-tight"
+                  data-es={c.titleEs} data-en={c.titleEn}>{c.titleEs}</h4>
             </div>
-            <h4 class="text-xl font-bold mb-3" data-es={c.titleEs} data-en={c.titleEn}>{c.titleEs}</h4>
-            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed" data-es={c.descEs} data-en={c.descEn}>{c.descEs}</p>
           </div>
         ))}
       </div>
 
-      <!-- Center image -->
-      <div class="relative flex justify-center">
-        <div class="absolute w-72 h-72 bg-primary/10 blur-[120px] rounded-full"></div>
-        <img src="/assets/images/mobile.png" class="relative z-10 max-w-md drop-shadow-2xl w-full" alt="Software multiplataforma" loading="lazy" />
+      <!-- CENTER: canvas + image stacked -->
+      <div class="center-col relative flex items-center justify-center" style="height: 560px;">
+        <!-- Canvas covers the full row width via absolute positioning -->
+        <canvas
+          id="why-canvas"
+          class="absolute pointer-events-none"
+          style="top:0; left:0; width:100%; height:100%;"
+        ></canvas>
+
+        <!-- Phone image on top -->
+        <div class="relative z-10 flex items-center justify-center">
+          <div class="absolute w-56 h-56 rounded-full"
+               style="background: radial-gradient(circle, rgba(99,102,241,0.25) 0%, rgba(139,92,246,0.1) 50%, transparent 75%); filter: blur(30px);"></div>
+          <img
+            src="/assets/images/computing-cloud.jpg"
+            class="relative z-10 w-62 drop-shadow-2xl"
+            alt="Software multiplataforma"
+            loading="lazy"
+          />
+        </div>
       </div>
 
-      <!-- Right cards -->
-      <div class="space-y-8">
-        {rightCards.map(c => (
-          <div class="glass-card p-8 rounded-2xl border-white/20 shadow-lg hover:-translate-y-2 transition-all duration-300">
-            <div class={`w-14 h-14 rounded-2xl bg-${c.color}/10 flex items-center justify-center text-${c.color} mb-5`}>
-              <span class="material-symbols-outlined text-4xl">{c.icon}</span>
+      <!-- RIGHT CARDS -->
+      <div class="right-col flex flex-col gap-8 items-start" style="padding-left: 160px;">
+        {rightCards.map((c, i) => (
+          <div class="why-card glass-card rounded-2xl shadow-lg hover:-translate-y-1 transition-all duration-300"
+               style="width: 180px;" data-side="right" data-index={i}>
+            <div class="flex flex-col items-center justify-center gap-3 p-5">
+              <div class="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined" style="font-size:24px;">{c.icon}</span>
+              </div>
+              <h4 class="text-xs font-bold text-center leading-tight"
+                  data-es={c.titleEs} data-en={c.titleEn}>{c.titleEs}</h4>
             </div>
-            <h4 class="text-xl font-bold mb-3" data-es={c.titleEs} data-en={c.titleEn}>{c.titleEs}</h4>
-            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed" data-es={c.descEs} data-en={c.descEn}>{c.descEs}</p>
           </div>
         ))}
       </div>
     </div>
+
+    <!-- Mobile fallback -->
+    <div class="lg:hidden grid grid-cols-2 sm:grid-cols-3 gap-4">
+      {cards.map((c) => (
+        <div class="glass-card rounded-2xl shadow-md p-5 flex flex-col items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined" style="font-size:22px;">{c.icon}</span>
+          </div>
+          <h4 class="text-xs font-bold text-center leading-tight"
+              data-es={c.titleEs} data-en={c.titleEn}>{c.titleEs}</h4>
+        </div>
+      ))}
+    </div>
+
   </div>
 </section>
+
+<style>
+  @keyframes orbPulse {
+    0%, 100% { transform: scale(1);   opacity: 0.8; }
+    50%       { transform: scale(1.15); opacity: 0.5; }
+  }
+</style>
+
+<script>
+(function () {
+  function init() {
+    const layout   = document.querySelector('.why-layout') as HTMLElement | null;
+    const canvas   = document.getElementById('why-canvas') as HTMLCanvasElement | null;
+    const leftCol  = document.querySelector('.left-col')   as HTMLElement | null;
+    const rightCol = document.querySelector('.right-col')  as HTMLElement | null;
+    const centerCol = document.querySelector('.center-col') as HTMLElement | null;
+    if (!layout || !canvas || !leftCol || !rightCol || !centerCol) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // ── Resize canvas to cover the full layout row ──────────────────────
+    function resize() {
+      const rect = layout!.getBoundingClientRect();
+      canvas!.width  = rect.width;
+      canvas!.height = rect.height;
+      // Stretch canvas element back to fill center col
+      // But position it relative to layout start
+      const centerRect = centerCol!.getBoundingClientRect();
+      const layoutRect = layout!.getBoundingClientRect();
+      canvas!.style.left   = `${-(centerRect.left - layoutRect.left)}px`;
+      canvas!.style.width  = `${rect.width}px`;
+      canvas!.style.height = `${rect.height}px`;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    // ── Collect card anchor points ───────────────────────────────────────
+    function getAnchors() {
+      const layoutRect  = layout!.getBoundingClientRect();
+      const centerRect  = centerCol!.getBoundingClientRect();
+      const cx = centerRect.left - layoutRect.left + centerRect.width  / 2;
+      const cy = centerRect.top  - layoutRect.top  + centerRect.height / 2;
+
+      const lCards = Array.from(leftCol!.querySelectorAll('.why-card'));
+      const rCards = Array.from(rightCol!.querySelectorAll('.why-card'));
+
+      const anchors: { x: number; y: number; side: 'left' | 'right' }[] = [];
+
+      lCards.forEach(el => {
+        const r = (el as HTMLElement).getBoundingClientRect();
+        anchors.push({
+          x: r.right - layoutRect.left,   // right edge of card
+          y: r.top   - layoutRect.top + r.height / 2,
+          side: 'left'
+        });
+      });
+
+      rCards.forEach(el => {
+        const r = (el as HTMLElement).getBoundingClientRect();
+        anchors.push({
+          x: r.left  - layoutRect.left,   // left edge of card
+          y: r.top   - layoutRect.top + r.height / 2,
+          side: 'right'
+        });
+      });
+
+      return { anchors, cx, cy };
+    }
+
+    // ── Per-path traveling dot state ─────────────────────────────────────
+    // Each path has an independent t (0→1) that loops endlessly
+    const speeds = [0.0028, 0.0022, 0.0031, 0.0025, 0.0029, 0.0020];
+    const phases = [0.00,   0.38,   0.65,   0.18,   0.52,   0.82  ];
+    const ts     = phases.slice(); // current t per path
+
+    // ── Cubic bezier point helper ─────────────────────────────────────────
+    function bezierPoint(
+      t: number,
+      p0x: number, p0y: number,
+      cp1x: number, cp1y: number,
+      cp2x: number, cp2y: number,
+      p3x: number, p3y: number
+    ) {
+      const u = 1 - t;
+      const x = u*u*u*p0x + 3*u*u*t*cp1x + 3*u*t*t*cp2x + t*t*t*p3x;
+      const y = u*u*u*p0y + 3*u*u*t*cp1y + 3*u*t*t*cp2y + t*t*t*p3y;
+      return { x, y };
+    }
+
+    // ── Build control points for a smooth bezier from card to center ──────
+    function getControlPoints(
+      ax: number, ay: number,
+      cx: number, cy: number,
+      side: 'left' | 'right'
+    ) {
+      const pull = (cx - ax) * 0.55; // horizontal pull
+      const cp1x = ax + (side === 'left' ? pull * 0.7 : pull * 0.7);
+      const cp1y = ay;
+      const cp2x = cx - (side === 'left' ? pull * 0.3 : pull * 0.3);
+      const cp2y = cy;
+      return { cp1x, cp1y, cp2x, cp2y };
+    }
+
+    // ── Draw gradient comet along path ────────────────────────────────────
+    function drawComet(
+      ax: number, ay: number,
+      cp1x: number, cp1y: number,
+      cp2x: number, cp2y: number,
+      cx: number, cy: number,
+      t: number
+    ) {
+      const TAIL = 0.18; // length of the comet tail in t-units
+      const steps = 40;
+      const tStart = Math.max(0, t - TAIL);
+      const tEnd   = t;
+
+      ctx!.save();
+      ctx!.lineWidth   = 2.5;
+      ctx!.lineCap     = 'round';
+      ctx!.lineJoin    = 'round';
+
+      for (let i = 0; i < steps; i++) {
+        const ta = tStart + (tEnd - tStart) * (i     / steps);
+        const tb = tStart + (tEnd - tStart) * ((i+1) / steps);
+        const pa = bezierPoint(ta, ax, ay, cp1x, cp1y, cp2x, cp2y, cx, cy);
+        const pb = bezierPoint(tb, ax, ay, cp1x, cp1y, cp2x, cp2y, cx, cy);
+
+        const alpha = i / steps; // 0 = tail start (transparent), 1 = head (opaque)
+
+        // Purple → blue gradient
+        const r = Math.round(139 + (99  - 139) * alpha);
+        const g = Math.round(92  + (102 -  92) * alpha);
+        const b = Math.round(246 + (241 - 246) * alpha);
+
+        ctx!.beginPath();
+        ctx!.moveTo(pa.x, pa.y);
+        ctx!.lineTo(pb.x, pb.y);
+        ctx!.strokeStyle = `rgba(${r},${g},${b},${alpha * 0.95})`;
+        ctx!.stroke();
+      }
+
+      // Bright head dot
+      const head = bezierPoint(t, ax, ay, cp1x, cp1y, cp2x, cp2y, cx, cy);
+      const headGrad = ctx!.createRadialGradient(head.x, head.y, 0, head.x, head.y, 6);
+      headGrad.addColorStop(0,   'rgba(200,180,255,1)');
+      headGrad.addColorStop(0.4, 'rgba(139,92,246,0.8)');
+      headGrad.addColorStop(1,   'rgba(99,102,241,0)');
+      ctx!.beginPath();
+      ctx!.arc(head.x, head.y, 6, 0, Math.PI * 2);
+      ctx!.fillStyle = headGrad;
+      ctx!.fill();
+
+      ctx!.restore();
+    }
+
+    // ── Draw static base lines ─────────────────────────────────────────────
+    function drawBaseLine(
+      ax: number, ay: number,
+      cp1x: number, cp1y: number,
+      cp2x: number, cp2y: number,
+      cx: number, cy: number
+    ) {
+      ctx!.save();
+      ctx!.beginPath();
+      ctx!.moveTo(ax, ay);
+      ctx!.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, cx, cy);
+
+      // Gradient along line: purple at card end, blue at center
+      const grad = ctx!.createLinearGradient(ax, ay, cx, cy);
+      grad.addColorStop(0,   'rgba(139,92,246,0.35)');
+      grad.addColorStop(0.5, 'rgba(118,97,243,0.25)');
+      grad.addColorStop(1,   'rgba(99,102,241,0.35)');
+
+      ctx!.strokeStyle = grad;
+      ctx!.lineWidth   = 1.5;
+      ctx!.lineCap     = 'round';
+      ctx!.stroke();
+      ctx!.restore();
+    }
+
+    // ── Center orb ────────────────────────────────────────────────────────
+    function drawOrb(cx: number, cy: number) {
+      // Outer soft halo
+      const outer = ctx!.createRadialGradient(cx, cy, 0, cx, cy, 48);
+      outer.addColorStop(0,   'rgba(139,92,246,0.18)');
+      outer.addColorStop(0.5, 'rgba(99,102,241,0.08)');
+      outer.addColorStop(1,   'rgba(99,102,241,0)');
+      ctx!.beginPath();
+      ctx!.arc(cx, cy, 48, 0, Math.PI * 2);
+      ctx!.fillStyle = outer;
+      ctx!.fill();
+
+      // Inner ring
+      const inner = ctx!.createRadialGradient(cx, cy, 0, cx, cy, 18);
+      inner.addColorStop(0,   'rgba(200,180,255,0.9)');
+      inner.addColorStop(0.5, 'rgba(139,92,246,0.6)');
+      inner.addColorStop(1,   'rgba(99,102,241,0)');
+      ctx!.beginPath();
+      ctx!.arc(cx, cy, 18, 0, Math.PI * 2);
+      ctx!.fillStyle = inner;
+      ctx!.fill();
+    }
+
+    // ── Animation loop ────────────────────────────────────────────────────
+    function frame() {
+      const W = canvas!.width;
+      const H = canvas!.height;
+      ctx!.clearRect(0, 0, W, H);
+
+      const { anchors, cx, cy } = getAnchors();
+
+      // Draw base lines first (under comets)
+      anchors.forEach(({ x: ax, y: ay, side }) => {
+        const { cp1x, cp1y, cp2x, cp2y } = getControlPoints(ax, ay, cx, cy, side);
+        drawBaseLine(ax, ay, cp1x, cp1y, cp2x, cp2y, cx, cy);
+      });
+
+      // Draw orb
+      drawOrb(cx, cy);
+
+      // Draw traveling comets
+      anchors.forEach(({ x: ax, y: ay, side }, i) => {
+        const { cp1x, cp1y, cp2x, cp2y } = getControlPoints(ax, ay, cx, cy, side);
+        drawComet(ax, ay, cp1x, cp1y, cp2x, cp2y, cx, cy, ts[i]);
+        ts[i] = (ts[i] + speeds[i]) % 1; // loop seamlessly 0→1
+      });
+
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>

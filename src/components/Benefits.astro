@@ -4,26 +4,50 @@
 const benefits = [
   {
     icon: 'cloud_upload',
-    titleEs: 'Sin descargas',
-    titleEn: 'No downloads',
-    descEs: 'Accede desde cualquier dispositivo y lugar mientras proteges toda tu información en la nube #1 del mundo.',
-    descEn: 'Access from any device while protecting all your data in the world\'s #1 cloud.',
+    titleEs: 'Acceso desde la nube',
+    titleEn: 'Cloud access',
+    descEs: 'Tus soluciones disponibles desde cualquier dispositivo y lugar, con la seguridad y escalabilidad de la nube #1 del mundo.',
+    descEn: 'Your solutions available from any device, secured and scaled on the world\'s #1 cloud.',
     shadow: 'box-shadow: 0 8px 20px -4px rgba(0,0,0,0.08);',
   },
   {
     icon: 'touch_app',
-    titleEs: 'De fácil manejo',
-    titleEn: 'Easy to use',
-    descEs: 'No necesitas conocimiento previo, así sea tu primera vez con un sistema, este sí lo entiendes a la primera.',
-    descEn: 'No prior knowledge needed — you\'ll get it on the first try.',
+    titleEs: 'Interfaces intuitivas',
+    titleEn: 'Intuitive interfaces',
+    descEs: 'Diseñamos cada producto pensando en el usuario final: sin curvas de aprendizaje, sin manuales interminables.',
+    descEn: 'Every product designed for the end user — no steep learning curves, no endless manuals.',
     shadow: 'box-shadow: 0 8px 24px -2px rgba(0,0,0,0.10), -6px 0 16px -6px rgba(0,0,0,0.06), 6px 0 16px -6px rgba(0,0,0,0.06);',
   },
   {
-    icon: 'support_agent',
-    titleEs: 'Soporte gratis 24/7',
-    titleEn: 'Free 24/7 support',
-    descEs: 'Recibe asesoría de un equipo experto por teléfono, email y chat, todo sin pagar ningún sol de más.',
-    descEn: 'Expert advice by phone, email and chat at no extra cost.',
+  icon: 'support_agent',
+  titleEs: 'Soporte directo',
+  titleEn: 'Direct support',
+  descEs: 'Atención directa para resolver dudas y ayudarte a sacar el máximo provecho del sistema.',
+  descEn: 'Direct assistance to help you resolve questions and get the most out of the system.',
+  shadow: 'box-shadow: 0 8px 20px -4px rgba(0,0,0,0.08);',
+},
+  {
+    icon: 'autorenew',
+    titleEs: 'Actualizaciones continuas',
+    titleEn: 'Continuous updates',
+    descEs: 'Nuestras soluciones evolucionan contigo. Nuevas funcionalidades y mejoras sin interrumpir tu operación.',
+    descEn: 'Our solutions evolve with you — new features and improvements without downtime.',
+    shadow: 'box-shadow: 0 8px 20px -4px rgba(0,0,0,0.08);',
+  },
+  {
+  icon: 'settings',
+  titleEs: 'Sistema adaptable',
+  titleEn: 'Adaptable system',
+  descEs: 'El sistema está diseñado para ajustarse a las necesidades de tu negocio y seguir mejorando con el tiempo.',
+  descEn: 'The system is designed to adapt to your business needs and keep improving over time.',
+  shadow: 'box-shadow: 0 8px 24px -2px rgba(0,0,0,0.10), -6px 0 16px -6px rgba(0,0,0,0.06), 6px 0 16px -6px rgba(0,0,0,0.06);',
+},
+  {
+    icon: 'verified_user',
+    titleEs: 'Seguridad garantizada',
+    titleEn: 'Guaranteed security',
+    descEs: 'Cada proyecto cumple con los más altos estándares de seguridad y normativas vigentes para proteger tus datos.',
+    descEn: 'Every project meets the highest security standards and current regulations to protect your data.',
     shadow: 'box-shadow: 0 8px 20px -4px rgba(0,0,0,0.08);',
   },
 ];
@@ -32,39 +56,33 @@ const benefits = [
 <section class="py-16 md:py-24 reveal">
   <div class="max-w-7xl mx-auto px-4">
 
-    <!-- Encabezado -->
-    <!-- <div class="text-center mb-12">
-      <h2 class="text-primary font-bold tracking-widest text-sm uppercase mb-3"
-          data-es="¿POR QUÉ ELEGIRNOS?" data-en="WHY CHOOSE US?">
-        ¿POR QUÉ ELEGIRNOS?
-      </h2>
-      <h3 class="text-3xl md:text-4xl font-black"
-          data-es="Todo lo que tu negocio necesita"
-          data-en="Everything your business needs">
-        Todo lo que tu negocio necesita
-      </h3>
-    </div> -->
-
-    <!-- Grid 3 columnas -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {benefits.map((b) => (
-        <div class="glass-card p-8 rounded-2xl group"
-             style={`border: none; ${b.shadow}`}>
+        <div
+          class="glass-card p-10 rounded-2xl text-center group flex flex-col items-center"
+          style={`border: none; ${b.shadow}`}
+        >
 
           <!-- Icono -->
-          <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:scale-110 transition-transform duration-300">
-            <span class="material-symbols-outlined text-4xl">{b.icon}</span>
+          <div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform duration-300">
+            <span class="material-symbols-outlined text-5xl">{b.icon}</span>
           </div>
 
           <!-- Título -->
-          <h4 class="text-lg font-bold mb-3"
-              data-es={b.titleEs} data-en={b.titleEn}>
+          <h4
+            class="text-lg font-bold mb-3 text-center"
+            data-es={b.titleEs}
+            data-en={b.titleEn}
+          >
             {b.titleEs}
           </h4>
 
           <!-- Descripción -->
-          <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed"
-             data-es={b.descEs} data-en={b.descEn}>
+          <p
+            class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed text-center max-w-xs"
+            data-es={b.descEs}
+            data-en={b.descEn}
+          >
             {b.descEs}
           </p>
 

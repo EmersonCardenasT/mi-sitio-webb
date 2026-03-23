@@ -5,23 +5,28 @@ import AboutHero from '../components/about/AboutHero.astro';
 import CompanyHistory from '../components/about/CompanyHistory.astro';
 import ValuesSection from '../components/about/ValuesSection.astro';
 import TeamSection from '../components/about/TeamSection.astro';
-import Stats from '../components/Stats.astro';
+import Stats from '../components/StatsAnimated.astro';
 import CTA from '../components/CTA.astro';
+import Testimonials from '@/components/Testimonials.astro';
+import Content from '@/components/about/Content.astro';
 ---
 
 <Layout
   title="Nosotros - TechSoluciones"
   description="Conoce al equipo detrás de TechSoluciones. Más de una década transformando empresas con tecnología de vanguardia en Perú."
 >
-  <AboutHero />
-  <Stats />
-  <CompanyHistory />
+
+<Content/>
+  <!-- <AboutHero />
+    <Stats />
+    
   <ValuesSection />
-  <TeamSection />
-  <CTA
-  title="Empieza a digitalizar tu negocio hoy"
-  description="Miles de negocios ya utilizan nuestro sistema para facturar y gestionar sus ventas de forma simple."
-  buttonText="Probar el sistema"
-  link="/demo"
-/>
+  
+   <Testimonials /> -->
+    <!-- <CTA
+    title="Empieza a digitalizar tu negocio hoy"
+    description="Miles de negocios ya utilizan nuestro sistema para facturar y gestionar sus ventas de forma simple."
+    buttonText="Probar el sistema"
+    link="/demo"
+  /> -->
 </Layout>
