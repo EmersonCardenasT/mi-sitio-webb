@@ -1,0 +1,633 @@
+---
+// ServicesDetailed.astro
+
+const services = [
+  {
+    id: 1,
+    title: "Landing Pages",
+    subtitle: "Conversión Directa",
+    description: "Diseño de alto impacto enfocado en convertir visitantes en clientes con carga ultra rápida.",
+    image: "assets/images/ilustracion-computing.jpg",
+    features: [
+      "Diseño Responsive",
+      "Optimización CRO",
+      "Carga < 1s"
+    ],
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <path d="M3 9h18M9 21V9"/>
+    </svg>`,
+    gradient: "from-blue-500 to-cyan-500"
+  },
+  {
+    id: 2,
+    title: "Sitios Web 3D",
+    subtitle: "Experiencia Inmersiva",
+    description: "Experiencias 3D interactivas que cautivan a tu audiencia usando WebGL y Three.js.",
+    image: "assets/images/computing-cloud.jpg",
+    features: [
+      "Modelos 3D",
+      "WebGL / Three.js",
+      "Fluidez 60 FPS"
+    ],
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+      <line x1="12" y1="22.08" x2="12" y2="12"/>
+    </svg>`,
+    gradient: "from-emerald-500 to-teal-500"
+  },
+  {
+    id: 3,
+    title: "Diseño a Medida",
+    subtitle: "UI/UX Premium",
+    description: "Interfaces únicas centradas en el usuario con atención obsesiva a cada detalle visual.",
+    image: "assets/images/mobile.png",
+    features: [
+      "Diseño Exclusivo",
+      "Figma Prototyping",
+      "Accesibilidad"
+    ],
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+      <path d="M2 2l7.586 7.586"/>
+      <circle cx="11" cy="11" r="2"/>
+    </svg>`,
+    gradient: "from-orange-500 to-red-500"
+  }
+];
+
+const keyFeatures = [
+  {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M12 6v6l4 2"/>
+    </svg>`,
+    title: "Modo Oscuro & Claro",
+    description: "Experiencia perfecta en cualquier preferencia de visualización",
+    color: "blue"
+  },
+  {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>`,
+    title: "Multi-Idioma",
+    description: "Alcance global con soporte i18n nativo",
+    color: "purple"
+  },
+  {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+    </svg>`,
+    title: "Animaciones Fluidas",
+    description: "Transiciones suaves con rendimiento optimizado",
+    color: "emerald"
+  },
+  {
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="16 18 22 12 16 6"/>
+      <polyline points="8 6 2 12 8 18"/>
+    </svg>`,
+    title: "Código Limpio",
+    description: "Arquitectura mantenible y escalable",
+    color: "orange"
+  }
+];
+---
+
+<section class="services-detailed-section">
+  <div class="services-detailed-container">
+    
+    <!-- Header -->
+    <div class="services-header">
+      <span class="services-badge">Servicios Principales</span>
+      <h2 class="services-main-title">
+        Construimos <span class="highlight-text">experiencias digitales excepcionales</span>
+      </h2>
+      <p class="services-main-subtitle">
+        Desde el concepto hasta el lanzamiento, cada proyecto es una obra de arte funcional
+      </p>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="services-grid">
+      {services.map((service, index) => (
+        <article class="service-card" data-index={index}>
+          <div class="service-image-container">
+            <img src={service.image} alt={service.title} class="service-image" loading="lazy" />
+            <div class="service-image-overlay"></div>
+          </div>
+          
+          <div class="service-body">
+            <div class={`service-icon-wrapper gradient-${service.id}`}>
+              <div class="service-icon" set:html={service.icon} />
+            </div>
+
+            <div class="service-content">
+              <h3 class="service-title">{service.title}</h3>
+              <p class="service-subtitle">{service.subtitle}</p>
+              <p class="service-description">{service.description}</p>
+
+              <ul class="service-features">
+                {service.features.map((feature) => (
+                  <li class="service-feature-item">
+                    <svg class="feature-check" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M5 13l4 4L19 7" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <a 
+                href="https://wa.me/51926420043?text=Hola,%20quisiera%20más%20información%20sobre%20tus%20servicios" 
+                target="_blank" 
+                class="service-cta-btn"
+              >
+                <span>Más información</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+        </article>
+      ))}
+    </div>
+
+    <!-- Key Features -->
+    <div class="key-features-section">
+      <h3 class="key-features-title">Características Esenciales en Cada Proyecto</h3>
+      <div class="key-features-grid">
+        {keyFeatures.map((feature) => (
+          <div class={`key-feature-card feature-${feature.color}`}>
+            <div class="key-feature-icon" set:html={feature.icon} />
+            <h4 class="key-feature-title">{feature.title}</h4>
+            <p class="key-feature-description">{feature.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.services-detailed-section {
+  position: relative;
+  padding: 8rem 1.5rem;
+  background: white;
+  overflow: hidden;
+}
+
+:global(.dark) .services-detailed-section {
+  background: #0a0a0a;
+}
+
+.services-detailed-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.services-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.services-badge {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #2563eb;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.5rem;
+}
+
+:global(.dark) .services-badge {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+.services-main-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: black;
+  margin-bottom: 1rem;
+}
+
+:global(.dark) .services-main-title {
+  color: white;
+}
+
+@media (min-width: 768px) {
+  .services-main-title {
+    font-size: 3.5rem;
+  }
+}
+
+.highlight-text {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #2563eb, #3b82f6, #60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 3s infinite;
+  background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.services-main-subtitle {
+  font-size: 1.1rem;
+  color: rgba(0, 0, 0, 0.6);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+:global(.dark) .services-main-subtitle {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* SERVICES GRID */
+.services-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+  margin-bottom: 6rem;
+}
+
+/* SERVICE CARD */
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 0;
+  transition: all 0.4s;
+}
+
+@media (min-width: 1024px) {
+  .service-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 5rem;
+  }
+
+  .service-card:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+}
+
+.service-image-container {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+@media (min-width: 1024px) {
+  .service-image-container {
+    width: 50%;
+    aspect-ratio: 16/10;
+  }
+}
+
+.service-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+
+.service-card:hover .service-image {
+  transform: scale(1.05);
+}
+
+.service-image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+@media (max-width: 1023px) {
+  .service-image-overlay {
+    background: linear-gradient(to bottom, transparent 50%, white 100%);
+  }
+  :global(.dark) .service-image-overlay {
+    background: linear-gradient(to bottom, transparent 50%, #0a0a0a 100%);
+  }
+}
+
+.service-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ICON */
+.service-icon-wrapper {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  transition: all 0.4s;
+}
+
+.gradient-1 { background: linear-gradient(135deg, #2563eb, #06b6d4); }
+.gradient-2 { background: linear-gradient(135deg, #a855f7, #ec4899); }
+.gradient-3 { background: linear-gradient(135deg, #10b981, #14b8a6); }
+.gradient-4 { background: linear-gradient(135deg, #f97316, #ef4444); }
+
+.service-card:hover .service-icon-wrapper {
+  transform: rotate(5deg) scale(1.05);
+}
+
+.service-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: white;
+}
+
+/* CONTENT */
+.service-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.service-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: black;
+}
+
+:global(.dark) .service-title {
+  color: white;
+}
+
+.service-subtitle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2563eb;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+:global(.dark) .service-subtitle {
+  color: #60a5fa;
+}
+
+.service-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+:global(.dark) .service-description {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* FEATURES */
+.service-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.service-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+:global(.dark) .service-feature-item {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.feature-check {
+  width: 1rem;
+  height: 1rem;
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+:global(.dark) .feature-check {
+  color: #34d399;
+}
+
+/* CTA BUTTON */
+.service-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2563eb;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 0.5rem;
+  width: fit-content;
+}
+
+:global(.dark) .service-cta-btn {
+  background: transparent;
+  color: #60a5fa;
+}
+
+.service-cta-btn:hover {
+  background: transparent;
+  color: #1d4ed8;
+  transform: translateX(5px);
+}
+
+:global(.dark) .service-cta-btn:hover {
+  color: #93c5fd;
+}
+
+/* KEY FEATURES */
+.key-features-section {
+  margin-top: 6rem;
+  padding-top: 6rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+:global(.dark) .key-features-section {
+  border-top-color: rgba(255, 255, 255, 0.05);
+}
+
+.key-features-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  text-align: center;
+  color: black;
+  margin-bottom: 4rem;
+}
+
+:global(.dark) .key-features-title {
+  color: white;
+}
+
+.key-features-grid {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 640px) {
+  .key-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .key-features-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.key-feature-card {
+  text-align: center;
+  padding: 1rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  transition: all 0.4s;
+}
+
+:global(.dark) .key-feature-card {
+  background: transparent;
+  border-color: transparent;
+}
+
+.key-feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: none;
+}
+
+:global(.dark) .key-feature-card:hover {
+  box-shadow: none;
+}
+
+.feature-blue:hover { border-color: transparent; }
+.feature-purple:hover { border-color: transparent; }
+.feature-emerald:hover { border-color: transparent; }
+.feature-orange:hover { border-color: transparent; }
+
+.key-feature-icon {
+  width: 3rem;
+  height: 3rem;
+  color: #2563eb;
+  margin: 0 auto 1rem;
+}
+
+:global(.dark) .key-feature-icon {
+  color: #60a5fa;
+}
+
+.feature-blue .key-feature-icon { color: #2563eb; }
+.feature-purple .key-feature-icon { color: #a855f7; }
+.feature-emerald .key-feature-icon { color: #10b981; }
+.feature-orange .key-feature-icon { color: #f97316; }
+
+:global(.dark) .feature-blue .key-feature-icon { color: #60a5fa; }
+:global(.dark) .feature-purple .key-feature-icon { color: #c084fc; }
+:global(.dark) .feature-emerald .key-feature-icon { color: #34d399; }
+:global(.dark) .feature-orange .key-feature-icon { color: #fb923c; }
+
+.key-feature-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: black;
+  margin-bottom: 0.5rem;
+}
+
+:global(.dark) .key-feature-title {
+  color: white;
+}
+
+.key-feature-description {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+:global(.dark) .key-feature-description {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ANIMATIONS */
+.service-card {
+  animation: fadeInUp 0.6s ease-out backwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.service-card:nth-child(1) { animation-delay: 0.1s; }
+.service-card:nth-child(2) { animation-delay: 0.2s; }
+.service-card:nth-child(3) { animation-delay: 0.3s; }
+.service-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .services-detailed-section {
+    padding: 6rem 1rem;
+  }
+
+  .services-main-title {
+    font-size: 2rem;
+  }
+
+  .service-card {
+    padding: 2rem;
+  }
+
+  .service-title {
+    font-size: 1.5rem;
+  }
+
+  .key-features-title {
+    font-size: 1.75rem;
+  }
+}
+</style>

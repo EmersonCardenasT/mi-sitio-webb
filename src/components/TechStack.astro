@@ -1,0 +1,386 @@
+---
+// TechStack.astro
+
+const technologies = [
+  {
+    name: "React",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+    category: "Frontend",
+    color: "#61DAFB"
+  },
+  {
+    name: "Vue.js",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
+    category: "Frontend",
+    color: "#4FC08D"
+  },
+  {
+    name: "Astro",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/astro/astro-original.svg",
+    category: "Framework",
+    color: "#FF5D01"
+  },
+  {
+    name: "Next.js",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+    category: "Framework",
+    color: "#000000"
+  },
+  {
+    name: "Node.js",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+    category: "Backend",
+    color: "#339933"
+  },
+  {
+    name: "PostgreSQL",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+    category: "Database",
+    color: "#4169E1"
+  },
+  {
+    name: "AWS",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+    category: "Cloud",
+    color: "#FF9900"
+  },
+  {
+    name: "Docker",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+    category: "DevOps",
+    color: "#2496ED"
+  },
+  {
+    name: "Tailwind CSS",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+    category: "CSS",
+    color: "#06B6D4"
+  },
+  {
+    name: "Laravel",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg",
+    category: "Backend",
+    color: "#FF2D20"
+  },
+];
+---
+
+<section class="tech-stack-section">
+  <div class="tech-stack-container">
+    
+    <!-- Technologies Grid -->
+    <div class="tech-grid">
+      {technologies.map((tech, index) => (
+        <div 
+          class="tech-card" 
+          data-index={index}
+          data-color={tech.color}
+          style={`--tech-color: ${tech.color}`}
+        >
+          <div class="tech-logo-wrapper">
+            <img 
+              src={tech.logo} 
+              alt={tech.name}
+              class="tech-logo"
+              loading="lazy"
+            />
+          </div>
+          <div class="tech-info">
+            <h3 class="tech-name">{tech.name}</h3>
+            <span class="tech-category">{tech.category}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+.tech-stack-section {
+  position: relative;
+  padding: 8rem 1.5rem;
+  background: #fafafa;
+  overflow: hidden;
+}
+
+:global(.dark) .tech-stack-section {
+  background: #0a0a0a;
+}
+
+.tech-stack-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.tech-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.tech-badge {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #2563eb;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.5rem;
+}
+
+:global(.dark) .tech-badge {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+.tech-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: black;
+  margin-bottom: 1rem;
+}
+
+:global(.dark) .tech-title {
+  color: white;
+}
+
+@media (min-width: 768px) {
+  .tech-title {
+    font-size: 3.5rem;
+  }
+}
+
+.highlight {
+  background: linear-gradient(to right, #2563eb, #3b82f6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tech-subtitle {
+  font-size: 1.1rem;
+  color: rgba(0, 0, 0, 0.6);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+:global(.dark) .tech-subtitle {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* TECH GRID */
+.tech-grid {
+  display: grid;
+  gap: 3rem 2rem;
+  margin-bottom: 4rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 640px) {
+  .tech-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tech-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* TECH CARD */
+.tech-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+:global(.dark) .tech-card {
+  /* No background or border as requested */
+}
+
+.tech-card:hover {
+  transform: translateY(-5px);
+}
+
+/* LOGO */
+.tech-logo-wrapper {
+  width: 3.5rem;
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: transparent;
+  transition: all 0.4s;
+}
+
+:global(.dark) .tech-logo-wrapper {
+  background: transparent;
+}
+
+.tech-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+  filter: grayscale(100%) opacity(0.5);
+  transition: all 0.4s;
+}
+
+:global(.dark) .tech-logo {
+  filter: grayscale(100%) opacity(0.5) brightness(2);
+}
+
+.tech-card:hover .tech-logo {
+  filter: grayscale(0%) opacity(1);
+  transform: scale(1.1);
+}
+
+:global(.dark) .tech-card:hover .tech-logo {
+  filter: grayscale(0%) opacity(1) brightness(1);
+}
+
+.tech-card:hover .tech-logo-wrapper {
+  background: color-mix(in srgb, var(--tech-color) 10%, transparent);
+}
+
+/* INFO */
+.tech-info {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.tech-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.5);
+  transition: all 0.4s;
+}
+
+:global(.dark) .tech-name {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.tech-card:hover .tech-name {
+  color: var(--tech-color);
+}
+
+.tech-category {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.4s;
+}
+
+:global(.dark) .tech-category {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.tech-card:hover .tech-category {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+:global(.dark) .tech-card:hover .tech-category {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* BOTTOM */
+.tech-bottom {
+  text-align: center;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+:global(.dark) .tech-bottom {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.tech-bottom-text {
+  font-size: 1rem;
+  font-style: italic;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+:global(.dark) .tech-bottom-text {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ANIMATIONS */
+.tech-card {
+  animation: fadeInScale 0.6s ease-out backwards;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.tech-card:nth-child(1) { animation-delay: 0.05s; }
+.tech-card:nth-child(2) { animation-delay: 0.1s; }
+.tech-card:nth-child(3) { animation-delay: 0.15s; }
+.tech-card:nth-child(4) { animation-delay: 0.2s; }
+.tech-card:nth-child(5) { animation-delay: 0.25s; }
+.tech-card:nth-child(6) { animation-delay: 0.3s; }
+.tech-card:nth-child(7) { animation-delay: 0.35s; }
+.tech-card:nth-child(8) { animation-delay: 0.4s; }
+.tech-card:nth-child(9) { animation-delay: 0.45s; }
+.tech-card:nth-child(10) { animation-delay: 0.5s; }
+.tech-card:nth-child(11) { animation-delay: 0.55s; }
+.tech-card:nth-child(12) { animation-delay: 0.6s; }
+.tech-card:nth-child(13) { animation-delay: 0.65s; }
+.tech-card:nth-child(14) { animation-delay: 0.7s; }
+.tech-card:nth-child(15) { animation-delay: 0.75s; }
+.tech-card:nth-child(16) { animation-delay: 0.8s; }
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .tech-stack-section {
+    padding: 6rem 1rem;
+  }
+
+  .tech-title {
+    font-size: 2rem;
+  }
+
+  .tech-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .tech-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .tech-logo-wrapper {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .tech-logo {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+</style>
