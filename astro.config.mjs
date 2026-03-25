@@ -4,6 +4,8 @@ import react from '@astrojs/react';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+import cloudflare from "@astrojs/cloudflare";
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
@@ -11,6 +13,7 @@ export default defineConfig({
     tailwind(),
     react(),
   ],
+
   vite: {
     optimizeDeps: {
       include: ['framer-motion', 'react', 'react-dom'],
@@ -25,4 +28,7 @@ export default defineConfig({
       },
     },
   },
+
+  output: "hybrid",
+  adapter: cloudflare()
 });
