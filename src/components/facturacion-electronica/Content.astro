@@ -2,609 +2,1596 @@
 // src/components/FacturacionElectronica.astro
 
 const comprobantes = [
-  { code: 'FE',  labelEs: 'Factura Electrónica',         icon: 'receipt_long'        },
-  { code: 'BE',  labelEs: 'Boleta de Venta',             icon: 'confirmation_number'  },
-  { code: 'NC',  labelEs: 'Nota de Crédito',             icon: 'note_alt'             },
-  { code: 'ND',  labelEs: 'Nota de Débito',              icon: 'note_add'             },
-  { code: 'GR',  labelEs: 'Guía de Remisión',            icon: 'local_shipping'       },
+  {
+    code: "FE",
+    labelEs: "Factura Electrónica",
+    labelEn: "Electronic Invoice",
+    icon: "receipt_long",
+  },
+  {
+    code: "BE",
+    labelEs: "Boleta de Venta",
+    labelEn: "Sales Receipt",
+    icon: "confirmation_number",
+  },
+  {
+    code: "NC",
+    labelEs: "Nota de Crédito",
+    labelEn: "Credit Note",
+    icon: "note_alt",
+  },
+  {
+    code: "ND",
+    labelEs: "Nota de Débito",
+    labelEn: "Debit Note",
+    icon: "note_add",
+  },
+  {
+    code: "GR",
+    labelEs: "Guía de Remisión",
+    labelEn: "Delivery Guide",
+    icon: "local_shipping",
+  },
 ];
 
 const features = [
-  { icon: 'send',                 title: 'Envío directo a SUNAT',      desc: 'Integración OSE/PSE certificada. Tus comprobantes llegan al ente regulador en segundos con CDR incluido.'         },
-  { icon: 'verified_user',        title: 'Firma digital XAdES-BES',    desc: 'Cada comprobante es firmado con certificado digital válido, cumpliendo el estándar UBL 2.1 exigido por SUNAT.'    },
-  { icon: 'qr_code_2',            title: 'QR y representación impresa',desc: 'Genera automáticamente el PDF con código QR verificable en el portal oficial de SUNAT.'                           },
-  { icon: 'api',                  title: 'API REST documentada',       desc: 'Conecta tu ERP o e-commerce mediante nuestra API REST con documentación Swagger completa y SDKs oficiales.'        },
-  { icon: 'sync_alt',             title: 'Sincronización en tiempo real',desc: 'Estado de cada comprobante actualizado al instante: aceptado, observado o rechazado, con reenvío automático.'   },
-  { icon: 'storage',              title: 'Archivo 5 años',             desc: 'Almacenamiento seguro del historial de comprobantes por 5 años según normativa SUNAT vigente.'                    },
-  { icon: 'notifications_active', title: 'Alertas y reportes',         desc: 'Dashboard en tiempo real con estado de emisión, rechazos, contingencias y estadísticas tributarias.'             },
-  { icon: 'devices',              title: 'Multi-dispositivo',          desc: 'Emite desde PC, tablet o celular. Sin instalaciones, 100% en la nube con acceso desde cualquier lugar.'           },
+  {
+    icon: "send",
+    titleEs: "Envío directo a SUNAT",
+    titleEn: "Direct SUNAT submission",
+    descEs:
+      "Integración OSE/PSE certificada. Tus comprobantes llegan al ente regulador en segundos con CDR incluido.",
+    descEn:
+      "Certified OSE/PSE integration. Your documents reach the regulator in seconds with CDR included.",
+  },
+  {
+    icon: "verified_user",
+    titleEs: "Firma digital XAdES-BES",
+    titleEn: "XAdES-BES digital signature",
+    descEs:
+      "Cada comprobante es firmado con certificado digital válido, cumpliendo el estándar UBL 2.1 exigido por SUNAT.",
+    descEn:
+      "Each document is signed with a valid digital certificate, complying with UBL 2.1 standard required by SUNAT.",
+  },
+  {
+    icon: "qr_code_2",
+    titleEs: "QR y representación impresa",
+    titleEn: "QR code & printable format",
+    descEs:
+      "Genera automáticamente el PDF con código QR verificable en el portal oficial de SUNAT.",
+    descEn:
+      "Automatically generates PDF with QR code verifiable on SUNAT official portal.",
+  },
+  {
+    icon: "sync_alt",
+    titleEs: "Sincronización en tiempo real",
+    titleEn: "Real-time synchronization",
+    descEs:
+      "Estado de cada comprobante actualizado al instante: aceptado, observado o rechazado, con reenvío automático.",
+    descEn:
+      "Document status updated instantly: accepted, observed or rejected, with automatic resend.",
+  },
+  {
+    icon: "storage",
+    titleEs: "Archivo 5 años",
+    titleEn: "5-year archive",
+    descEs:
+      "Almacenamiento seguro del historial de comprobantes por 5 años según normativa SUNAT vigente.",
+    descEn:
+      "Secure storage of document history for 5 years according to current SUNAT regulations.",
+  },
+  {
+    icon: "notifications_active",
+    titleEs: "Alertas y reportes",
+    titleEn: "Alerts & reports",
+    descEs:
+      "Dashboard en tiempo real con estado de emisión, rechazos, contingencias y estadísticas tributarias.",
+    descEn:
+      "Real-time dashboard with issuance status, rejections, contingencies and tax statistics.",
+  },
+  {
+    icon: "devices",
+    titleEs: "Multi-dispositivo",
+    titleEn: "Multi-device",
+    descEs:
+      "Emite desde PC, tablet o celular. Sin instalaciones, 100% en la nube con acceso desde cualquier lugar.",
+    descEn:
+      "Issue from PC, tablet or phone. No installations, 100% cloud with access from anywhere.",
+  },
+  {
+    icon: "cloud_done",
+    titleEs: "Sin instalación",
+    titleEn: "No installation",
+    descEs:
+      "Sistema 100% web. No necesitas instalar nada, accede desde cualquier navegador moderno.",
+    descEn:
+      "100% web system. No need to install anything, access from any modern browser.",
+  },
 ];
 
 const steps = [
-  { num: '01', title: 'Registro y configuración',  desc: 'Activamos tu RUC, cargamos tu certificado digital y configuramos los parámetros tributarios en minutos.' },
-  { num: '02', title: 'Integración o uso directo', desc: 'Usa nuestro portal web o conecta tu sistema vía API REST. SDKs disponibles para PHP, Node.js, Python y .NET.' },
-  { num: '03', title: 'Emisión del comprobante',   desc: 'Completa los datos. Nosotros firmamos, validamos y enviamos a SUNAT de forma automática e inmediata.' },
-  { num: '04', title: 'CDR y confirmación',        desc: 'Recibes la Constancia de Recepción (CDR) de SUNAT en segundos. Queda registrado y archivado automáticamente.' },
+  {
+    num: "01",
+    titleEs: "Registro y configuración",
+    titleEn: "Registration & setup",
+    descEs:
+      "Activamos tu RUC, cargamos tu certificado digital y configuramos los parámetros tributarios en minutos.",
+    descEn:
+      "We activate your RUC, load your digital certificate and configure tax parameters in minutes.",
+  },
+  {
+    num: "02",
+    titleEs: "Configuración de series",
+    titleEn: "Series configuration",
+    descEs:
+      "Configura tus series de facturación y personaliza tus comprobantes con tu logo y datos empresariales.",
+    descEn:
+      "Configure your invoice series and customize your documents with your logo and business data.",
+  },
+  {
+    num: "03",
+    titleEs: "Emisión del comprobante",
+    titleEn: "Document issuance",
+    descEs:
+      "Completa los datos. Nosotros firmamos, validamos y enviamos a SUNAT de forma automática e inmediata.",
+    descEn:
+      "Fill in the data. We sign, validate and send to SUNAT automatically and immediately.",
+  },
+  {
+    num: "04",
+    titleEs: "CDR y confirmación",
+    titleEn: "CDR & confirmation",
+    descEs:
+      "Recibes la Constancia de Recepción (CDR) de SUNAT en segundos. Queda registrado y archivado automáticamente.",
+    descEn:
+      "You receive the Reception Certificate (CDR) from SUNAT in seconds. It is automatically registered and archived.",
+  },
+];
+
+const whyChooseUs = [
+  {
+    icon: "fa-solid fa-circle-check",
+    titleEs: "Homologado por SUNAT",
+    titleEn: "SUNAT certified",
+    descEs:
+      "Sistema certificado y autorizado oficialmente por SUNAT para operar en Perú.",
+  },
+  {
+    icon: "fa-regular fa-face-grin",
+    titleEs: "Emisión instantánea",
+    titleEn: "Instant issuance",
+    descEs:
+      "Emite facturas en menos de 3 segundos y recibe el CDR de SUNAT al instante.",
+  },
+  {
+    icon: "fa-solid fa-headset",
+    titleEs: "Soporte especializado",
+    titleEn: "Specialized support",
+    descEs:
+      "Equipo de soporte técnico disponible para resolver cualquier duda o inconveniente.",
+  },
+  {
+    icon: "fa-solid fa-hand-holding-usd",
+    titleEs: "Precio competitivo",
+    titleEn: "Competitive pricing",
+    descEs: "Planes accesibles sin costos ocultos. Paga solo por lo que usas.",
+  },
+  {
+    icon: "fa-solid fa-rotate",
+    titleEs: "Actualizaciones automáticas",
+    titleEn: "Automatic updates",
+    descEs:
+      "Siempre actualizado con las últimas normativas de SUNAT sin costo adicional.",
+  },
+  {
+    icon: "fa-solid fa-cloud",
+    titleEs: "Respaldo en la nube",
+    titleEn: "Cloud backup",
+    descEs:
+      "Tus comprobantes respaldados y disponibles 24/7 desde cualquier dispositivo.",
+  },
+];
+
+const clients = [
+  {
+    name: "Empresa 1",
+    logo: "https://via.placeholder.com/120x40/666/fff?text=Empresa+1",
+  },
+  {
+    name: "Empresa 2",
+    logo: "https://via.placeholder.com/120x40/666/fff?text=Empresa+2",
+  },
+  {
+    name: "Empresa 3",
+    logo: "https://via.placeholder.com/120x40/666/fff?text=Empresa+3",
+  },
+  {
+    name: "Empresa 4",
+    logo: "https://via.placeholder.com/120x40/666/fff?text=Empresa+4",
+  },
+  {
+    name: "Empresa 5",
+    logo: "https://via.placeholder.com/120x40/666/fff?text=Empresa+5",
+  },
+  {
+    name: "Empresa 6",
+    logo: "https://via.placeholder.com/120x40/666/fff?text=Empresa+6",
+  },
+  {
+    name: "Empresa 7",
+    logo: "https://via.placeholder.com/120x40/666/fff?text=Empresa+7",
+  },
+  {
+    name: "Empresa 8",
+    logo: "https://via.placeholder.com/120x40/666/fff?text=Empresa+8",
+  },
 ];
 
 const faqs = [
-  { q: '¿Quiénes están obligados a emitir facturas electrónicas?',  a: 'Según SUNAT, todos los contribuyentes del Régimen General, RMT y algunos del RER están obligados. La incorporación es progresiva mediante resoluciones de superintendencia.' },
-  { q: '¿Qué es un OSE y cómo funciona?',                           a: 'El Operador de Servicios Electrónicos (OSE) es una empresa autorizada por SUNAT para validar comprobantes electrónicos antes de su registro. PXC trabaja con un OSE certificado para garantizar la aceptación.' },
-  { q: '¿Qué pasa si SUNAT rechaza un comprobante?',                a: 'El sistema detecta el rechazo automáticamente, notifica al usuario con el código y motivo del error, y permite la corrección y reenvío inmediatos. Se mantiene el historial completo.' },
-  { q: '¿Puedo migrar mis comprobantes históricos?',                a: 'Sí. Ofrecemos servicio de migración para importar el historial de tu sistema anterior, garantizando continuidad operativa sin pérdida de registros.' },
-  { q: '¿Funciona en modo contingencia?',                           a: 'Ante caídas del servicio de SUNAT, activamos el modo contingencia automáticamente. Los comprobantes se sincronizan cuando el servicio se restablece.' },
-];
-
-const plans = [
   {
-    name: 'Starter',
-    price: 'S/ 49',
-    period: '/mes',
-    desc: 'Ideal para negocios pequeños',
-    docs: '300 docs / mes',
-    highlight: false,
-    features: ['Facturas y boletas', 'Notas de crédito/débito', 'PDF automático + QR', 'Soporte por email'],
+    qEs: "¿Quiénes están obligados a emitir facturas electrónicas?",
+    qEn: "Who is required to issue electronic invoices?",
+    aEs: "Según SUNAT, todos los contribuyentes del Régimen General, RMT y algunos del RER están obligados. La incorporación es progresiva mediante resoluciones de superintendencia.",
+    aEn: "According to SUNAT, all taxpayers in the General Regime, RMT and some in the RER are obligated. Incorporation is progressive through superintendent resolutions.",
   },
   {
-    name: 'Business',
-    price: 'S/ 129',
-    period: '/mes',
-    desc: 'Para empresas en crecimiento',
-    docs: '2,000 docs / mes',
-    highlight: true,
-    features: ['Todo lo de Starter', 'API REST + SDKs', 'Guías de remisión', 'Reportes avanzados', 'Soporte 24/7'],
+    qEs: "¿Qué es un OSE y cómo funciona?",
+    qEn: "What is an OSE and how does it work?",
+    aEs: "El Operador de Servicios Electrónicos (OSE) es una empresa autorizada por SUNAT para validar comprobantes electrónicos antes de su registro. PXC trabaja con un OSE certificado para garantizar la aceptación.",
+    aEn: "The Electronic Services Operator (OSE) is a company authorized by SUNAT to validate electronic documents before registration. PXC works with a certified OSE to guarantee acceptance.",
   },
   {
-    name: 'Enterprise',
-    price: 'A medida',
-    period: '',
-    desc: 'Volumen y personalización total',
-    docs: 'Documentos ilimitados',
-    highlight: false,
-    features: ['Todo lo de Business', 'Integración ERP a medida', 'SLA 99.9% garantizado', 'Gestor de cuenta dedicado', 'Capacitación incluida'],
+    qEs: "¿Qué pasa si SUNAT rechaza un comprobante?",
+    qEn: "What happens if SUNAT rejects a document?",
+    aEs: "El sistema detecta el rechazo automáticamente, notifica al usuario con el código y motivo del error, y permite la corrección y reenvío inmediatos. Se mantiene el historial completo.",
+    aEn: "The system automatically detects the rejection, notifies the user with the error code and reason, and allows immediate correction and resend. Complete history is maintained.",
+  },
+  {
+    qEs: "¿Puedo migrar mis comprobantes históricos?",
+    qEn: "Can I migrate my historical documents?",
+    aEs: "Sí. Ofrecemos servicio de migración para importar el historial de tu sistema anterior, garantizando continuidad operativa sin pérdida de registros.",
+    aEn: "Yes. We offer migration service to import history from your previous system, ensuring operational continuity without record loss.",
+  },
+  {
+    qEs: "¿Funciona en modo contingencia?",
+    qEn: "Does it work in contingency mode?",
+    aEs: "Ante caídas del servicio de SUNAT, activamos el modo contingencia automáticamente. Los comprobantes se sincronizan cuando el servicio se restablece.",
+    aEn: "In case of SUNAT service outages, we automatically activate contingency mode. Documents sync when service is restored.",
   },
 ];
 ---
 
 <!-- ═══════════════════════════════════════════════════════════
      FACTURACIÓN ELECTRÓNICA SUNAT — PXC Software Solutions
-═══════════════════════════════════════════════════════════ -->
-
-
-<!-- ▌1. HERO ───────────────────────────────────────────────── -->
-<section class="fe-hero relative min-h-screen flex items-center overflow-hidden" id="facturacion">
-
+═══════════════════════════════════════════════════════════ --><!-- ▌1. HERO ───────────────────────────────────────────────── -->
+<section
+  class="fe-hero relative py-20 flex items-center overflow-hidden"
+  id="facturacion"
+>
   <!-- Animated dot-grid -->
   <div class="fe-dotgrid absolute inset-0 pointer-events-none"></div>
 
   <!-- Ambient glow orbs -->
-  <div class="absolute top-1/3 left-1/3 w-[500px] h-[500px] rounded-full pointer-events-none"
-       style="background:radial-gradient(circle,rgba(99,102,241,.13) 0%,transparent 70%);filter:blur(80px);"></div>
-  <div class="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full pointer-events-none"
-       style="background:radial-gradient(circle,rgba(56,189,248,.08) 0%,transparent 70%);filter:blur(70px);"></div>
+  <div
+    class="absolute top-1/3 left-1/3 w-[500px] h-[500px] rounded-full pointer-events-none"
+    style="background:radial-gradient(circle,rgba(99,102,241,.13) 0%,transparent 70%);filter:blur(80px);"
+  >
+  </div>
+  <div
+    class="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full pointer-events-none"
+    style="background:radial-gradient(circle,rgba(56,189,248,.08) 0%,transparent 70%);filter:blur(70px);"
+  >
+  </div>
 
   <!-- Floating particles -->
   <div class="absolute inset-0 pointer-events-none overflow-hidden">
-    {[...Array(14)].map((_, i) => (
-      <div class="fe-particle absolute rounded-full bg-primary/25"
-           style={`width:${4+(i%5)}px;height:${4+(i%5)}px;left:${(i*71%97)}%;top:${(i*53%89)}%;animation-delay:${(i*0.4).toFixed(1)}s;animation-duration:${6+i%5}s`}></div>
-    ))}
+    {
+      [...Array(14)].map((_, i) => (
+        <div
+          class="fe-particle absolute rounded-full bg-orange-600/25"
+          style={`width:${4 + (i % 5)}px;height:${4 + (i % 5)}px;left:${(i * 71) % 97}%;top:${(i * 53) % 89}%;animation-delay:${(i * 0.4).toFixed(1)}s;animation-duration:${6 + (i % 5)}s`}
+        />
+      ))
+    }
   </div>
 
-  <div class="relative max-w-7xl mx-auto px-4 py-28 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-
+  <div
+    class="relative max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center"
+  >
     <!-- Copy -->
     <div class="fe-hero-copy space-y-6">
-      <div class="fe-badge inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-black tracking-widest uppercase">
-        <span class="fe-dot w-2 h-2 rounded-full bg-primary"></span>
-        Certificado SUNAT · OSE Homologado · UBL 2.1
+      <div
+        class="fe-badge inline-flex items-center gap-2 px-4 py-2 rounded-full border border-orange/30 bg-orange-600/5 text-orange-600 text-xs font-black tracking-widest uppercase"
+      >
+        <span class="fe-dot w-2 h-2 rounded-full bg-orange-600"></span>
+        <span
+          data-es="Certificado SUNAT · OSE Homologado · UBL 2.1"
+          data-en="SUNAT Certified · Approved OSE · UBL 2.1"
+          >Certificado SUNAT · OSE Homologado · UBL 2.1</span
+        >
       </div>
 
-      <h1 class="text-5xl md:text-6xl font-black leading-[1.05]"
-          data-es="Facturación Electrónica conectada directamente a SUNAT"
-          data-en="Electronic Invoicing directly connected to SUNAT">
-        Facturación<br/>
-        <span class="fe-gtext">Electrónica</span><br/>
-        <span class="text-slate-700 dark:text-slate-200">conectada a SUNAT</span>
+      <h1 class="text-5xl md:text-6xl font-black leading-[1.05]">
+        <span data-es="Facturación" data-en="Electronic">Facturación</span><br
+        />
+        <span class="fe-gtext" data-es="Electrónica" data-en="Invoicing"
+          >Electrónica</span
+        ><br />
+        <span
+          class="text-slate-700 dark:text-slate-200"
+          data-es="Verificado por SUNAT"
+          data-en="Verified of SUNAT">Verificado por SUNAT</span
+        >
       </h1>
 
-      <p class="text-slate-500 dark:text-slate-400 text-lg leading-relaxed max-w-lg"
-         data-es="Emite facturas, boletas, notas de crédito y guías de remisión en segundos. Firma XAdES-BES, CDR automático y cumplimiento normativo garantizado."
-         data-en="Issue invoices, receipts, credit notes and delivery guides in seconds. XAdES-BES signature, automatic CDR and guaranteed regulatory compliance.">
-        Emite facturas, boletas, notas de crédito y guías de remisión en segundos. Firma XAdES-BES, CDR automático y cumplimiento normativo garantizado.
+      <p
+        class="text-slate-500 dark:text-slate-400 text-lg leading-relaxed max-w-lg"
+        data-es="Emite facturas, boletas, notas de crédito y guías de remisión en segundos. Firma XAdES-BES, CDR automático y cumplimiento normativo garantizado."
+        data-en="Issue invoices, receipts, credit notes and delivery guides in seconds. XAdES-BES signature, automatic CDR and guaranteed regulatory compliance."
+      >
+        Emite facturas, boletas, notas de crédito y guías de remisión en
+        segundos. Firma XAdES-BES, CDR automático y cumplimiento normativo
+        garantizado.
       </p>
 
-      <div class="flex flex-wrap gap-4 pt-2">
-        <a href="#planes" class="btn-primary px-7 py-3 rounded-xl font-bold text-sm inline-flex items-center gap-2">
-          Ver planes <span class="material-symbols-outlined text-base">arrow_forward</span>
+      <div class="flex flex-wrap gap-4 pt-2" >
+        <a
+          href="#planes"
+          class="hover:bg-orange-700 text-white bg-orange-600 px-7 py-3 rounded-xl text-sm inline-flex items-center gap-2"
+        >
+          <span data-es="VER PLANES" data-en="View plans">VER PLANES</span>
+          <span class="material-symbols-outlined text-base"><i class="fa-solid fa-arrow-right"></i></span>
         </a>
-        <a href="#demo" class="px-7 py-3 rounded-xl font-bold text-sm inline-flex items-center gap-2 border border-slate-300 dark:border-white/15 hover:border-primary hover:text-primary transition-colors duration-300">
-          <span class="material-symbols-outlined text-base">play_circle</span> Ver demo
+        <a
+          href="#demo"
+          class="px-7 py-3 rounded-xl font-bold text-sm inline-flex items-center gap-2 border border-slate-300 dark:border-white/15 hover:border-orange hover:text-orange-600 transition-colors duration-300"
+        >
+          <span class="material-symbols-outlined text-base">play_circle</span>
+          <span data-es="Ver demo" data-en="Watch demo">Ver demo</span>
         </a>
       </div>
 
       <!-- Trust row -->
       <div class="flex flex-wrap gap-x-6 gap-y-2 pt-2">
-        {['SUNAT Homologado','OSE Certificado','UBL 2.1','ISO 27001','Sin instalación'].map(b => (
-          <span class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-            <span class="material-symbols-outlined text-emerald-500" style="font-size:15px;">verified</span>{b}
-          </span>
-        ))}
+        {
+          [
+            "SUNAT Homologado",
+            "OSE Certificado",
+            "UBL 2.1",
+            "ISO 27001",
+            "Sin instalación",
+          ].map((b) => (
+            <span class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+              <span
+                class="material-symbols-outlined text-emerald-500"
+                style="font-size:15px;"
+              >
+                verified
+              </span>
+              {b}
+            </span>
+          ))
+        }
       </div>
     </div>
 
     <!-- Invoice mockup -->
     <div class="fe-mock-wrap relative flex items-center justify-center">
-
       <!-- Glow behind card -->
-      <div class="absolute w-80 h-80 rounded-full pointer-events-none"
-           style="background:radial-gradient(circle,rgba(99,102,241,.18) 0%,transparent 70%);filter:blur(50px);"></div>
+      <div
+        class="absolute w-80 h-80 rounded-full pointer-events-none"
+        style="background:radial-gradient(circle,rgba(99,102,241,.18) 0%,transparent 70%);filter:blur(50px);"
+      >
+      </div>
 
       <!-- Main card -->
-      <div class="fe-invoice glass-card relative z-10 rounded-2xl p-6 w-full max-w-[340px] shadow-2xl border border-white/20">
-
+      <div
+        class="fe-invoice glass-card relative z-10 rounded-2xl p-6 w-full max-w-[340px] shadow-2xl border border-white/20"
+      >
         <!-- Card header -->
         <div class="flex items-start justify-between mb-4">
           <div>
-            <p class="text-[11px] font-bold text-slate-600 dark:text-slate-300">PXC Software Solutions S.A.C.</p>
+            <p class="text-[11px] font-bold text-slate-600 dark:text-slate-300">
+              PXC Software Solutions S.A.C.
+            </p>
             <p class="text-[10px] text-slate-400">RUC: 20512345678</p>
           </div>
           <div class="text-right">
-            <div class="px-2.5 py-1 rounded-lg bg-primary/10 text-primary text-[11px] font-black">FACTURA</div>
+            <div
+              class="px-2.5 py-1 rounded-lg bg-orange-600/10 text-orange-600 text-[11px] font-black"
+              data-es="FACTURA"
+              data-en="INVOICE"
+            >
+              FACTURA
+            </div>
             <p class="text-[10px] text-slate-400 mt-0.5">F001-00000142</p>
           </div>
         </div>
 
         <!-- SUNAT status -->
-        <div class="fe-status flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 mb-4">
-          <span class="fe-dot w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-          <span class="text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">Aceptada por SUNAT</span>
+        <div
+          class="fe-status flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 mb-4"
+        >
+          <span class="fe-dot w-2 h-2 rounded-full bg-emerald-500 shrink-0"
+          ></span>
+          <span
+            class="text-emerald-600 dark:text-emerald-400 text-[11px] font-bold"
+            data-es="Aceptada por SUNAT"
+            data-en="Accepted by SUNAT">Aceptada por SUNAT</span
+          >
           <span class="ml-auto text-[10px] text-slate-400">CDR ✓</span>
         </div>
 
         <!-- Items -->
         <div class="space-y-1.5 mb-4">
-          {[
-            ['Sistema ERP Módulo Ventas','S/ 2,500.00'],
-            ['Licencia anual cloud','S/ 1,200.00'],
-            ['Capacitación (8 hrs)','S/ 640.00'],
-          ].map(([d,p]) => (
-            <div class="flex items-center justify-between gap-2 text-[11px]">
-              <span class="text-slate-600 dark:text-slate-300 truncate flex-1">{d}</span>
-              <span class="font-bold shrink-0">{p}</span>
-            </div>
-          ))}
+          {
+            [
+              ["Sistema ERP Módulo Ventas", "S/ 2,500.00"],
+              ["Licencia anual cloud", "S/ 1,200.00"],
+              ["Capacitación (8 hrs)", "S/ 640.00"],
+            ].map(([d, p]) => (
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="text-slate-600 dark:text-slate-300 truncate flex-1">
+                  {d}
+                </span>
+                <span class="font-bold shrink-0">{p}</span>
+              </div>
+            ))
+          }
         </div>
 
-        <div class="border-t border-slate-200 dark:border-white/10 pt-3 space-y-1">
-          <div class="flex justify-between text-[11px] text-slate-400"><span>Subtotal</span><span>S/ 4,340.00</span></div>
-          <div class="flex justify-between text-[11px] text-slate-400"><span>IGV 18%</span><span>S/ 781.20</span></div>
-          <div class="flex justify-between font-black text-sm pt-1"><span>TOTAL</span><span class="text-primary">S/ 5,121.20</span></div>
+        <div
+          class="border-t border-slate-200 dark:border-white/10 pt-3 space-y-1"
+        >
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>Subtotal</span><span>S/ 4,340.00</span>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>IGV 18%</span><span>S/ 781.20</span>
+          </div>
+          <div class="flex justify-between font-black text-sm pt-1">
+            <span>TOTAL</span><span class="text-orange-600">S/ 5,121.20</span>
+          </div>
         </div>
 
         <!-- QR row -->
         <div class="mt-4 flex items-center gap-3">
-          <div class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-slate-400" style="font-size:28px;">qr_code_2</span>
+          <div
+            class="w-12 h-12 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center shrink-0"
+          >
+            <span
+              class="material-symbols-outlined text-slate-400"
+              style="font-size:28px;">qr_code_2</span
+            >
           </div>
           <p class="text-[10px] text-slate-400 leading-relaxed">
-            Verifica en:<br/>
-            <span class="text-primary font-semibold">sunat.gob.pe</span>
+            <span data-es="Verifica en:" data-en="Verify at:">Verifica en:</span
+            ><br />
+            <span class="text-orange-600 font-semibold">sunat.gob.pe</span>
           </p>
         </div>
 
         <!-- Send badge -->
-        <div class="fe-send absolute -top-3 -right-3 w-10 h-10 rounded-full bg-primary shadow-lg flex items-center justify-center">
-          <span class="material-symbols-outlined text-white" style="font-size:20px;">send</span>
+        <div
+          class="fe-send absolute -top-3 -right-3 w-10 h-10 rounded-full bg-orange-600 shadow-lg flex items-center justify-center"
+        >
+          <span
+            class="material-symbols-outlined text-white"
+            style="font-size:20px;">send</span
+          >
         </div>
       </div>
 
       <!-- Floating chips -->
-      <div class="fe-chip-1 absolute top-2 -left-6 glass-card rounded-xl px-3 py-2 text-[11px] font-bold shadow-lg border border-white/20 flex items-center gap-1.5 whitespace-nowrap">
-        <span class="material-symbols-outlined text-emerald-500" style="font-size:15px;">check_circle</span>XML firmado
+      <div
+        class="fe-chip-1 absolute top-2 -left-6 glass-card rounded-xl px-3 py-2 text-[11px] font-bold shadow-lg border border-white/20 flex items-center gap-1.5 whitespace-nowrap"
+      >
+        <span
+          class="material-symbols-outlined text-emerald-500"
+          style="font-size:15px;">check_circle</span
+        >
+        <span data-es="XML firmado" data-en="Signed XML">XML firmado</span>
       </div>
-      <div class="fe-chip-2 absolute -bottom-1 -left-8 glass-card rounded-xl px-3 py-2 text-[11px] font-bold shadow-lg border border-white/20 flex items-center gap-1.5 whitespace-nowrap">
-        <span class="material-symbols-outlined text-primary" style="font-size:15px;">speed</span>&lt; 3 segundos
+      <div
+        class="fe-chip-2 absolute -bottom-1 -left-8 glass-card rounded-xl px-3 py-2 text-[11px] font-bold shadow-lg border border-white/20 flex items-center gap-1.5 whitespace-nowrap"
+      >
+        <span
+          class="material-symbols-outlined text-orange-600"
+          style="font-size:15px;">speed</span
+        >&lt; 3 segundos
       </div>
-      <div class="fe-chip-3 absolute bottom-14 -right-6 glass-card rounded-xl px-3 py-2 text-[11px] font-bold shadow-lg border border-white/20 flex items-center gap-1.5 whitespace-nowrap">
-        <span class="material-symbols-outlined text-amber-500" style="font-size:15px;">shield</span>XAdES-BES
+      <div
+        class="fe-chip-3 absolute bottom-14 -right-6 glass-card rounded-xl px-3 py-2 text-[11px] font-bold shadow-lg border border-white/20 flex items-center gap-1.5 whitespace-nowrap"
+      >
+        <span
+          class="material-symbols-outlined text-amber-500"
+          style="font-size:15px;">shield</span
+        >XAdES-BES
       </div>
     </div>
   </div>
 </section>
 
-
-<!-- ▌2. COMPROBANTES ────────────────────────────────────────── -->
-<section class="py-16 reveal">
-  <div class="max-w-7xl mx-auto px-4">
-    <p class="text-center text-slate-400 text-[11px] font-bold tracking-widest uppercase mb-8">
-      Comprobantes electrónicos soportados
+<!-- ▌2. CLIENTS CAROUSEL ───────────────────────────────────── -->
+<section class="py-12 bg-slate-50 dark:bg-slate-900/30 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 mb-6">
+    <p
+      class="text-center text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-widest"
+      data-es="Empresas que confían en nosotros"
+      data-en="Companies that trust us"
+    >
+      Empresas que confían en nosotros
     </p>
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-      {comprobantes.map(c => (
-        <div class="glass-card rounded-2xl p-5 flex flex-col items-center gap-2 text-center group hover:-translate-y-1 hover:shadow-lg transition-all duration-300 cursor-default">
-          <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white group-hover:scale-110 transition-all duration-300">
-            <span class="material-symbols-outlined" style="font-size:22px;">{c.icon}</span>
+  </div>
+  <div class="fe-carousel-wrapper relative">
+    <div class="fe-carousel flex gap-12 items-center">
+      {
+        [...clients, ...clients].map((client, i) => (
+          <div class="fe-client-logo flex-shrink-0 opacity-40 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
+            <img src={client.logo} alt={client.name} class="h-10 w-auto" />
           </div>
-          <span class="text-[10px] font-black text-primary tracking-wider">{c.code}</span>
-          <span class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight text-center">{c.labelEs}</span>
-        </div>
-      ))}
+        ))
+      }
     </div>
   </div>
 </section>
 
+<!-- ▌3. WHY CHOOSE US ──────────────────────────────────────── -->
+<section class="py-24 reveal">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <!-- Image Side -->
+      <div class="relative">
+        <div class="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
+          <img
+            src="/assets/images/factu-img.jpg"
+            alt="Sistema de facturación"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <!-- Floating badge -->
+        <div
+          class="absolute -bottom-6 -right-6 glass-card rounded-2xl px-6 py-4 shadow-xl border border-white/20"
+        >
+          <div class="text-4xl font-black text-orange-600 mb-1">+500</div>
+          <div
+            class="text-xs font-bold text-slate-600 dark:text-slate-300"
+            data-es="Empresas activas"
+            data-en="Active companies"
+          >
+            Empresas activas
+          </div>
+        </div>
+      </div>
 
-<!-- ▌3. FEATURES ────────────────────────────────────────────── -->
+      <!-- Content Side -->
+      <div>
+        <p
+          class="text-orange-600 font-bold tracking-widest text-xs uppercase mb-3"
+          data-es="¿Por qué elegirnos?"
+          data-en="Why choose us?"
+        >
+          ¿Por qué elegirnos?
+        </p>
+        <h2
+          class="text-4xl md:text-5xl font-black mb-6"
+          data-es="El sistema de facturación más confiable del Perú"
+          data-en="Peru's most reliable invoicing system"
+        >
+          El sistema de facturación más confiable del Perú
+        </h2>
+        <p
+          class="text-slate-500 dark:text-slate-400 text-lg leading-relaxed mb-8"
+          data-es="Miles de empresas confían en nosotros para cumplir con sus obligaciones tributarias de forma rápida, segura y sin complicaciones."
+          data-en="Thousands of companies trust us to fulfill their tax obligations quickly, safely and hassle-free."
+        >
+          Miles de empresas confían en nosotros para cumplir con sus
+          obligaciones tributarias de forma rápida, segura y sin complicaciones.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {
+            whyChooseUs.map((reason) => (
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg bg-orange-600/10 flex items-center justify-center text-orange-600 flex-shrink-0">
+                  <span
+                    class="material-symbols-outlined"
+                    style="font-size:20px;"
+                  >
+                    <i class={reason.icon}></i> 
+                  </span>
+                </div>
+                <div>
+                  <h4
+                    class="font-bold text-sm mb-1"
+                    data-es={reason.titleEs}
+                    data-en={reason.titleEn}
+                  >
+                    {reason.titleEs}
+                  </h4>
+                  <p
+                    class="text-xs text-slate-500 dark:text-slate-400"
+                    data-es={reason.descEs}
+                  >
+                    {reason.descEs}
+                  </p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ▌4. FEATURES ────────────────────────────────────────────── -->
 <section class="py-24 bg-slate-100/50 dark:bg-white/[0.02] reveal">
   <div class="max-w-7xl mx-auto px-4">
     <div class="text-center mb-14">
-      <p class="text-primary font-bold tracking-widest text-xs uppercase mb-3">Funcionalidades</p>
-      <h2 class="text-4xl md:text-5xl font-black">Todo lo que necesitas<br class="hidden md:block"/> para cumplir con SUNAT</h2>
+      <p
+        class="text-orange-600 font-bold tracking-widest text-xs uppercase mb-3"
+        data-es="Funcionalidades"
+        data-en="Features"
+      >
+        Funcionalidades
+      </p>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      {features.map((f, i) => (
-        <div class="fe-feat-card glass-card p-6 rounded-2xl border-none shadow-md group hover:-translate-y-2 hover:shadow-xl transition-all duration-300 relative overflow-hidden"
-             style={`--i:${i}`}>
-          <div class="fe-feat-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-          <div class="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-white group-hover:scale-110 transition-all duration-300">
-            <span class="material-symbols-outlined" style="font-size:22px;">{f.icon}</span>
+      {
+        features.map((f, i) => (
+          <div
+            class="fe-feat-card glass-card p-6 rounded-2xl border-none shadow-md group hover:-translate-y-2 hover:shadow-xl transition-all duration-300 relative overflow-hidden"
+            style={`--i:${i}`}
+          >
+            <div class="fe-feat-line absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-orange-600 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+            <div class="w-11 h-11 rounded-xl bg-orange-600/10 flex items-center justify-center text-orange-600 mb-4 group-hover:bg-orange-600 group-hover:text-white group-hover:scale-110 transition-all duration-300">
+              <span class="material-symbols-outlined" style="font-size:22px;">
+                {f.icon}
+              </span>
+            </div>
+            <h4
+              class="font-black text-sm mb-2"
+              data-es={f.titleEs}
+              data-en={f.titleEn}
+            >
+              {f.titleEs}
+            </h4>
+            <p
+              class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed"
+              data-es={f.descEs}
+              data-en={f.descEn}
+            >
+              {f.descEs}
+            </p>
           </div>
-          <h4 class="font-black text-sm mb-2">{f.title}</h4>
-          <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed">{f.desc}</p>
-        </div>
-      ))}
+        ))
+      }
     </div>
   </div>
 </section>
 
-
-<!-- ▌4. CÓMO FUNCIONA ──────────────────────────────────────── -->
+<!-- ▌5. CÓMO FUNCIONA ──────────────────────────────────────── -->
 <section class="py-24 reveal" id="como-funciona">
   <div class="max-w-7xl mx-auto px-4">
     <div class="text-center mb-16">
-      <p class="text-primary font-bold tracking-widest text-xs uppercase mb-3">Proceso</p>
-      <h2 class="text-4xl md:text-5xl font-black">Del dato al CDR en 4 pasos</h2>
+      <p
+        class="text-orange-600 font-bold tracking-widest text-xs uppercase mb-3"
+        data-es="Proceso"
+        data-en="Process"
+      >
+        Proceso
+      </p>
+      <h2
+        class="text-4xl md:text-5xl font-black"
+        data-es="Del dato al CDR en 4 pasos"
+        data-en="From data to CDR in 4 steps"
+      >
+        Del dato al CDR en 4 pasos
+      </h2>
     </div>
 
     <div class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
       <!-- Connector line (desktop) -->
-      <div class="hidden lg:block absolute top-10 left-[calc(12.5%+28px)] right-[calc(12.5%+28px)] h-px"
-           style="background:linear-gradient(to right,transparent,rgba(99,102,241,.4),transparent);"></div>
-
-      {steps.map((s, i) => (
-        <div class="flex flex-col items-center text-center group">
-          <div class="fe-step relative w-20 h-20 rounded-full border-2 border-primary/25 group-hover:border-primary flex items-center justify-center bg-white dark:bg-slate-900 mb-6 z-10 transition-colors duration-300">
-            <div class="absolute inset-0 rounded-full bg-primary/0 group-hover:bg-primary/8 transition-colors duration-300"></div>
-            <span class="text-2xl font-black text-primary relative z-10">{s.num}</span>
-            <div class="fe-ring absolute inset-0 rounded-full border border-primary/25 pointer-events-none"></div>
-          </div>
-          <h4 class="font-black text-base mb-2">{s.title}</h4>
-          <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed max-w-[180px]">{s.desc}</p>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
-
-
-<!-- ▌5. INTEGRACIÓN API ─────────────────────────────────────── -->
-<section class="py-24 bg-slate-100/50 dark:bg-white/[0.02] reveal">
-  <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
-    <!-- Code block -->
-    <div class="fe-code relative">
-      <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/10">
-        <div class="flex items-center gap-1.5 px-4 py-3 bg-slate-800 border-b border-white/10">
-          <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
-          <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
-          <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
-          <span class="ml-3 text-xs text-slate-400 font-mono">factura-example.js</span>
-        </div>
-        <pre class="bg-slate-900 text-slate-300 text-[11px] font-mono p-6 overflow-x-auto leading-[1.8]"><code><span class="text-slate-500">// Emitir factura electrónica — PXC API v2</span>
-<span class="text-blue-400">const</span> <span class="text-white">res</span> = <span class="text-blue-400">await</span> <span class="text-yellow-400">fetch</span>(<span class="text-emerald-400">'https://api.pxc.pe/v2/invoices'</span>, &#123;
-  <span class="text-white">method</span>: <span class="text-emerald-400">'POST'</span>,
-  <span class="text-white">headers</span>: &#123;
-    <span class="text-emerald-400">'Authorization'</span>: <span class="text-emerald-400">`Bearer <span class="text-amber-400">$&#123;token&#125;</span>`</span>,
-    <span class="text-emerald-400">'Content-Type'</span>: <span class="text-emerald-400">'application/json'</span>,
-  &#125;,
-  <span class="text-white">body</span>: <span class="text-yellow-400">JSON</span>.<span class="text-blue-400">stringify</span>(&#123;
-    <span class="text-white">type</span>:        <span class="text-emerald-400">'01'</span>,       <span class="text-slate-500">// 01 = Factura</span>
-    <span class="text-white">series</span>:      <span class="text-emerald-400">'F001'</span>,
-    <span class="text-white">correlative</span>: <span class="text-amber-400">143</span>,
-    <span class="text-white">customer</span>: &#123;
-      <span class="text-white">ruc</span>:  <span class="text-emerald-400">'20100070970'</span>,
-      <span class="text-white">name</span>: <span class="text-emerald-400">'Mi Cliente S.A.C.'</span>,
-    &#125;,
-    <span class="text-white">items</span>: [&#123;
-      <span class="text-white">description</span>: <span class="text-emerald-400">'Servicio de consultoría'</span>,
-      <span class="text-white">quantity</span>: <span class="text-amber-400">1</span>, <span class="text-white">unitPrice</span>: <span class="text-amber-400">500.00</span>,
-    &#125;],
-  &#125;),
-&#125;);
-
-<span class="text-blue-400">const</span> &#123; <span class="text-white">cdr</span>, <span class="text-white">pdfUrl</span>, <span class="text-white">xmlUrl</span> &#125; = <span class="text-blue-400">await</span> <span class="text-white">res</span>.<span class="text-blue-400">json</span>();
-<span class="text-slate-500">// ✅ cdr.statusCode === '0' → Aceptado por SUNAT</span></code></pre>
+      <div
+        class="hidden lg:block absolute top-10 left-[calc(12.5%+28px)] right-[calc(12.5%+28px)] h-px"
+        style="background:linear-gradient(to right,transparent,rgba(99,102,241,.4),transparent);"
+      >
       </div>
-      <!-- Lang badges -->
-      <div class="absolute -top-3 -right-2 flex gap-1.5">
-        {['PHP','Python','.NET','Node'].map(l => (
-          <span class="px-2 py-0.5 rounded-md bg-primary/10 text-primary text-[10px] font-black border border-primary/20">{l}</span>
-        ))}
-      </div>
-    </div>
 
-    <!-- Copy -->
-    <div>
-      <p class="text-primary font-bold tracking-widest text-xs uppercase mb-3">Integración técnica</p>
-      <h2 class="text-4xl font-black mb-5">API REST lista para usar en horas</h2>
-      <p class="text-slate-500 dark:text-slate-400 leading-relaxed mb-8">
-        Documentada con Swagger/OpenAPI y disponible en múltiples lenguajes. Conecta tu sistema existente sin interrumpir tu operación.
-      </p>
-      <div class="space-y-4">
-        {[
-          { icon: 'integration_instructions', text: 'Documentación Swagger completa disponible online' },
-          { icon: 'extension',                text: 'SDKs para PHP, Node.js, Python y .NET' },
-          { icon: 'webhook',                  text: 'Webhooks para notificaciones en tiempo real' },
-          { icon: 'sandbox',                  text: 'Ambiente Beta SUNAT (pruebas) incluido sin costo' },
-        ].map(item => (
-          <div class="flex items-center gap-3 text-sm">
-            <div class="shrink-0 w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-              <span class="material-symbols-outlined" style="font-size:18px;">{item.icon}</span>
+      {
+        steps.map((s, i) => (
+          <div class="flex flex-col items-center text-center group">
+            <div class="fe-step relative w-20 h-20 rounded-full border-2 border-orange/25 group-hover:border-orange flex items-center justify-center bg-white dark:bg-slate-900 mb-6 z-10 transition-colors duration-300">
+              <div class="absolute inset-0 rounded-full bg-orange-600/0 group-hover:bg-orange-600/8 transition-colors duration-300" />
+              <span class="text-2xl font-black text-orange-600 relative z-10">
+                {s.num}
+              </span>
+              <div class="fe-ring absolute inset-0 rounded-full border border-orange/25 pointer-events-none" />
             </div>
-            <span class="text-slate-600 dark:text-slate-300">{item.text}</span>
+            <h4
+              class="font-black text-base mb-2"
+              data-es={s.titleEs}
+              data-en={s.titleEn}
+            >
+              {s.titleEs}
+            </h4>
+            <p
+              class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed max-w-[180px]"
+              data-es={s.descEs}
+              data-en={s.descEn}
+            >
+              {s.descEs}
+            </p>
           </div>
-        ))}
-      </div>
+        ))
+      }
     </div>
   </div>
 </section>
 
-
-<!-- ▌6. PLANES ──────────────────────────────────────────────── -->
-<section class="py-24 reveal" id="planes">
+<!-- ▌6. PRICING PLANS ──────────────────────────────────────── -->
+<section class="py-24 bg-slate-100/50 dark:bg-white/[0.02] reveal" id="planes">
   <div class="max-w-7xl mx-auto px-4">
-    <div class="text-center mb-14">
-      <p class="text-primary font-bold tracking-widest text-xs uppercase mb-3">Planes</p>
-      <h2 class="text-4xl md:text-5xl font-black mb-3">Precios simples y transparentes</h2>
-      <p class="text-slate-500 dark:text-slate-400 text-sm">Sin costo de activación · Sin letra pequeña · Cancela cuando quieras</p>
+    <div class="text-center mb-12">
+      <p
+        class="text-orange-600 font-bold tracking-widest text-xs uppercase mb-3"
+        data-es="Planes"
+        data-en="Plans"
+      >
+        Planes
+      </p>
+      <h2
+        class="text-4xl md:text-5xl font-black mb-6"
+        data-es="Elige el plan perfecto para tu negocio"
+        data-en="Choose the perfect plan for your business"
+      >
+        Elige el plan perfecto para tu negocio
+      </h2>
+
+      <!-- Sector Toggle -->
+      <!-- <div class="inline-flex items-center gap-4 bg-white dark:bg-slate-900 rounded-full p-1.5 shadow-lg border border-slate-200 dark:border-white/10">
+        <button class="fe-sector-toggle active px-6 py-2.5 rounded-full font-bold text-sm transition-all duration-300" data-sector="nrus">
+          NRUS
+        </button>
+        <button class="fe-sector-toggle px-6 py-2.5 rounded-full font-bold text-sm transition-all duration-300" data-sector="profesional">
+          <span data-es="Profesional" data-en="Professional">Profesional</span>
+        </button>
+      </div> -->
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-      {plans.map(plan => (
-        <div class={`glass-card rounded-2xl p-8 relative overflow-hidden flex flex-col border-none shadow-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 ${plan.highlight ? 'ring-2 ring-primary' : ''}`}>
-          {plan.highlight && (
-            <div class="absolute top-5 right-5 px-2.5 py-0.5 rounded-full bg-primary text-white text-[10px] font-black tracking-widest">
-              MÁS POPULAR
-            </div>
-          )}
-          {plan.highlight && (
-            <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
-          )}
+    <!-- Billing Toggle -->
+    <div class="flex items-center justify-center gap-3 mb-12">
+      <span
+        class="text-sm font-semibold fe-billing-label"
+        data-billing="monthly"
+        data-es="Mensual"
+        data-en="Monthly"
+      >
+        Mensual
+      </span>
+      <button
+        class="fe-billing-toggle relative w-14 h-7 bg-slate-300 dark:bg-slate-700 rounded-full transition-colors duration-300"
+      >
+        <div
+          class="fe-billing-switch absolute top-1 left-1 w-5 h-5 bg-white rounded-full shadow-md transition-transform duration-300"
+        >
+        </div>
+      </button>
+      <span
+        class="text-sm font-semibold fe-billing-label opacity-50"
+        data-billing="yearly"
+        data-es="Anual"
+        data-en="Yearly"
+      >
+        Anual
+      </span>
+      <span
+        class="px-2 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold"
+        data-es="Ahorra 20%"
+        data-en="Save 20%"
+      >
+        Ahorra 20%
+      </span>
+    </div>
 
-          <div class="mb-6">
-            <h3 class="font-black text-xl mb-1">{plan.name}</h3>
-            <p class="text-slate-400 text-xs mb-4">{plan.desc}</p>
-            <div class="flex items-end gap-1 mb-1">
-              <span class={`text-4xl font-black ${plan.highlight ? 'text-primary' : ''}`}>{plan.price}</span>
-              <span class="text-slate-400 text-sm mb-1.5">{plan.period}</span>
-            </div>
-            <div class="flex items-center gap-1 text-xs text-slate-400">
-              <span class="material-symbols-outlined" style="font-size:14px;">description</span>
-              {plan.docs}
-            </div>
+    <!-- Plans Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      <!-- Plan NRUS -->
+      <div
+        class="fe-plan-card glass-card rounded-3xl p-8 border-2 border-transparent hover:border-orange/30 transition-all duration-300 relative overflow-hidden"
+        data-sector="nrus"
+      >
+        <div
+          class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-cyan-500"
+        >
+        </div>
+
+        <div class="mb-6">
+          <h3 class="text-2xl font-black mb-2">NRUS</h3>
+          <p
+            class="text-sm text-slate-500 dark:text-slate-400"
+            data-es="Para pequeños negocios"
+            data-en="For small businesses"
+          >
+            Para pequeños negocios
+          </p>
+        </div>
+
+        <div class="mb-6">
+          <div class="flex items-baseline gap-2">
+            <span class="text-5xl font-black text-orange-600"
+              >S/ <span class="fe-price" data-monthly="49" data-yearly="470"
+                >49</span
+              ></span
+            >
+            <span
+              class="text-slate-500 dark:text-slate-400 fe-period"
+              data-es="/mes"
+              data-en="/month"
+            >
+              /mes
+            </span>
+          </div>
+          <p
+            class="text-xs text-slate-400 mt-2 fe-yearly-note hidden"
+            data-es="Facturado anualmente (S/ 5,640)"
+            data-en="Billed annually (S/ 5,640)"
+          >
+            Facturado anualmente (S/ 588)
+          </p>
+        </div>
+
+        <div class="mb-8">
+          <div class="flex items-center gap-2 text-sm font-bold mb-4">
+            <span class="material-symbols-outlined text-orange-600"
+              >description</span
+            >
+            <span
+              class="fe-docs"
+              data-es="Comprobantes Ilimitados"
+              data-en="Unlimited documents">Comprobantes Ilimitados</span
+            >
           </div>
 
-          <ul class="space-y-3 mb-8 flex-1">
-            {plan.features.map(f => (
-              <li class="flex items-start gap-2 text-sm">
-                <span class="material-symbols-outlined text-emerald-500 shrink-0" style="font-size:15px;margin-top:2px;">check_circle</span>
-                <span class="text-slate-600 dark:text-slate-300">{f}</span>
-              </li>
-            ))}
+          <ul class="space-y-3">
+            <li class="flex items-start gap-2 text-sm">
+              <span
+                class="material-symbols-outlined text-emerald-500 text-lg mt-0.5"
+                >check_circle</span
+              >
+              <span
+                data-es="Facturas y boletas electrónicas"
+                data-en="Electronic invoices and receipts"
+                >Facturas y boletas electrónicas</span
+              >
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <span
+                class="material-symbols-outlined text-emerald-500 text-lg mt-0.5"
+                >check_circle</span
+              >
+              <span
+                data-es="Notas de crédito y débito"
+                data-en="Credit and debit notes">Notas de crédito y débito</span
+              >
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <span
+                class="material-symbols-outlined text-emerald-500 text-lg mt-0.5"
+                >check_circle</span
+              >
+              <span
+                data-es="Firma digital XAdES-BES"
+                data-en="XAdES-BES digital signature"
+                >Firma digital XAdES-BES</span
+              >
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <span
+                class="material-symbols-outlined text-emerald-500 text-lg mt-0.5"
+                >check_circle</span
+              >
+              <span
+                data-es="PDF con código QR automático"
+                data-en="PDF with automatic QR code"
+                >PDF con código QR automático</span
+              >
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <span
+                class="material-symbols-outlined text-emerald-500 text-lg mt-0.5"
+                >check_circle</span
+              >
+              <span data-es="Soporte por email" data-en="Email support"
+                >Soporte por email</span
+              >
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <span
+                class="material-symbols-outlined text-emerald-500 text-lg mt-0.5"
+                >check_circle</span
+              >
+              <span data-es="Almacenamiento 5 años" data-en="5-year storage"
+                >Almacenamiento 5 años</span
+              >
+            </li>
           </ul>
-
-          <a href="/contact"
-             class={`block text-center py-3 rounded-xl font-bold text-sm transition-all duration-300 ${plan.highlight ? 'btn-primary' : 'border border-slate-300 dark:border-white/15 hover:border-primary hover:text-primary'}`}>
-            {plan.name === 'Enterprise' ? 'Solicitar cotización' : 'Comenzar ahora'}
-          </a>
         </div>
-      ))}
+
+        <button
+          class="w-full bg-orange-600 px-6 py-3.5 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2"
+        >
+          <span data-es="Comenzar ahora" data-en="Get started"
+            >Comenzar ahora</span
+          >
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </button>
+      </div>
+
+      <!-- Plan Profesional -->
+      <div
+        class="fe-plan-card glass-card rounded-3xl p-8 border-2 border-orange/50 hover:border-orange transition-all duration-300 relative overflow-hidden shadow-xl"
+        data-sector="profesional"
+      >
+        <div
+          class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-pink-500"
+        >
+        </div>
+
+        <!-- Popular badge -->
+        <div
+          class="absolute -top-3 right-6 px-4 py-1 rounded-full bg-orange-600 text-white text-xs font-black shadow-lg"
+          data-es="MÁS POPULAR"
+          data-en="MOST POPULAR"
+        >
+          MÁS POPULAR
+        </div>
+
+        <div class="mb-6">
+          <h3
+            class="text-2xl font-black mb-2"
+            data-es="Profesional"
+            data-en="Professional"
+          >
+            Profesional
+          </h3>
+          <p
+            class="text-sm text-slate-500 dark:text-slate-400"
+            data-es="Para empresas en crecimiento"
+            data-en="For growing companies"
+          >
+            Para empresas en crecimiento
+          </p>
+        </div>
+
+        <div class="mb-6">
+          <div class="flex items-baseline gap-2">
+            <span class="text-5xl font-black text-orange-600"
+              >S/ <span class="fe-price" data-monthly="79" data-yearly="758"
+                >79</span
+              ></span
+            >
+            <span
+              class="text-slate-500 dark:text-slate-400 fe-period"
+              data-es="/mes"
+              data-en="/month"
+            >
+              /mes
+            </span>
+          </div>
+          <p
+            class="text-xs text-slate-400 mt-2 fe-yearly-note hidden"
+            data-es="Facturado anualmente (S/ 9,096)"
+            data-en="Billed annually (S/ 9,096)"
+          >
+            Facturado anualmente (S/ 948)
+          </p>
+        </div>
+
+        <div class="mb-8">
+          <div class="flex items-center gap-2 text-sm font-bold mb-4">
+            <span class="material-symbols-outlined text-orange-600"
+              >description</span
+            >
+            <span
+              class="fe-docs"
+              data-es="Comprobantes Ilimitados"
+              data-en="Unlimited invoices">Comprobantes Ilimitados</span
+            >
+          </div>
+
+          <ul class="space-y-3">
+            <li class="flex items-start gap-2 text-sm">
+              <span
+                class="material-symbols-outlined text-emerald-500 text-lg mt-0.5"
+                >check_circle</span
+              >
+              <span
+                data-es="Todo lo del plan NRUS"
+                data-en="Everything in NRUS plan">Todo lo del plan NRUS</span
+              >
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <span
+                class="material-symbols-outlined text-emerald-500 text-lg mt-0.5"
+                >check_circle</span
+              >
+              <span
+                data-es="Guías de remisión electrónicas"
+                data-en="Electronic delivery guides"
+                >Guías de remisión electrónicas</span
+              >
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <span
+                class="material-symbols-outlined text-emerald-500 text-lg mt-0.5"
+                >check_circle</span
+              >
+              <span
+                data-es="Múltiples usuarios y sucursales"
+                data-en="Multiple users and branches"
+                >Múltiples usuarios y sucursales</span
+              >
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <span
+                class="material-symbols-outlined text-emerald-500 text-lg mt-0.5"
+                >check_circle</span
+              >
+              <span
+                data-es="Reportes avanzados y estadísticas"
+                data-en="Advanced reports and statistics"
+                >Reportes avanzados y estadísticas</span
+              >
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <span
+                class="material-symbols-outlined text-emerald-500 text-lg mt-0.5"
+                >check_circle</span
+              >
+              <span
+                data-es="Soporte prioritario 24/7"
+                data-en="24/7 priority support">Soporte prioritario 24/7</span
+              >
+            </li>
+            <li class="flex items-start gap-2 text-sm">
+              <span
+                class="material-symbols-outlined text-emerald-500 text-lg mt-0.5"
+                >check_circle</span
+              >
+              <span
+                data-es="Capacitación personalizada incluida"
+                data-en="Personalized training included"
+                >Capacitación personalizada incluida</span
+              >
+            </li>
+          </ul>
+        </div>
+
+        <button
+          class="w-full bg-orange-600 px-6 py-3.5 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2"
+        >
+          <span data-es="Comenzar ahora" data-en="Get started"
+            >Comenzar ahora</span
+          >
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Enterprise option -->
+    <div class="text-center mt-12">
+      <p
+        class="text-slate-500 dark:text-slate-400 mb-4"
+        data-es="¿Necesitas algo mas personalizado?"
+        data-en="Do you need something more customized?"
+      >
+        ¿Necesitas algo mas personalizado?
+      </p>
+      <a
+        href="#contact"
+        class="inline-flex items-center gap-2 text-orange-600 font-bold hover:gap-3 transition-all duration-300"
+      >
+        <span
+          data-es="Contáctanos para un plan Enterprise"
+          data-en="Contact us for an Enterprise plan"
+          >Contáctanos para un plan Enterprise</span
+        >
+        <span class="material-symbols-outlined text-base">arrow_forward</span>
+      </a>
     </div>
   </div>
 </section>
-
 
 <!-- ▌7. FAQ ─────────────────────────────────────────────────── -->
-<section class="py-24 bg-slate-100/50 dark:bg-white/[0.02] reveal">
+<section class="py-24 reveal">
   <div class="max-w-3xl mx-auto px-4">
     <div class="text-center mb-12">
-      <p class="text-primary font-bold tracking-widest text-xs uppercase mb-3">Preguntas frecuentes</p>
-      <h2 class="text-4xl font-black">Todo lo que necesitas saber</h2>
+      <p
+        class="text-orange-600 font-bold tracking-widest text-xs uppercase mb-3"
+        data-es="Preguntas frecuentes"
+        data-en="Frequently asked questions"
+      >
+        Preguntas frecuentes
+      </p>
+      <h2
+        class="text-4xl font-black"
+        data-es="Todo lo que necesitas saber"
+        data-en="Everything you need to know"
+      >
+        Todo lo que necesitas saber
+      </h2>
     </div>
     <div class="space-y-3">
-      {faqs.map((faq, i) => (
-        <div class="fe-faq glass-card rounded-2xl overflow-hidden border-none shadow-sm">
-          <button class="fe-faq-btn w-full flex items-center justify-between gap-4 p-5 text-left font-bold text-sm hover:text-primary transition-colors duration-200" aria-expanded="false">
-            <span>{faq.q}</span>
-            <span class="material-symbols-outlined fe-faq-chevron text-slate-400 shrink-0 transition-transform duration-300" style="font-size:20px;">expand_more</span>
-          </button>
-          <div class="fe-faq-panel" style="max-height:0;overflow:hidden;transition:max-height .35s ease;">
-            <p class="px-5 pb-5 text-sm text-slate-500 dark:text-slate-400 leading-relaxed">{faq.a}</p>
+      {
+        faqs.map((faq, i) => (
+          <div class="fe-faq glass-card rounded-2xl overflow-hidden border-none shadow-sm">
+            <button
+              class="fe-faq-btn w-full flex items-center justify-between gap-4 p-5 text-left font-bold text-sm hover:text-orange-600 transition-colors duration-200"
+              aria-expanded="false"
+            >
+              <span data-es={faq.qEs} data-en={faq.qEn}>
+                {faq.qEs}
+              </span>
+              <span
+                class="material-symbols-outlined fe-faq-chevron text-slate-400 shrink-0 transition-transform duration-300"
+                style="font-size:20px;"
+              >
+                expand_more
+              </span>
+            </button>
+            <div
+              class="fe-faq-panel"
+              style="max-height:0;overflow:hidden;transition:max-height .35s ease;"
+            >
+              <p
+                class="px-5 pb-5 text-sm text-slate-500 dark:text-slate-400 leading-relaxed"
+                data-es={faq.aEs}
+                data-en={faq.aEn}
+              >
+                {faq.aEs}
+              </p>
+            </div>
           </div>
-        </div>
-      ))}
+        ))
+      }
     </div>
   </div>
 </section>
-
 
 <!-- ▌8. CTA FINAL ───────────────────────────────────────────── -->
 <section class="py-24 reveal">
-  <div class="max-w-4xl mx-auto px-4">
-    <div class="glass-card rounded-3xl p-12 md:p-16 text-center relative overflow-hidden border-none shadow-2xl">
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-64 rounded-full pointer-events-none"
-           style="background:radial-gradient(ellipse,rgba(99,102,241,.12) 0%,transparent 70%);filter:blur(60px);"></div>
-      <div class="relative">
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-black mb-6">
-          <span class="fe-dot w-2 h-2 rounded-full bg-primary"></span>
-          Activación gratuita · Sin costo de instalación
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="glass-card rounded-3xl overflow-hidden border-none shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-2">
+        <!-- Image Side -->
+        <div class="relative h-64 lg:h-auto">
+          <img
+            src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=80"
+            alt="Comienza hoy"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-orange-600/20 to-transparent"
+          >
+          </div>
         </div>
-        <h2 class="text-4xl md:text-5xl font-black mb-4">
-          Comienza a facturar electrónicamente hoy mismo
-        </h2>
-        <p class="text-slate-500 dark:text-slate-400 text-lg mb-10 max-w-xl mx-auto">
-          Un especialista de PXC te contactará en menos de 2 horas para guiarte en el proceso de activación con SUNAT.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/contact" class="btn-blue-600 bg-blue-600 px-8 py-3.5 rounded-xl font-bold text-sm text-white inline-flex items-center gap-2 justify-center">
-            Solicitar activación gratuita
-            <span class="material-symbols-outlined text-base">arrow_forward</span>
-          </a>
-          <a href="tel:+51999999999" class="px-8 py-3.5 rounded-xl font-bold text-sm inline-flex items-center gap-2 justify-center border border-slate-300 dark:border-white/15 hover:border-primary hover:text-primary transition-colors duration-300">
-            <span class="material-symbols-outlined text-base">phone</span>
-            Llamar ahora
-          </a>
+
+        <!-- Content Side -->
+        <div class="relative p-12 md:p-16">
+          <div
+            class="absolute top-0 left-0 w-full h-64 rounded-full pointer-events-none"
+            style="background:radial-gradient(ellipse,rgba(99,102,241,.12) 0%,transparent 70%);filter:blur(60px);"
+          >
+          </div>
+
+          <div class="relative">
+            <div
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-orange/30 bg-orange-600/5 text-orange-600 text-xs font-black mb-6"
+            >
+              <span class="fe-dot w-2 h-2 rounded-full bg-orange-600"></span>
+              <span
+                data-es="Activación gratuita · Sin costo de instalación"
+                data-en="Free activation · No installation cost"
+                >Activación gratuita · Sin costo de instalación</span
+              >
+            </div>
+
+            <h2
+              class="text-4xl md:text-5xl font-black mb-4"
+              data-es="Comienza a facturar electrónicamente hoy mismo"
+              data-en="Start electronic invoicing today"
+            >
+              Comienza a facturar electrónicamente hoy mismo
+            </h2>
+
+            <p
+              class="text-slate-500 dark:text-slate-400 text-lg mb-10 max-w-xl"
+              data-es="Un especialista de PXC te contactará en menos de 2 horas para guiarte en el proceso de activación con SUNAT."
+              data-en="A PXC specialist will contact you in less than 2 hours to guide you through the SUNAT activation process."
+            >
+              Un especialista de PXC te contactará en menos de 2 horas para
+              guiarte en el proceso de activación con SUNAT.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a
+                href="/contact"
+                class="bg-orange-600 px-8 py-3.5 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2"
+              >
+                <span
+                  data-es="Solicitar activación gratuita"
+                  data-en="Request free activation"
+                  >Solicitar activación gratuita</span
+                >
+                <span class="material-symbols-outlined text-base"
+                  >arrow_forward</span
+                >
+              </a>
+              <a
+                href="tel:+51999999999"
+                class="px-8 py-3.5 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2 border border-slate-300 dark:border-white/15 hover:border-orange hover:text-orange-600 transition-colors duration-300"
+              >
+                <span class="material-symbols-outlined text-base">phone</span>
+                <span data-es="Llamar ahora" data-en="Call now"
+                  >Llamar ahora</span
+                >
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
-
 
 <!-- ═══════════════════ STYLES ═══════════════════ -->
 <style>
   /* Dot grid */
   .fe-dotgrid {
-    background-image: radial-gradient(circle, rgba(99,102,241,.12) 1px, transparent 1px);
+    background-image: radial-gradient(
+      circle,
+      rgba(99, 102, 241, 0.12) 1px,
+      transparent 1px
+    );
     background-size: 36px 36px;
-    mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 30%, transparent 100%);
+    mask-image: radial-gradient(
+      ellipse 90% 90% at 50% 50%,
+      black 30%,
+      transparent 100%
+    );
   }
 
   /* Gradient headline */
   .fe-gtext {
-    background: linear-gradient(120deg, var(--color-primary, #6366f1) 0%, #38bdf8 100%);
+    background: linear-gradient(
+      120deg,
+      var(--color-orange-600, #ff8412ff) 0%,
+      #f3ae71ff 100%
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   /* Pulsing dot */
-  .fe-dot { animation: feDot 2s ease-in-out infinite; }
+  .fe-dot {
+    animation: feDot 2s ease-in-out infinite;
+  }
   @keyframes feDot {
-    0%,100% { opacity:1; transform:scale(1); }
-    50%      { opacity:.4; transform:scale(1.5); }
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.4;
+      transform: scale(1.5);
+    }
   }
 
   /* Hero copy staggered fade-up */
   .fe-hero-copy > * {
     opacity: 0;
     transform: translateY(18px);
-    animation: feUp .65s ease forwards;
+    animation: feUp 0.65s ease forwards;
   }
-  .fe-hero-copy > *:nth-child(1){animation-delay:.10s}
-  .fe-hero-copy > *:nth-child(2){animation-delay:.20s}
-  .fe-hero-copy > *:nth-child(3){animation-delay:.30s}
-  .fe-hero-copy > *:nth-child(4){animation-delay:.42s}
-  .fe-hero-copy > *:nth-child(5){animation-delay:.52s}
+  .fe-hero-copy > *:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  .fe-hero-copy > *:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .fe-hero-copy > *:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .fe-hero-copy > *:nth-child(4) {
+    animation-delay: 0.42s;
+  }
+  .fe-hero-copy > *:nth-child(5) {
+    animation-delay: 0.52s;
+  }
   @keyframes feUp {
-    to { opacity:1; transform:translateY(0); }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   /* Invoice float */
-  .fe-invoice { animation: feFloat 5s ease-in-out infinite; }
+  .fe-invoice {
+    animation: feFloat 5s ease-in-out infinite;
+  }
   @keyframes feFloat {
-    0%,100% { transform:translateY(0); }
-    50%      { transform:translateY(-10px); }
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
   }
 
   /* Send bounce */
-  .fe-send { animation: feSend 3s ease-in-out infinite; }
+  .fe-send {
+    animation: feSend 3s ease-in-out infinite;
+  }
   @keyframes feSend {
-    0%,100% { transform:translate(0,0) rotate(0deg) scale(1); opacity:1; }
-    40%      { transform:translate(5px,-5px) rotate(-20deg) scale(.9); }
-    70%      { transform:translate(12px,-12px) rotate(-30deg) scale(.7); opacity:.2; }
-    71%      { transform:translate(0,0) rotate(0deg) scale(1); opacity:1; }
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg) scale(1);
+      opacity: 1;
+    }
+    40% {
+      transform: translate(5px, -5px) rotate(-20deg) scale(0.9);
+    }
+    70% {
+      transform: translate(12px, -12px) rotate(-30deg) scale(0.7);
+      opacity: 0.2;
+    }
+    71% {
+      transform: translate(0, 0) rotate(0deg) scale(1);
+      opacity: 1;
+    }
   }
 
   /* Floating chips */
-  .fe-chip-1 { animation: feFloat 4.5s ease-in-out infinite; }
-  .fe-chip-2 { animation: feFloat 5.5s ease-in-out .8s infinite; }
-  .fe-chip-3 { animation: feFloat 4s ease-in-out .4s infinite; }
+  .fe-chip-1 {
+    animation: feFloat 4.5s ease-in-out infinite;
+  }
+  .fe-chip-2 {
+    animation: feFloat 5.5s ease-in-out 0.8s infinite;
+  }
+  .fe-chip-3 {
+    animation: feFloat 4s ease-in-out 0.4s infinite;
+  }
 
   /* Particles */
-  .fe-particle { animation: feParticle var(--d,7s) ease-in-out infinite; }
+  .fe-particle {
+    animation: feParticle var(--d, 7s) ease-in-out infinite;
+  }
   @keyframes feParticle {
-    0%,100% { transform:translateY(0) scale(1); opacity:.25; }
-    50%      { transform:translateY(-20px) scale(1.3); opacity:.65; }
+    0%,
+    100% {
+      transform: translateY(0) scale(1);
+      opacity: 0.25;
+    }
+    50% {
+      transform: translateY(-20px) scale(1.3);
+      opacity: 0.65;
+    }
+  }
+
+  /* Clients carousel */
+  .fe-carousel-wrapper {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 10%,
+      black 90%,
+      transparent
+    );
+  }
+
+  .fe-carousel {
+    animation: feCarousel 30s linear infinite;
+    width: max-content;
+  }
+
+  @keyframes feCarousel {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
   }
 
   /* Step ring pulse */
-  .fe-ring { animation: feRing 2.5s ease-out infinite; }
+  .fe-ring {
+    animation: feRing 2.5s ease-out infinite;
+  }
   @keyframes feRing {
-    0%   { transform:scale(1);   opacity:.4; }
-    70%  { transform:scale(1.6); opacity:0; }
-    100% { transform:scale(1.6); opacity:0; }
+    0% {
+      transform: scale(1);
+      opacity: 0.4;
+    }
+    70% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
   }
 
   /* Feature card stagger */
   .fe-feat-card {
     opacity: 0;
     transform: translateY(14px);
-    animation: feUp .6s ease calc(var(--i,0)*.07s) forwards;
+    animation: feUp 0.6s ease calc(var(--i, 0) * 0.07s) forwards;
   }
 
-  /* Code glow pulse */
-  .fe-code > div {
-    animation: feCodeGlow 4s ease-in-out infinite alternate;
+  /* Sector toggle */
+  .fe-sector-toggle {
+    color: rgba(0, 0, 0, 0.5);
   }
-  @keyframes feCodeGlow {
-    from { box-shadow: 0 0 20px rgba(99,102,241,.04); }
-    to   { box-shadow: 0 0 50px rgba(99,102,241,.14); }
+
+  :global(.dark) .fe-sector-toggle {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .fe-sector-toggle.active {
+    background: linear-gradient(135deg, #6366f1, #3b82f6);
+    color: white;
+  }
+
+  /* Billing toggle */
+  .fe-billing-toggle.active {
+    background: #6366f1;
+  }
+
+  .fe-billing-toggle.active .fe-billing-switch {
+    transform: translateX(28px);
+  }
+
+  .fe-billing-label[data-billing="monthly"] {
+    opacity: 1;
+  }
+
+  .fe-billing-toggle.active ~ .fe-billing-label[data-billing="monthly"] {
+    opacity: 0.5;
+  }
+
+  .fe-billing-toggle.active ~ .fe-billing-label[data-billing="yearly"] {
+    opacity: 1;
   }
 
   /* FAQ */
-  .fe-faq-btn[aria-expanded="true"] .fe-faq-chevron { transform: rotate(180deg); }
+  .fe-faq-btn[aria-expanded="true"] .fe-faq-chevron {
+    transform: rotate(180deg);
+  }
 </style>
 
 <!-- ═══════════════════ SCRIPTS ═══════════════════ -->
 <script>
+  // Language switcher
+  let currentLang = "es";
+
+  function switchLanguage(lang: string) {
+    currentLang = lang;
+    document.querySelectorAll("[data-es]").forEach((el) => {
+      const element = el as HTMLElement;
+      if (lang === "es") {
+        element.textContent = element.getAttribute("data-es") || "";
+      } else {
+        element.textContent = element.getAttribute("data-en") || "";
+      }
+    });
+  }
+
+  // Global language toggle (you can add a button to trigger this)
+  (window as any).switchLanguage = switchLanguage;
+
+  // Sector toggle
+  document.querySelectorAll(".fe-sector-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document
+        .querySelectorAll(".fe-sector-toggle")
+        .forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const sector = btn.getAttribute("data-sector");
+      // You can add logic here to show/hide different plan info based on sector
+    });
+  });
+
+  // Billing toggle (Monthly/Yearly)
+  const billingToggle = document.querySelector(".fe-billing-toggle");
+  let isYearly = false;
+
+  billingToggle?.addEventListener("click", () => {
+    isYearly = !isYearly;
+    billingToggle.classList.toggle("active");
+
+    // Update prices
+    document.querySelectorAll(".fe-price").forEach((priceEl) => {
+      const price = priceEl as HTMLElement;
+      const monthly = price.getAttribute("data-monthly");
+      const yearly = price.getAttribute("data-yearly");
+
+      if (isYearly && yearly) {
+        price.textContent = yearly;
+      } else if (monthly) {
+        price.textContent = monthly;
+      }
+    });
+
+    // Update period text
+    document.querySelectorAll(".fe-period").forEach((period) => {
+      const p = period as HTMLElement;
+      if (isYearly) {
+        p.textContent = currentLang === "es" ? "/año" : "/year";
+      } else {
+        p.textContent = currentLang === "es" ? "/mes" : "/month";
+      }
+    });
+
+    // Show/hide yearly note
+    document.querySelectorAll(".fe-yearly-note").forEach((note) => {
+      if (isYearly) {
+        note.classList.remove("hidden");
+      } else {
+        note.classList.add("hidden");
+      }
+    });
+  });
+
   // FAQ accordion
-  document.querySelectorAll('.fe-faq-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+  document.querySelectorAll(".fe-faq-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const isOpen = btn.getAttribute("aria-expanded") === "true";
       // close all
-      document.querySelectorAll('.fe-faq-btn').forEach(b => {
-        b.setAttribute('aria-expanded','false');
-        const p = b.closest('.fe-faq')?.querySelector('.fe-faq-panel') as HTMLElement|null;
-        if(p) p.style.maxHeight = '0';
+      document.querySelectorAll(".fe-faq-btn").forEach((b) => {
+        b.setAttribute("aria-expanded", "false");
+        const p = b
+          .closest(".fe-faq")
+          ?.querySelector(".fe-faq-panel") as HTMLElement | null;
+        if (p) p.style.maxHeight = "0";
       });
       // open clicked
-      if(!isOpen){
-        btn.setAttribute('aria-expanded','true');
-        const panel = btn.closest('.fe-faq')?.querySelector('.fe-faq-panel') as HTMLElement|null;
-        if(panel) panel.style.maxHeight = panel.scrollHeight + 'px';
+      if (!isOpen) {
+        btn.setAttribute("aria-expanded", "true");
+        const panel = btn
+          .closest(".fe-faq")
+          ?.querySelector(".fe-faq-panel") as HTMLElement | null;
+        if (panel) panel.style.maxHeight = panel.scrollHeight + "px";
       }
     });
   });
 
   // Scroll-triggered reveal for glass-cards
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if(e.isIntersecting){
-        (e.target as HTMLElement).style.opacity = '1';
-        (e.target as HTMLElement).style.transform = 'translateY(0)';
-      }
-    });
-  }, { threshold: 0.08 });
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          (e.target as HTMLElement).style.opacity = "1";
+          (e.target as HTMLElement).style.transform = "translateY(0)";
+        }
+      });
+    },
+    { threshold: 0.08 },
+  );
 
-  document.querySelectorAll('section.reveal .glass-card').forEach((el,i) => {
+  document.querySelectorAll("section.reveal .glass-card").forEach((el, i) => {
     const c = el as HTMLElement;
     // skip cards already animated via CSS (feat-cards)
-    if(c.classList.contains('fe-feat-card')) return;
-    c.style.opacity = '0';
-    c.style.transform = 'translateY(16px)';
-    c.style.transition = `opacity .5s ease ${i*.045}s, transform .5s ease ${i*.045}s`;
+    if (c.classList.contains("fe-feat-card")) return;
+    c.style.opacity = "0";
+    c.style.transform = "translateY(16px)";
+    c.style.transition = `opacity .5s ease ${i * 0.045}s, transform .5s ease ${i * 0.045}s`;
     io.observe(c);
   });
 </script>
